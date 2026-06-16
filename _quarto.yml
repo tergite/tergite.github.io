@@ -1,3 +1,9 @@
+# Pin the Quarto version used to render this site so the committed docs/
+# output is reproducible across contributors. Quarto errors out if the
+# locally installed version does not match. Bump this (and re-render) when
+# upgrading Quarto.
+quarto-required: "1.6.33"
+
 project:
   type: website
   output-dir: docs
@@ -88,6 +94,8 @@ website:
 
 format:
   html:
+    # Use KaTeX for math so no third-party polyfill.io script is loaded.
+    html-math-method: katex
     theme:
       light: [simplex, assets/styles/shared-theme.scss]
       dark:
