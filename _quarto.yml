@@ -88,6 +88,8 @@ website:
 
 format:
   html:
+    # Use KaTeX for math so no third-party polyfill.io script is loaded.
+    html-math-method: katex
     theme:
       light: [simplex, assets/styles/shared-theme.scss]
       dark:
