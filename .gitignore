@@ -2,3 +2,4 @@
 .DS_Store
 test_**
 **.drawio.bkp
+**/*.quarto_ipynb

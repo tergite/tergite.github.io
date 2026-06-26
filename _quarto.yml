@@ -2,7 +2,7 @@
 # output is reproducible across contributors. Quarto errors out if the
 # locally installed version does not match. Bump this (and re-render) when
 # upgrading Quarto.
-quarto-required: "1.6.33"
+quarto-required: "1.9.38"
 
 project:
   type: website

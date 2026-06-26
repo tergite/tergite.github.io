@@ -4,6 +4,31 @@ title: "Tergite Frontend"
 
 ---
 
+## [2026.06.0]
+_released on 26th of June 2026_
+
+### Added
+
+- MSS:
+    - Added `/admin/recalibration/{backend}/init`, `/admin/recalibration/{backend}/cancel`
+      and `/admin/recalibration/{backend}/info` endpoints for recalibration control
+    - Added `/admin/switch/{backend}/on` and `/admin/switch/{backend}/off` endpoints to
+      turn the backend on and off
+    - Added POST/GET `/admin/notices`, DELETE `/admin/notices/{notice_id}`,
+      POST `/admin/notices/{notice_id}/dismiss` and GET `/counts/notices` for notices
+
+- Dashboard:
+    - Added the control panel screen to switch off backends, initialize recalibration and send out notices
+    - Added the notices banner on top of the dashboard
+    - Added the `/privacy.html` and `/terms.html` pages
+    - Added the footer on the dashboard showing the copy right and privacy and terms of use links
+
+### Changed
+
+- Added notices fixtures to the e2e-test file
+
+---
+
 ## [2026.03.3]
 _released on: 25th of March 2026_
 
