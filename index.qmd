@@ -28,8 +28,6 @@ about:
 
 ## Structure
 
-<!-- TODO: the diagram labels the instructions from the SDK to the backend "OpenPulse Instructions"; since 2026.11.0
-the SDK sends OpenQASM 3 circuits, which may hold OpenPulse. Redraw assets/img/index/tergite-overview.svg. -->
 ![](./assets/img/index/tergite-overview.svg){width=100%}
   
     

@@ -430,11 +430,14 @@ ul.task-list li input[type="checkbox"] {
 <li>one or more <strong>light workers</strong>, which postprocess the jobs of every device.</li>
 </ul>
 <p>They share no memory: they meet in an SQL database, SQLite by default, and a storage folder for the job files and results.</p>
-<!-- TODO: assets/img/developer/system_design/2_backend/tergite-backend-flows.svg still shows the job registration,
-preprocessing, execution and postprocessing workers of the RQ queues and an OpenPulse experiment; redraw it for the
-dispatcher, its heavy and light workers and OpenQASM 3 jobs before showing it here again. -->
 <section id="flows" class="level2">
 <h2 class="anchored" data-anchor-id="flows">Flows</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/img/developer/system_design/2_backend/tergite-backend-flows.svg" class="img-fluid figure-img"></p>
+<figcaption>Tergite backend flows</figcaption>
+</figure>
+</div>
 <section id="before-arrival" class="level3">
 <h3 class="anchored" data-anchor-id="before-arrival">Before arrival</h3>
 <p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> is used by the experimentalist to specify the quantum circuits, or the pulses, to run on the quantum computer. It registers the job with the <a href="../../developer/system_design/3_public_api.html">public API</a>, which gets it a job token from the backend, and then uploads the job file, with that token, to the <a href="https://github.com/tergite/tergite-backend">Tergite backend</a>.</p>
@@ -492,7 +495,12 @@ dispatcher, its heavy and light workers and OpenQASM 3 jobs before showing it he
 <h3 class="anchored" data-anchor-id="compiling-openqasm-3">Compiling OpenQASM 3</h3>
 <p>The real control devices in current use are produced by <a href="https://www.qblox.com/">Qblox</a>. Simulated devices are simulated chips behind dummy Qblox clusters, so both are compiled the same way.</p>
 <p>The backend parses each circuit, OpenPulse included, and translates its gates into the device’s native gates. It then compiles them, with the device’s own calibration, into a quantify <code>Schedule</code> for the Qblox clusters. A device that takes pulse-level jobs plays their OpenPulse on the frames it publishes, named after its ports (<code>q12_drive</code>, <code>q12_readout</code>, <code>q12_q13_coupler</code>), within the <code>pulse_limits</code> of its backend config.</p>
-<!-- TODO: add the compilation process as a diagram -->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../../assets/img/developer/system_design/2_backend/tergite-backend-compilation.svg" class="img-fluid figure-img"></p>
+<figcaption>Compiling a job’s OpenQASM 3</figcaption>
+</figure>
+</div>
 </section>
 <section id="recalibration" class="level3">
 <h3 class="anchored" data-anchor-id="recalibration">Recalibration</h3>

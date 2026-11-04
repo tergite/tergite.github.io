@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Tergite backend flows</title>
+  <desc>A job's way through the backend: the SDK uploads its job file to the API, which stores it in the SQL
+  database; each device's heavy worker claims it to preprocess and execute it on the device, and a light worker
+  claims it to postprocess it; the workers tell MSS of the job and the device over its websocket.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="960" height="560" fill="#ffffff"/>
+
+  <!-- the SDK and MSS, outside the backend -->
+  <rect x="20" y="70" width="130" height="60" rx="10" fill="#f5f5f5" stroke="#222"/>
+  <text x="85" y="105" text-anchor="middle">SDK</text>
+  <rect x="790" y="460" width="150" height="60" rx="10" fill="#f5f5f5" stroke="#222"/>
+  <text x="865" y="495" text-anchor="middle">MSS</text>
+
+  <!-- the backend -->
+  <rect x="200" y="20" width="560" height="520" rx="14" fill="none" stroke="#888" stroke-dasharray="8 6"/>
+  <text x="220" y="45" fill="#555">Backend (BCC)</text>
+
+  <rect x="230" y="70" width="150" height="60" rx="10" fill="#dae8fc" stroke="#222"/>
+  <text x="305" y="98" text-anchor="middle">API</text>
+  <text x="305" y="116" text-anchor="middle" font-size="12" fill="#333">REST, on port 8000</text>
+
+  <rect x="470" y="60" width="260" height="90" rx="10" fill="#fff2cc" stroke="#222"/>
+  <text x="600" y="86" text-anchor="middle">SQL database</text>
+  <text x="600" y="106" text-anchor="middle" font-size="12" fill="#333">a job is a row, at its stage:</text>
+  <text x="600" y="124" text-anchor="middle" font-size="12" fill="#333">PRE_PROC → EXEC → PST_PROC</text>
+  <text x="600" y="140" text-anchor="middle" font-size="12" fill="#333">and the bookings, the device's state</text>
+
+  <rect x="230" y="250" width="260" height="110" rx="10" fill="#d5e8d4" stroke="#222"/>
+  <text x="360" y="276" text-anchor="middle">Heavy worker, one per device</text>
+  <text x="360" y="298" text-anchor="middle" font-size="12" fill="#333">preprocesses: compiles the circuits</text>
+  <text x="360" y="315" text-anchor="middle" font-size="12" fill="#333">executes, by the bookings</text>
+  <text x="360" y="332" text-anchor="middle" font-size="12" fill="#333">recalibrates with tergite-tuner</text>
+
+  <rect x="530" y="250" width="200" height="110" rx="10" fill="#d5e8d4" stroke="#222"/>
+  <text x="630" y="276" text-anchor="middle">Light workers</text>
+  <text x="630" y="298" text-anchor="middle" font-size="12" fill="#333">postprocess every</text>
+  <text x="630" y="315" text-anchor="middle" font-size="12" fill="#333">device's jobs: discriminate</text>
+  <text x="630" y="332" text-anchor="middle" font-size="12" fill="#333">and store the results</text>
+
+  <rect x="230" y="440" width="260" height="70" rx="10" fill="#f8cecc" stroke="#222"/>
+  <text x="360" y="468" text-anchor="middle">Qblox clusters, or a simulated</text>
+  <text x="360" y="486" text-anchor="middle">chip behind dummy clusters</text>
+
+  <!-- the job's way -->
+  <line x1="150" y1="100" x2="226" y2="100" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="188" y="88" text-anchor="middle" font-size="11" fill="#333">job file</text>
+  <line x1="380" y1="100" x2="466" y2="100" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="423" y="88" text-anchor="middle" font-size="11" fill="#333">stores it</text>
+
+  <line x1="560" y1="150" x2="420" y2="246" stroke="#222" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="470" y="192" text-anchor="end" font-size="11" fill="#333">claims its next stage</text>
+  <line x1="640" y1="150" x2="640" y2="246" stroke="#222" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="648" y="205" font-size="11" fill="#333">claims PST_PROC</text>
+
+  <line x1="360" y1="360" x2="360" y2="436" stroke="#222" stroke-width="1.6" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="368" y="402" font-size="11" fill="#333">schedules, results</text>
+
+  <!-- what the workers tell MSS -->
+  <path d="M 490 330 C 600 400, 700 430, 786 480" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <path d="M 730 330 C 770 380, 800 420, 830 456" fill="none" stroke="#222" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <text x="560" y="478" font-size="11" fill="#333">events over MSS's websocket:</text>
+  <text x="560" y="492" font-size="11" fill="#333">job updated, recalibrated,</text>
+  <text x="560" y="506" font-size="11" fill="#333">initialized, switched off or on</text>
+</svg>

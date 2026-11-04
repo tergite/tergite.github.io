@@ -14,11 +14,10 @@ One backend process tree runs:
 
 They share no memory: they meet in an SQL database, SQLite by default, and a storage folder for the job files and results.
 
-<!-- TODO: assets/img/developer/system_design/2_backend/tergite-backend-flows.svg still shows the job registration,
-preprocessing, execution and postprocessing workers of the RQ queues and an OpenPulse experiment; redraw it for the
-dispatcher, its heavy and light workers and OpenQASM 3 jobs before showing it here again. -->
 
 ## Flows
+
+![Tergite backend flows](../../assets/img/developer/system_design/2_backend/tergite-backend-flows.svg)
 
 ### Before arrival
 
@@ -70,7 +69,7 @@ It then compiles them, with the device's own calibration, into a quantify `Sched
 A device that takes pulse-level jobs plays their OpenPulse on the frames it publishes, named after its ports
 (`q12_drive`, `q12_readout`, `q12_q13_coupler`), within the `pulse_limits` of its backend config.
 
-<!-- TODO: add the compilation process as a diagram -->
+![Compiling a job's OpenQASM 3](../../assets/img/developer/system_design/2_backend/tergite-backend-compilation.svg)
 
 ### Recalibration
 
