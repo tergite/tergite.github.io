@@ -16,6 +16,16 @@ The stack has three parts, and we will set up each in turn:
 - the SDK, [tergite](https://github.com/tergite/tergite){.external target="_blank"}, with which we
   send a job and read its results
 
+The backend runs a simulated device, `sim_2q`: two transmons and their coupler, simulated behind
+dummy Qblox clusters. Its jobs are compiled for the clusters as they would be for real hardware,
+and each schedule is played on the simulated chip, so its results are those of a noisy device.
+
+You can set up MSS and the backend in one of two ways:
+
+- [Install their packages](#setup-the-frontend), on Debian 13 or Ubuntu 24.04 onwards (amd64) or
+  macOS on Apple silicon, where they run as system services.
+- [Run them from source](#or-run-from-source), on Linux or macOS, e.g. to work on them.
+
 ## Prerequisites
 
 - A computer running Debian 13 or Ubuntu 24.04 or later on amd64, or macOS on Apple silicon
@@ -24,12 +34,24 @@ The stack has three parts, and we will set up each in turn:
 - [Conda](https://docs.anaconda.com/free/miniconda/index.html), for the SDK's Python 3.13.
   (_You could simply have python +3.13 installed instead._)
 - A [GitHub](https://github.com) account, to log in to the dashboard with.
+- To run from source: [git](https://git-scm.com/downloads){.external target="_blank"},
+  [uv](https://docs.astral.sh/uv/getting-started/installation/){.external target="_blank"},
+  [Node.js 20.12 or later](https://nodejs.org/){.external target="_blank"}, to build the dashboard,
+  and [OpenSSL](https://www.openssl.org/){.external target="_blank"}, to create the key pairs.
 
 ::: {.callout-note}
 MSS and the backend run as system services, installed from their packages. Docker, Redis and
 Mongo Compass are no longer needed, and neither is MongoDB: on Debian and Ubuntu, MSS's package
 sets up a local PostgreSQL for it, and the backend keeps its jobs in SQLite.
 :::
+
+## Create a GitHub OAuth App
+
+MSS has no login of its own: users log in through an OAuth2 provider, here GitHub.
+
+- Create a new GitHub OAuth app via the [official instructions](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app){.external target="_blank"}, with
+**Homepage URL**: "http://127.0.0.1:8002/ui" and **Authorization callback URL**: "http://127.0.0.1:8002/auth/github/callback".
+  Copy its client ID and generate a client secret: let us call them `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
 
 ## Setup the Frontend
 
@@ -89,10 +111,6 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 
 :::
 
-- Create a new GitHub OAuth app via the [official instructions](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app){.external target="_blank"}, with
-**Homepage URL**: "http://127.0.0.1:8002/ui" and **Authorization callback URL**: "http://127.0.0.1:8002/auth/github/callback".
-  Copy its client ID and generate a client secret: let us call them `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
-
 ## Setup the Backend
 
 - Download the backend installer of the v2026.11.0 release from the
@@ -115,7 +133,7 @@ When asked for the name of a backend instance to create now, leave it empty: we 
 ```zsh
 sudo bcc-provision sim_2q --device sim_2q # <1>
 ```
-1. `sim_2q` is the instance's name, its `DEFAULT_PREFIX`, by which MSS and the SDK know the
+1. `sim_2q` is the instance's name, its `BCC_DEFAULT_PREFIX`, by which MSS and the SDK know the
    device; `--device sim_2q` makes it a simulated chip of two transmons and their coupler behind
    dummy clusters. It serves on port 8000 and reports to MSS at `http://localhost:8002`, the
    defaults of `--port` and `--mss-url`.
@@ -142,7 +160,7 @@ sudo install -m 0640 -g bcc /etc/tergite-mss/public-mss-key.pem /etc/bcc/sim_2q/
 sudo installer -pkg tergite-backend-*-macos-arm64.pkg -target /
 sudo /usr/local/sbin/bcc-provision sim_2q --device sim_2q # <1>
 ```
-1. `sim_2q` is the instance's name, its `DEFAULT_PREFIX`, by which MSS and the SDK know the
+1. `sim_2q` is the instance's name, its `BCC_DEFAULT_PREFIX`, by which MSS and the SDK know the
    device; `--device sim_2q` makes it a simulated chip of two transmons and their coupler behind
    dummy clusters. It serves on port 8000 and reports to MSS at `http://localhost:8002`, the
    defaults of `--port` and `--mss-url`. `/usr/local/sbin` is not on macOS's default `PATH`.
@@ -180,7 +198,7 @@ it in its config.
 - Copy the backend's public key to where the `tergite-mss` service can read it.
 
 ```zsh
-sudo cp /etc/bcc/sim_2q/public-bcc-key.pem /etc/tergite-mss/sim_2q-pub-key.pem
+sudo install -m 0640 -g tergite-mss /etc/bcc/sim_2q/public-bcc-key.pem /etc/tergite-mss/sim_2q-pub-key.pem
 ```
 
 - Open MSS's config.
@@ -260,7 +278,7 @@ journalctl -u bcc@sim_2q -f
 - Copy the backend's public key to where the MSS service can read it.
 
 ```zsh
-sudo cp /usr/local/etc/bcc/sim_2q/public-bcc-key.pem /usr/local/etc/tergite-mss/sim_2q-pub-key.pem
+sudo install -m 0640 -g _tergite-mss /usr/local/etc/bcc/sim_2q/public-bcc-key.pem /usr/local/etc/tergite-mss/sim_2q-pub-key.pem
 ```
 
 - Generate a secret for signing MSS's session tokens: let us call it `JWT_SECRET`.
@@ -350,13 +368,190 @@ sudo tail -f /usr/local/var/log/bcc/sim_2q.log
   - [http://localhost:8002/docs](http://localhost:8002/docs){.external target="_blank"} to see the interactive API docs of MSS
   - [http://localhost:8000/docs](http://localhost:8000/docs){.external target="_blank"} to see the interactive API docs of the backend
 
+## Or Run from Source
+
+Instead of installing the packages, as in the three sections above, you can run MSS and the
+backend from their repositories.
+
+We will clone both repositories side by side, in the same folder.
+
+- Open terminal.
+
+- Clone the [tergite-frontend](https://github.com/tergite/tergite-frontend) and
+  [tergite-backend](https://github.com/tergite/tergite-backend) repos
+
+```zsh
+git clone --branch v2026.11.0 https://github.com/tergite/tergite-frontend.git
+git clone --branch v2026.11.0 https://github.com/tergite/tergite-backend.git
+```
+
+### Setup the Frontend
+
+- Enter the tergite-frontend folder
+
+```zsh
+cd tergite-frontend
+```
+
+- Install MSS's dependencies, which uv puts in `.venv`
+
+```zsh
+uv sync --extra dev
+```
+
+- Build the dashboard. MSS serves the build at `/ui`.
+
+```zsh
+cd ui
+npm i
+npm run build
+cd ..
+```
+
+- Create the RSA key files for MSS, and copy its public key to the backend's folder
+
+```zsh
+## use param -aes-256-cbc for password-protection, and set private_key_password in [general]
+openssl genpkey -algorithm RSA -out private-mss-key.pem -pkeyopt rsa_keygen_bits:4096
+openssl rsa -pubout -in private-mss-key.pem -out public-mss-key.pem
+cp public-mss-key.pem ../tergite-backend/
+```
+
+- Create the `mss-config.toml` file. MSS keeps its data in an SQLite database in this folder.
+
+```zsh
+cat > mss-config.toml <<EOF
+[general]
+mss_port = 8002
+environment = "development"
+
+[database]
+name = "tergite-mss"
+url = "sqlite+aiosqlite:///$PWD/mss.sqlite"
+
+[[backends]]
+name = "sim_2q"
+url = "http://localhost:8000"
+public_key_path = "bcc_certs/public-bcc-key.pem"
+# MSS and the backend are on the same machine
+is_strict_ip = false
+
+# QPU seconds every user's personal project gets on their first login
+[projects]
+personal_qpu_seconds = 3600
+
+[auth]
+jwt_secret = "$(openssl rand -hex 32)"
+jwt_ttl = 3600
+cookie_domain = "127.0.0.1"
+cookie_name = "tergiteauth"
+
+[[auth.clients]]
+name = "github"
+client_id = "GITHUB_CLIENT_ID"
+client_secret = "GITHUB_CLIENT_SECRET"
+redirect_url = "http://127.0.0.1:8002/auth/github/callback"
+client_type = "github"
+email_regex = ".*"
+# change this if your email is not a gmail.com
+email_domain = "gmail.com"
+roles = ["admin", "user"]
+EOF
+```
+
+- **Note: Replace GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in `mss-config.toml` with the values
+  you got earlier, and `email_domain` with the domain of the email address you will log in with.**
+
+_Note: Every other setting, and what it does, is in `mss-config.example.toml`._
+
+### Setup the Backend
+
+- Enter the tergite-backend folder
+
+```zsh
+cd ../tergite-backend
+```
+
+- Install dependencies, the same for a device on Qblox clusters and for a simulated one
+
+```zsh
+uv sync --dev
+```
+
+- Create the RSA key files for the backend, and copy its public key to MSS's `bcc_certs` folder
+
+```zsh
+## use param -aes-256-cbc for password-protection, and set BCC_PRIVATE_KEY_PASSWORD in .env
+openssl genpkey -algorithm RSA -out private-bcc-key.pem -pkeyopt rsa_keygen_bits:4096
+openssl rsa -pubout -in private-bcc-key.pem -out public-bcc-key.pem
+mkdir -p ../tergite-frontend/bcc_certs
+cp public-bcc-key.pem ../tergite-frontend/bcc_certs/
+```
+
+- Copy the simulated device's configs from the test fixtures: its backend config, whose
+  `[simulator]` section is what makes it simulated, its calibration seed, its dummy clusters
+  and the configs [tergite-tuner](https://github.com/tergite/tergite-tuner) recalibrates it with.
+
+```zsh
+cp tests/fixtures/backend_config.simq2.toml backend_config.toml
+cp tests/fixtures/sim_2q.seed.toml calibration.seed.toml
+cp tests/fixtures/dummy-quantify-config.json quantify-config.json
+cp tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml
+cp tests/fixtures/chip_calib_device_config.toml device_config.calib.toml
+cp tests/fixtures/chip_node_config.toml node_config.calib.toml
+cp tests/fixtures/dummy_spi_config.calib.toml spi_config.calib.toml
+```
+
+_Note: For the one-transmon device, copy `backend_config.simq1.toml` and `sim_1q.seed.toml`
+instead, and use `sim_1q` as its name below and in MSS's config._
+
+- Create the `.env` file. Its `BCC_DEFAULT_PREFIX` is the name MSS knows the backend by.
+
+```zsh
+cat > .env <<EOF
+BCC_DEFAULT_PREFIX=sim_2q
+BCC_EXECUTOR_TYPE=quantify
+BCC_PORT=8000
+BCC_MACHINE_ROOT_URL=http://localhost:8000
+BCC_MSS_MACHINE_ROOT_URL=http://localhost:8002
+BCC_JWT_SECRET=$(openssl rand -hex 32)
+EOF
+```
+
+_Note: Every other setting, its default and what it does, is in `.env.example`. By default,
+the backend finds the configs, the calibration seed and the keys above in this folder._
+
+### Start MSS and the Backend
+
+- Start MSS in the tergite-frontend folder
+
+```zsh
+cd ../tergite-frontend
+uv run ./start_mss.sh
+```
+
+- Open another terminal, in the folder holding both repos, and start the backend in the
+  tergite-backend folder
+
+```zsh
+cd tergite-backend
+source .venv/bin/activate
+./dev/start_bcc.sh
+```
+
+- Open your browser at
+
+  - [http://localhost:8002/docs](http://localhost:8002/docs){.external target="_blank"} to see MSS's interactive API docs
+  - [http://localhost:8000/docs](http://localhost:8000/docs){.external target="_blank"} to see the backend's interactive API docs
+
 ## Get an API Token
 
 - Open your browser at [http://127.0.0.1:8002/ui](http://127.0.0.1:8002/ui){.external target="_blank"}
   to see the dashboard, which MSS serves, and log in with GitHub.
 
 <!-- TODO: MSS always sets its session cookie Secure, and this guide serves it over plain
-http://127.0.0.1. Confirm the login works there in the browsers we point newcomers to. -->
+http://127.0.0.1. Chromium keeps such a cookie on http://127.0.0.1, and does not send it to
+localhost (checked with a server setting MSS's cookie attributes); confirm Safari and Firefox. -->
 
 ::: {layout-ncol=1}
 ![](../assets/img/tutorials/adding_authentication/dashboard-login.png)
@@ -364,6 +559,12 @@ http://127.0.0.1. Confirm the login works there in the browsers we point newcome
 
 - Check that the `sim_2q` device is listed as online under "Devices". It may take a minute
   after the backend starts.
+
+_Note: The device starts with the calibration in its seed, and recalibrates with
+tergite-tuner, as a device on real clusters does, a day after it starts, in a minute or three.
+Set `BCC_SHOULD_RECALIBRATE_AT_START=true` in its env file (`/etc/bcc/sim_2q/backend.env` for
+the package, `.env` from source) to recalibrate as it starts, and
+`BCC_DEFAULT_RECALIBRATION_INTERVAL` to change the interval, in seconds._
 
 - Select your personal project, named after your email address, e.g. "john.doe (personal)",
   in the "Project" menu of the top bar. (The screenshot shows a project called "Test 1".)
@@ -492,10 +693,3 @@ python main.py
 
 <!-- TODO: Paste the output of a real run against the v2026.11.0 sim_2q device here, e.g.
 {'00': ..., '11': ..., '01': ..., '10': ...}. -->
-
-::: {.callout-note}
-Instead of installing the packages, MSS and the backend can be run from a checkout of their
-repositories, with [uv](https://docs.astral.sh/uv/){.external target="_blank"}: see the Development
-section of the [tergite-frontend README](https://github.com/tergite/tergite-frontend#development){.external target="_blank"}
-and the Quick Start of the [tergite-backend README](https://github.com/tergite/tergite-backend#quick-start){.external target="_blank"}.
-:::

@@ -324,10 +324,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
  <span class="dropdown-text">Resource Management</span></a>
   </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
- <span class="dropdown-text">Quick Start with a dummy cluster</span></a>
-  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -469,12 +465,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Resource Management</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/08_quick_start_dummy_cluster.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick Start with a dummy cluster</span></a>
-  </div>
-</li>
       </ul>
   </li>
     </ul>
@@ -488,9 +478,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#prerequisites" id="toc-prerequisites" class="nav-link active" data-scroll-target="#prerequisites">Prerequisites</a></li>
+  <li><a href="#create-a-github-oauth-app" id="toc-create-a-github-oauth-app" class="nav-link" data-scroll-target="#create-a-github-oauth-app">Create a GitHub OAuth App</a></li>
   <li><a href="#setup-the-frontend" id="toc-setup-the-frontend" class="nav-link" data-scroll-target="#setup-the-frontend">Setup the Frontend</a></li>
   <li><a href="#setup-the-backend" id="toc-setup-the-backend" class="nav-link" data-scroll-target="#setup-the-backend">Setup the Backend</a></li>
   <li><a href="#connect-the-frontend-and-the-backend" id="toc-connect-the-frontend-and-the-backend" class="nav-link" data-scroll-target="#connect-the-frontend-and-the-backend">Connect the Frontend and the Backend</a></li>
+  <li><a href="#or-run-from-source" id="toc-or-run-from-source" class="nav-link" data-scroll-target="#or-run-from-source">Or Run from Source</a>
+  <ul class="collapse">
+  <li><a href="#setup-the-frontend-1" id="toc-setup-the-frontend-1" class="nav-link" data-scroll-target="#setup-the-frontend-1">Setup the Frontend</a></li>
+  <li><a href="#setup-the-backend-1" id="toc-setup-the-backend-1" class="nav-link" data-scroll-target="#setup-the-backend-1">Setup the Backend</a></li>
+  <li><a href="#start-mss-and-the-backend" id="toc-start-mss-and-the-backend" class="nav-link" data-scroll-target="#start-mss-and-the-backend">Start MSS and the Backend</a></li>
+  </ul></li>
   <li><a href="#get-an-api-token" id="toc-get-an-api-token" class="nav-link" data-scroll-target="#get-an-api-token">Get an API Token</a></li>
   <li><a href="#run-an-experiment" id="toc-run-an-experiment" class="nav-link" data-scroll-target="#run-an-experiment">Run an Experiment</a></li>
   </ul>
@@ -527,6 +524,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>the backend, <a href="https://github.com/tergite/tergite-backend" class="external" target="_blank">tergite-backend</a>: the Backend Control Computer (BCC), which runs the jobs of a device, here a simulated one</li>
 <li>the SDK, <a href="https://github.com/tergite/tergite" class="external" target="_blank">tergite</a>, with which we send a job and read its results</li>
 </ul>
+<p>The backend runs a simulated device, <code>sim_2q</code>: two transmons and their coupler, simulated behind dummy Qblox clusters. Its jobs are compiled for the clusters as they would be for real hardware, and each schedule is played on the simulated chip, so its results are those of a noisy device.</p>
+<p>You can set up MSS and the backend in one of two ways:</p>
+<ul>
+<li><a href="#setup-the-frontend">Install their packages</a>, on Debian 13 or Ubuntu 24.04 onwards (amd64) or macOS on Apple silicon, where they run as system services.</li>
+<li><a href="#or-run-from-source">Run them from source</a>, on Linux or macOS, e.g.&nbsp;to work on them.</li>
+</ul>
 <section id="prerequisites" class="level2">
 <h2 class="anchored" data-anchor-id="prerequisites">Prerequisites</h2>
 <ul>
@@ -534,6 +537,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>An account on it that may use <code>sudo</code>.</li>
 <li><a href="https://docs.anaconda.com/free/miniconda/index.html">Conda</a>, for the SDK’s Python 3.13. (<em>You could simply have python +3.13 installed instead.</em>)</li>
 <li>A <a href="https://github.com">GitHub</a> account, to log in to the dashboard with.</li>
+<li>To run from source: <a href="https://git-scm.com/downloads" class="external" target="_blank">git</a>, <a href="https://docs.astral.sh/uv/getting-started/installation/" class="external" target="_blank">uv</a>, <a href="https://nodejs.org/" class="external" target="_blank">Node.js 20.12 or later</a>, to build the dashboard, and <a href="https://www.openssl.org/" class="external" target="_blank">OpenSSL</a>, to create the key pairs.</li>
 </ul>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -548,6 +552,13 @@ Note
 <p>MSS and the backend run as system services, installed from their packages. Docker, Redis and Mongo Compass are no longer needed, and neither is MongoDB: on Debian and Ubuntu, MSS’s package sets up a local PostgreSQL for it, and the backend keeps its jobs in SQLite.</p>
 </div>
 </div>
+</section>
+<section id="create-a-github-oauth-app" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-github-oauth-app">Create a GitHub OAuth App</h2>
+<p>MSS has no login of its own: users log in through an OAuth2 provider, here GitHub.</p>
+<ul>
+<li>Create a new GitHub OAuth app via the <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app" class="external" target="_blank">official instructions</a>, with <strong>Homepage URL</strong>: “http://127.0.0.1:8002/ui” and <strong>Authorization callback URL</strong>: “http://127.0.0.1:8002/auth/github/callback”. Copy its client ID and generate a client secret: let us call them <code>GITHUB_CLIENT_ID</code> and <code>GITHUB_CLIENT_SECRET</code>.</li>
+</ul>
 </section>
 <section id="setup-the-frontend" class="level2">
 <h2 class="anchored" data-anchor-id="setup-the-frontend">Setup the Frontend</h2>
@@ -588,9 +599,6 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 </div>
 </div>
 </div>
-<ul>
-<li>Create a new GitHub OAuth app via the <a href="https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app" class="external" target="_blank">official instructions</a>, with <strong>Homepage URL</strong>: “http://127.0.0.1:8002/ui” and <strong>Authorization callback URL</strong>: “http://127.0.0.1:8002/auth/github/callback”. Copy its client ID and generate a client secret: let us call them <code>GITHUB_CLIENT_ID</code> and <code>GITHUB_CLIENT_SECRET</code>.</li>
-</ul>
 </section>
 <section id="setup-the-backend" class="level2">
 <h2 class="anchored" data-anchor-id="setup-the-backend">Setup the Backend</h2>
@@ -604,11 +612,11 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./tergite-backend_<span class="pp">*</span>_amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When asked for the name of a backend instance to create now, leave it empty: we create it next.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-13"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-26"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><button class="code-annotation-anchor" data-target-cell="annotated-cell-26" data-target-annotation="1">1</button><span id="annotated-cell-26-1" class="code-annotation-target"><a href="#annotated-cell-26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-13" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-26" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-13" data-code-lines="1" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>.</span>
+<span data-code-cell="annotated-cell-26" data-code-lines="1" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>BCC_DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>.</span>
 </dd>
 </dl>
 <p>Provisioning writes the instance’s <code>backend.env</code>, its key pair and its configs into <code>/etc/bcc/sim_2q/</code>, and its calibration seed into <code>/var/lib/bcc/sim_2q/calibration.seed.toml</code>. A simulated device needs none of them edited.</p>
@@ -622,12 +630,12 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 0640 <span class="at">-g</span> bcc /etc/tergite-mss/public-mss-key.pem /etc/bcc/sim_2q/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-16"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><span id="annotated-cell-16-1"><a href="#annotated-cell-16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> installer <span class="at">-pkg</span> tergite-backend-<span class="pp">*</span>-macos-arm64.pkg <span class="at">-target</span> /</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-2" class="code-annotation-target"><a href="#annotated-cell-16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> /usr/local/sbin/bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-29"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><span id="annotated-cell-29-1"><a href="#annotated-cell-29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> installer <span class="at">-pkg</span> tergite-backend-<span class="pp">*</span>-macos-arm64.pkg <span class="at">-target</span> /</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="1">1</button><span id="annotated-cell-29-2" class="code-annotation-target"><a href="#annotated-cell-29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> /usr/local/sbin/bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-16" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-29" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-16" data-code-lines="2" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>. <code>/usr/local/sbin</code> is not on macOS’s default <code>PATH</code>.</span>
+<span data-code-cell="annotated-cell-29" data-code-lines="2" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>BCC_DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>. <code>/usr/local/sbin</code> is not on macOS’s default <code>PATH</code>.</span>
 </dd>
 </dl>
 <p>Provisioning writes the instance’s <code>backend.env</code>, its key pair and its configs into <code>/usr/local/etc/bcc/sim_2q/</code>, and its calibration seed into <code>/usr/local/var/bcc/sim_2q/calibration.seed.toml</code>. A simulated device needs none of them edited.</p>
@@ -654,7 +662,7 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <ul>
 <li>Copy the backend’s public key to where the <code>tergite-mss</code> service can read it.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp /etc/bcc/sim_2q/public-bcc-key.pem /etc/tergite-mss/sim_2q-pub-key.pem</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 0640 <span class="at">-g</span> tergite-mss /etc/bcc/sim_2q/public-bcc-key.pem /etc/tergite-mss/sim_2q-pub-key.pem</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Open MSS’s config.</li>
 </ul>
@@ -662,71 +670,71 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <ul>
 <li>Update it to the following content, keeping the secrets and database URL provisioning wrote.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-21"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-21-1"><a href="#annotated-cell-21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /etc/tergite-mss/mss-config.toml</span></span>
-<span id="annotated-cell-21-2"><a href="#annotated-cell-21-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-21-3"><a href="#annotated-cell-21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
-<span id="annotated-cell-21-4"><a href="#annotated-cell-21-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="1">1</button><span id="annotated-cell-21-5" class="code-annotation-target"><a href="#annotated-cell-21-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"..."</span></span>
-<span id="annotated-cell-21-6"><a href="#annotated-cell-21-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-21-7"><a href="#annotated-cell-21-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
-<span id="annotated-cell-21-8"><a href="#annotated-cell-21-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
-<span id="annotated-cell-21-9"><a href="#annotated-cell-21-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"postgresql+asyncpg://tergite_mss:...@localhost:5432/tergite_mss"</span></span>
-<span id="annotated-cell-21-10"><a href="#annotated-cell-21-10" aria-hidden="true" tabindex="-1"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="2">2</button><span id="annotated-cell-21-11" class="code-annotation-target"><a href="#annotated-cell-21-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="3">3</button><span id="annotated-cell-21-12" class="code-annotation-target"><a href="#annotated-cell-21-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
-<span id="annotated-cell-21-13"><a href="#annotated-cell-21-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
-<span id="annotated-cell-21-14"><a href="#annotated-cell-21-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="4">4</button><span id="annotated-cell-21-15" class="code-annotation-target"><a href="#annotated-cell-21-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="annotated-cell-21-16"><a href="#annotated-cell-21-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-21-17"><a href="#annotated-cell-21-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="5">5</button><span id="annotated-cell-21-18" class="code-annotation-target"><a href="#annotated-cell-21-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
-<span id="annotated-cell-21-19"><a href="#annotated-cell-21-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-21-20"><a href="#annotated-cell-21-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
-<span id="annotated-cell-21-21"><a href="#annotated-cell-21-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"..."</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="6">6</button><span id="annotated-cell-21-22" class="code-annotation-target"><a href="#annotated-cell-21-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
-<span id="annotated-cell-21-23"><a href="#annotated-cell-21-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
-<span id="annotated-cell-21-24"><a href="#annotated-cell-21-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-21-25"><a href="#annotated-cell-21-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
-<span id="annotated-cell-21-26"><a href="#annotated-cell-21-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="7">7</button><span id="annotated-cell-21-27" class="code-annotation-target"><a href="#annotated-cell-21-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
-<span id="annotated-cell-21-28"><a href="#annotated-cell-21-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
-<span id="annotated-cell-21-29"><a href="#annotated-cell-21-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
-<span id="annotated-cell-21-30"><a href="#annotated-cell-21-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<span id="annotated-cell-21-31"><a href="#annotated-cell-21-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-21" data-target-annotation="8">8</button><span id="annotated-cell-21-32" class="code-annotation-target"><a href="#annotated-cell-21-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
-<span id="annotated-cell-21-33"><a href="#annotated-cell-21-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-34"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-34-1"><a href="#annotated-cell-34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /etc/tergite-mss/mss-config.toml</span></span>
+<span id="annotated-cell-34-2"><a href="#annotated-cell-34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-34-3"><a href="#annotated-cell-34-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
+<span id="annotated-cell-34-4"><a href="#annotated-cell-34-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="1">1</button><span id="annotated-cell-34-5" class="code-annotation-target"><a href="#annotated-cell-34-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"..."</span></span>
+<span id="annotated-cell-34-6"><a href="#annotated-cell-34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-34-7"><a href="#annotated-cell-34-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
+<span id="annotated-cell-34-8"><a href="#annotated-cell-34-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
+<span id="annotated-cell-34-9"><a href="#annotated-cell-34-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"postgresql+asyncpg://tergite_mss:...@localhost:5432/tergite_mss"</span></span>
+<span id="annotated-cell-34-10"><a href="#annotated-cell-34-10" aria-hidden="true" tabindex="-1"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="2">2</button><span id="annotated-cell-34-11" class="code-annotation-target"><a href="#annotated-cell-34-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="3">3</button><span id="annotated-cell-34-12" class="code-annotation-target"><a href="#annotated-cell-34-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
+<span id="annotated-cell-34-13"><a href="#annotated-cell-34-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
+<span id="annotated-cell-34-14"><a href="#annotated-cell-34-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="4">4</button><span id="annotated-cell-34-15" class="code-annotation-target"><a href="#annotated-cell-34-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="annotated-cell-34-16"><a href="#annotated-cell-34-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-34-17"><a href="#annotated-cell-34-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="5">5</button><span id="annotated-cell-34-18" class="code-annotation-target"><a href="#annotated-cell-34-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
+<span id="annotated-cell-34-19"><a href="#annotated-cell-34-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-34-20"><a href="#annotated-cell-34-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
+<span id="annotated-cell-34-21"><a href="#annotated-cell-34-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"..."</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="6">6</button><span id="annotated-cell-34-22" class="code-annotation-target"><a href="#annotated-cell-34-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
+<span id="annotated-cell-34-23"><a href="#annotated-cell-34-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
+<span id="annotated-cell-34-24"><a href="#annotated-cell-34-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-34-25"><a href="#annotated-cell-34-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
+<span id="annotated-cell-34-26"><a href="#annotated-cell-34-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="7">7</button><span id="annotated-cell-34-27" class="code-annotation-target"><a href="#annotated-cell-34-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
+<span id="annotated-cell-34-28"><a href="#annotated-cell-34-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
+<span id="annotated-cell-34-29"><a href="#annotated-cell-34-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
+<span id="annotated-cell-34-30"><a href="#annotated-cell-34-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<span id="annotated-cell-34-31"><a href="#annotated-cell-34-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="8">8</button><span id="annotated-cell-34-32" class="code-annotation-target"><a href="#annotated-cell-34-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
+<span id="annotated-cell-34-33"><a href="#annotated-cell-34-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-21" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="5,9,21" data-code-annotation="1">Keep the value provisioning wrote.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="5,9,21" data-code-annotation="1">Keep the value provisioning wrote.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="11" data-code-annotation="2">This replaces the <code>backends = []</code> line provisioning wrote: TOML refuses a file with both.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="11" data-code-annotation="2">This replaces the <code>backends = []</code> line provisioning wrote: TOML refuses a file with both.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="6">6</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="22" data-code-annotation="6">It must be the host you open the dashboard at.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="22" data-code-annotation="6">It must be the host you open the dashboard at.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="7">7</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="7">7</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="27,28" data-code-annotation="7">Replace with the values of your GitHub OAuth app.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="27,28" data-code-annotation="7">Replace with the values of your GitHub OAuth app.</span>
 </dd>
-<dt data-target-cell="annotated-cell-21" data-target-annotation="8">8</dt>
+<dt data-target-cell="annotated-cell-34" data-target-annotation="8">8</dt>
 <dd>
-<span data-code-cell="annotated-cell-21" data-code-lines="32" data-code-annotation="8">Change this to the domain of the email address you log in with.</span>
+<span data-code-cell="annotated-cell-34" data-code-lines="32" data-code-annotation="8">Change this to the domain of the email address you log in with.</span>
 </dd>
 </dl>
 <ul>
@@ -747,7 +755,7 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <ul>
 <li>Copy the backend’s public key to where the MSS service can read it.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> cp /usr/local/etc/bcc/sim_2q/public-bcc-key.pem /usr/local/etc/tergite-mss/sim_2q-pub-key.pem</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 0640 <span class="at">-g</span> _tergite-mss /usr/local/etc/bcc/sim_2q/public-bcc-key.pem /usr/local/etc/tergite-mss/sim_2q-pub-key.pem</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Generate a secret for signing MSS’s session tokens: let us call it <code>JWT_SECRET</code>.</li>
 </ul>
@@ -759,75 +767,75 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <ul>
 <li>Update it with the following content.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-28"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-28-1"><a href="#annotated-cell-28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /usr/local/etc/tergite-mss/mss-config.toml</span></span>
-<span id="annotated-cell-28-2"><a href="#annotated-cell-28-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-28-3"><a href="#annotated-cell-28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
-<span id="annotated-cell-28-4"><a href="#annotated-cell-28-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="1">1</button><span id="annotated-cell-28-5" class="code-annotation-target"><a href="#annotated-cell-28-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"MSS_KEY_PASSWORD"</span></span>
-<span id="annotated-cell-28-6"><a href="#annotated-cell-28-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-28-7"><a href="#annotated-cell-28-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
-<span id="annotated-cell-28-8"><a href="#annotated-cell-28-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="2">2</button><span id="annotated-cell-28-9" class="code-annotation-target"><a href="#annotated-cell-28-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"sqlite+aiosqlite:////usr/local/var/tergite-mss/mss.sqlite"</span></span>
-<span id="annotated-cell-28-10"><a href="#annotated-cell-28-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-28-11"><a href="#annotated-cell-28-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="3">3</button><span id="annotated-cell-28-12" class="code-annotation-target"><a href="#annotated-cell-28-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
-<span id="annotated-cell-28-13"><a href="#annotated-cell-28-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
-<span id="annotated-cell-28-14"><a href="#annotated-cell-28-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/usr/local/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="4">4</button><span id="annotated-cell-28-15" class="code-annotation-target"><a href="#annotated-cell-28-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="annotated-cell-28-16"><a href="#annotated-cell-28-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-28-17"><a href="#annotated-cell-28-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="5">5</button><span id="annotated-cell-28-18" class="code-annotation-target"><a href="#annotated-cell-28-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
-<span id="annotated-cell-28-19"><a href="#annotated-cell-28-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-28-20"><a href="#annotated-cell-28-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="6">6</button><span id="annotated-cell-28-21" class="code-annotation-target"><a href="#annotated-cell-28-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"JWT_SECRET"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="7">7</button><span id="annotated-cell-28-22" class="code-annotation-target"><a href="#annotated-cell-28-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
-<span id="annotated-cell-28-23"><a href="#annotated-cell-28-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
-<span id="annotated-cell-28-24"><a href="#annotated-cell-28-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-28-25"><a href="#annotated-cell-28-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
-<span id="annotated-cell-28-26"><a href="#annotated-cell-28-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="8">8</button><span id="annotated-cell-28-27" class="code-annotation-target"><a href="#annotated-cell-28-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
-<span id="annotated-cell-28-28"><a href="#annotated-cell-28-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
-<span id="annotated-cell-28-29"><a href="#annotated-cell-28-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
-<span id="annotated-cell-28-30"><a href="#annotated-cell-28-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<span id="annotated-cell-28-31"><a href="#annotated-cell-28-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-28" data-target-annotation="9">9</button><span id="annotated-cell-28-32" class="code-annotation-target"><a href="#annotated-cell-28-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
-<span id="annotated-cell-28-33"><a href="#annotated-cell-28-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-41"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-41-1"><a href="#annotated-cell-41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /usr/local/etc/tergite-mss/mss-config.toml</span></span>
+<span id="annotated-cell-41-2"><a href="#annotated-cell-41-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-41-3"><a href="#annotated-cell-41-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
+<span id="annotated-cell-41-4"><a href="#annotated-cell-41-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="1">1</button><span id="annotated-cell-41-5" class="code-annotation-target"><a href="#annotated-cell-41-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"MSS_KEY_PASSWORD"</span></span>
+<span id="annotated-cell-41-6"><a href="#annotated-cell-41-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-41-7"><a href="#annotated-cell-41-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
+<span id="annotated-cell-41-8"><a href="#annotated-cell-41-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="2">2</button><span id="annotated-cell-41-9" class="code-annotation-target"><a href="#annotated-cell-41-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"sqlite+aiosqlite:////usr/local/var/tergite-mss/mss.sqlite"</span></span>
+<span id="annotated-cell-41-10"><a href="#annotated-cell-41-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-41-11"><a href="#annotated-cell-41-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="3">3</button><span id="annotated-cell-41-12" class="code-annotation-target"><a href="#annotated-cell-41-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
+<span id="annotated-cell-41-13"><a href="#annotated-cell-41-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
+<span id="annotated-cell-41-14"><a href="#annotated-cell-41-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/usr/local/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="4">4</button><span id="annotated-cell-41-15" class="code-annotation-target"><a href="#annotated-cell-41-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="annotated-cell-41-16"><a href="#annotated-cell-41-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-41-17"><a href="#annotated-cell-41-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="5">5</button><span id="annotated-cell-41-18" class="code-annotation-target"><a href="#annotated-cell-41-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
+<span id="annotated-cell-41-19"><a href="#annotated-cell-41-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-41-20"><a href="#annotated-cell-41-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="6">6</button><span id="annotated-cell-41-21" class="code-annotation-target"><a href="#annotated-cell-41-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"JWT_SECRET"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="7">7</button><span id="annotated-cell-41-22" class="code-annotation-target"><a href="#annotated-cell-41-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
+<span id="annotated-cell-41-23"><a href="#annotated-cell-41-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
+<span id="annotated-cell-41-24"><a href="#annotated-cell-41-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-41-25"><a href="#annotated-cell-41-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
+<span id="annotated-cell-41-26"><a href="#annotated-cell-41-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="8">8</button><span id="annotated-cell-41-27" class="code-annotation-target"><a href="#annotated-cell-41-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
+<span id="annotated-cell-41-28"><a href="#annotated-cell-41-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
+<span id="annotated-cell-41-29"><a href="#annotated-cell-41-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
+<span id="annotated-cell-41-30"><a href="#annotated-cell-41-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<span id="annotated-cell-41-31"><a href="#annotated-cell-41-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="9">9</button><span id="annotated-cell-41-32" class="code-annotation-target"><a href="#annotated-cell-41-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
+<span id="annotated-cell-41-33"><a href="#annotated-cell-41-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-28" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="5" data-code-annotation="1">The password you gave MSS’s private key.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="5" data-code-annotation="1">The password you gave MSS’s private key.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="9" data-code-annotation="2">A SQLite database in MSS’s own data folder; MSS also takes a MongoDB or PostgreSQL URL.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="9" data-code-annotation="2">A SQLite database in MSS’s own data folder; MSS also takes a MongoDB or PostgreSQL URL.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="6">6</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="21" data-code-annotation="6">The secret you generated above.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="21" data-code-annotation="6">The secret you generated above.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="7">7</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="7">7</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="22" data-code-annotation="7">It must be the host you open the dashboard at.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="22" data-code-annotation="7">It must be the host you open the dashboard at.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="8">8</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="8">8</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="27,28" data-code-annotation="8">Replace with the values of your GitHub OAuth app.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="27,28" data-code-annotation="8">Replace with the values of your GitHub OAuth app.</span>
 </dd>
-<dt data-target-cell="annotated-cell-28" data-target-annotation="9">9</dt>
+<dt data-target-cell="annotated-cell-41" data-target-annotation="9">9</dt>
 <dd>
-<span data-code-cell="annotated-cell-28" data-code-lines="32" data-code-annotation="9">Change this to the domain of the email address you log in with.</span>
+<span data-code-cell="annotated-cell-41" data-code-lines="32" data-code-annotation="9">Change this to the domain of the email address you log in with.</span>
 </dd>
 </dl>
 <ul>
@@ -855,13 +863,157 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 </ul></li>
 </ul>
 </section>
+<section id="or-run-from-source" class="level2">
+<h2 class="anchored" data-anchor-id="or-run-from-source">Or Run from Source</h2>
+<p>Instead of installing the packages, as in the three sections above, you can run MSS and the backend from their repositories.</p>
+<p>We will clone both repositories side by side, in the same folder.</p>
+<ul>
+<li><p>Open terminal.</p></li>
+<li><p>Clone the <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a> and <a href="https://github.com/tergite/tergite-backend">tergite-backend</a> repos</p></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> v2026.11.0 https://github.com/tergite/tergite-frontend.git</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone <span class="at">--branch</span> v2026.11.0 https://github.com/tergite/tergite-backend.git</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="setup-the-frontend-1" class="level3">
+<h3 class="anchored" data-anchor-id="setup-the-frontend-1">Setup the Frontend</h3>
+<ul>
+<li>Enter the tergite-frontend folder</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tergite-frontend</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Install MSS’s dependencies, which uv puts in <code>.venv</code></li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--extra</span> dev</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Build the dashboard. MSS serves the build at <code>/ui</code>.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ui</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> i</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="ex">npm</span> run build</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Create the RSA key files for MSS, and copy its public key to the backend’s folder</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co">## use param -aes-256-cbc for password-protection, and set private_key_password in [general]</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> genpkey <span class="at">-algorithm</span> RSA <span class="at">-out</span> private-mss-key.pem <span class="at">-pkeyopt</span> rsa_keygen_bits:4096</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> rsa <span class="at">-pubout</span> <span class="at">-in</span> private-mss-key.pem <span class="at">-out</span> public-mss-key.pem</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> public-mss-key.pem ../tergite-backend/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Create the <code>mss-config.toml</code> file. MSS keeps its data in an SQLite database in this folder.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> mss-config.toml <span class="op">&lt;&lt;EOF</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="st">[general]</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="st">mss_port = 8002</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="st">environment = "development"</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="st">[database]</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="st">name = "tergite-mss"</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="st">url = "sqlite+aiosqlite:///</span><span class="va">$PWD</span><span class="st">/mss.sqlite"</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="st">[[backends]]</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="st">name = "sim_2q"</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="st">url = "http://localhost:8000"</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a><span class="st">public_key_path = "bcc_certs/public-bcc-key.pem"</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a><span class="st"># MSS and the backend are on the same machine</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a><span class="st">is_strict_ip = false</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a><span class="st"># QPU seconds every user's personal project gets on their first login</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="st">[projects]</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a><span class="st">personal_qpu_seconds = 3600</span></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a><span class="st">[auth]</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a><span class="st">jwt_secret = "</span><span class="va">$(</span><span class="ex">openssl</span> rand <span class="at">-hex</span> 32<span class="va">)</span><span class="st">"</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a><span class="st">jwt_ttl = 3600</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a><span class="st">cookie_domain = "127.0.0.1"</span></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a><span class="st">cookie_name = "tergiteauth"</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-27"><a href="#cb27-27" aria-hidden="true" tabindex="-1"></a><span class="st">[[auth.clients]]</span></span>
+<span id="cb27-28"><a href="#cb27-28" aria-hidden="true" tabindex="-1"></a><span class="st">name = "github"</span></span>
+<span id="cb27-29"><a href="#cb27-29" aria-hidden="true" tabindex="-1"></a><span class="st">client_id = "GITHUB_CLIENT_ID"</span></span>
+<span id="cb27-30"><a href="#cb27-30" aria-hidden="true" tabindex="-1"></a><span class="st">client_secret = "GITHUB_CLIENT_SECRET"</span></span>
+<span id="cb27-31"><a href="#cb27-31" aria-hidden="true" tabindex="-1"></a><span class="st">redirect_url = "http://127.0.0.1:8002/auth/github/callback"</span></span>
+<span id="cb27-32"><a href="#cb27-32" aria-hidden="true" tabindex="-1"></a><span class="st">client_type = "github"</span></span>
+<span id="cb27-33"><a href="#cb27-33" aria-hidden="true" tabindex="-1"></a><span class="st">email_regex = ".*"</span></span>
+<span id="cb27-34"><a href="#cb27-34" aria-hidden="true" tabindex="-1"></a><span class="st"># change this if your email is not a gmail.com</span></span>
+<span id="cb27-35"><a href="#cb27-35" aria-hidden="true" tabindex="-1"></a><span class="st">email_domain = "gmail.com"</span></span>
+<span id="cb27-36"><a href="#cb27-36" aria-hidden="true" tabindex="-1"></a><span class="st">roles = ["admin", "user"]</span></span>
+<span id="cb27-37"><a href="#cb27-37" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><strong>Note: Replace GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in <code>mss-config.toml</code> with the values you got earlier, and <code>email_domain</code> with the domain of the email address you will log in with.</strong></li>
+</ul>
+<p><em>Note: Every other setting, and what it does, is in <code>mss-config.example.toml</code>.</em></p>
+</section>
+<section id="setup-the-backend-1" class="level3">
+<h3 class="anchored" data-anchor-id="setup-the-backend-1">Setup the Backend</h3>
+<ul>
+<li>Enter the tergite-backend folder</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../tergite-backend</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Install dependencies, the same for a device on Qblox clusters and for a simulated one</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> sync <span class="at">--dev</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Create the RSA key files for the backend, and copy its public key to MSS’s <code>bcc_certs</code> folder</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co">## use param -aes-256-cbc for password-protection, and set BCC_PRIVATE_KEY_PASSWORD in .env</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> genpkey <span class="at">-algorithm</span> RSA <span class="at">-out</span> private-bcc-key.pem <span class="at">-pkeyopt</span> rsa_keygen_bits:4096</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="ex">openssl</span> rsa <span class="at">-pubout</span> <span class="at">-in</span> private-bcc-key.pem <span class="at">-out</span> public-bcc-key.pem</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ../tergite-frontend/bcc_certs</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> public-bcc-key.pem ../tergite-frontend/bcc_certs/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Copy the simulated device’s configs from the test fixtures: its backend config, whose <code>[simulator]</code> section is what makes it simulated, its calibration seed, its dummy clusters and the configs <a href="https://github.com/tergite/tergite-tuner">tergite-tuner</a> recalibrates it with.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/backend_config.simq2.toml backend_config.toml</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/sim_2q.seed.toml calibration.seed.toml</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy-quantify-config.json quantify-config.json</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/chip_calib_device_config.toml device_config.calib.toml</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/chip_node_config.toml node_config.calib.toml</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy_spi_config.calib.toml spi_config.calib.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Note: For the one-transmon device, copy <code>backend_config.simq1.toml</code> and <code>sim_1q.seed.toml</code> instead, and use <code>sim_1q</code> as its name below and in MSS’s config.</em></p>
+<ul>
+<li>Create the <code>.env</code> file. Its <code>BCC_DEFAULT_PREFIX</code> is the name MSS knows the backend by.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="op">&gt;</span> .env <span class="op">&lt;&lt;EOF</span></span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a><span class="st">BCC_DEFAULT_PREFIX=sim_2q</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="st">BCC_EXECUTOR_TYPE=quantify</span></span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="st">BCC_PORT=8000</span></span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a><span class="st">BCC_MACHINE_ROOT_URL=http://localhost:8000</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a><span class="st">BCC_MSS_MACHINE_ROOT_URL=http://localhost:8002</span></span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a><span class="st">BCC_JWT_SECRET=</span><span class="va">$(</span><span class="ex">openssl</span> rand <span class="at">-hex</span> 32<span class="va">)</span></span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a><span class="op">EOF</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>Note: Every other setting, its default and what it does, is in <code>.env.example</code>. By default, the backend finds the configs, the calibration seed and the keys above in this folder.</em></p>
+</section>
+<section id="start-mss-and-the-backend" class="level3">
+<h3 class="anchored" data-anchor-id="start-mss-and-the-backend">Start MSS and the Backend</h3>
+<ul>
+<li>Start MSS in the tergite-frontend folder</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../tergite-frontend</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run ./start_mss.sh</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li>Open another terminal, in the folder holding both repos, and start the backend in the tergite-backend folder</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tergite-backend</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> .venv/bin/activate</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a><span class="ex">./dev/start_bcc.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<ul>
+<li><p>Open your browser at</p>
+<ul>
+<li><a href="http://localhost:8002/docs" class="external" target="_blank">http://localhost:8002/docs</a> to see MSS’s interactive API docs</li>
+<li><a href="http://localhost:8000/docs" class="external" target="_blank">http://localhost:8000/docs</a> to see the backend’s interactive API docs</li>
+</ul></li>
+</ul>
+</section>
+</section>
 <section id="get-an-api-token" class="level2">
 <h2 class="anchored" data-anchor-id="get-an-api-token">Get an API Token</h2>
 <ul>
 <li>Open your browser at <a href="http://127.0.0.1:8002/ui" class="external" target="_blank">http://127.0.0.1:8002/ui</a> to see the dashboard, which MSS serves, and log in with GitHub.</li>
 </ul>
 <!-- TODO: MSS always sets its session cookie Secure, and this guide serves it over plain
-http://127.0.0.1. Confirm the login works there in the browsers we point newcomers to. -->
+http://127.0.0.1. Chromium keeps such a cookie on http://127.0.0.1, and does not send it to
+localhost (checked with a server setting MSS's cookie attributes); confirm Safari and Firefox. -->
 <div class="quarto-layout-panel" data-layout-ncol="1">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: center;">
@@ -870,8 +1022,11 @@ http://127.0.0.1. Confirm the login works there in the browsers we point newcome
 </div>
 </div>
 <ul>
-<li><p>Check that the <code>sim_2q</code> device is listed as online under “Devices”. It may take a minute after the backend starts.</p></li>
-<li><p>Select your personal project, named after your email address, e.g.&nbsp;“john.doe (personal)”, in the “Project” menu of the top bar. (The screenshot shows a project called “Test 1”.)</p></li>
+<li>Check that the <code>sim_2q</code> device is listed as online under “Devices”. It may take a minute after the backend starts.</li>
+</ul>
+<p><em>Note: The device starts with the calibration in its seed, and recalibrates with tergite-tuner, as a device on real clusters does, a day after it starts, in a minute or three. Set <code>BCC_SHOULD_RECALIBRATE_AT_START=true</code> in its env file (<code>/etc/bcc/sim_2q/backend.env</code> for the package, <code>.env</code> from source) to recalibrate as it starts, and <code>BCC_DEFAULT_RECALIBRATION_INTERVAL</code> to change the interval, in seconds.</em></p>
+<ul>
+<li>Select your personal project, named after your email address, e.g.&nbsp;“john.doe (personal)”, in the “Project” menu of the top bar. (The screenshot shows a project called “Test 1”.)</li>
 </ul>
 <div class="quarto-layout-panel" data-layout-ncol="1">
 <div class="quarto-layout-row">
@@ -910,108 +1065,95 @@ Important
 <li><p>Open another terminal</p></li>
 <li><p>Create a new folder “tergite-test” and enter it</p></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> tergite-test</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tergite-test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> tergite-test</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> tergite-test</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Create conda environment and activate it</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> tergite <span class="at">-y</span> python=3.13</span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate tergite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> create <span class="at">-n</span> tergite <span class="at">-y</span> python=3.13</span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate tergite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Install the <a href="https://github.com/tergite/tergite">Tergite SDK</a>, which brings <a href="https://github.com/Qiskit/qiskit">qiskit</a> with it, by running the command below:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-3"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><button class="code-annotation-anchor" data-target-cell="annotated-cell-3" data-target-annotation="1">1</button><span id="annotated-cell-3-1" class="code-annotation-target"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="st">"tergite&gt;=2026.11.0"</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-16"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><button class="code-annotation-anchor" data-target-cell="annotated-cell-16" data-target-annotation="1">1</button><span id="annotated-cell-16-1" class="code-annotation-target"><a href="#annotated-cell-16-1" aria-hidden="true" tabindex="-1"></a><span class="ex">pip</span> install <span class="st">"tergite&gt;=2026.11.0"</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-3" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-16" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-3" data-code-lines="1" data-code-annotation="1">An older SDK sends pulse schedules as a qobj, which the 2026.11.0 backend refuses.</span>
+<span data-code-cell="annotated-cell-16" data-code-lines="1" data-code-annotation="1">An older SDK sends pulse schedules as a qobj, which the 2026.11.0 backend refuses.</span>
 </dd>
 </dl>
 <ul>
 <li>Create a file <code>main.py</code> with visual studio code (or any other text editor).</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> main.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="ex">code</span> main.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>Update the <code>main.py</code> file with the following content:</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># main.py</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="co">"""A sample script doing a very simple quantum operation"""</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> qiskit.circuit <span class="im">as</span> circuit</span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> qiskit.compiler <span class="im">as</span> compiler</span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tergite <span class="im">import</span> Job, Tergite</span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the Tergite API URL</span></span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    API_URL <span class="op">=</span> os.environ.get(<span class="st">"TERGITE_API_URL"</span>, <span class="st">"http://localhost:8002"</span>)</span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># API token for connecting to tergite</span></span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    API_TOKEN <span class="op">=</span> os.environ.get(<span class="st">"TERGITE_API_TOKEN"</span>, <span class="st">"THE_API_TOKEN_YOU_CREATED"</span>)</span>
-<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The name of the Quantum Computer to use from the available quantum computers</span></span>
-<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    BACKEND_NAME <span class="op">=</span> <span class="st">"sim_2q"</span></span>
-<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the name of this service. For your own bookkeeping.</span></span>
-<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    SERVICE_NAME <span class="op">=</span> <span class="st">"local"</span></span>
-<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the timeout in seconds for how long to keep checking for results</span></span>
-<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    POLL_TIMEOUT <span class="op">=</span> <span class="dv">100</span></span>
-<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># create the Qiskit circuit</span></span>
-<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>    qc <span class="op">=</span> circuit.QuantumCircuit(<span class="dv">2</span>, <span class="dv">2</span>)</span>
-<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    qc.h(<span class="dv">0</span>)</span>
-<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a>    qc.cx(<span class="dv">0</span>, <span class="dv">1</span>)</span>
-<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>    qc.measure(<span class="dv">0</span>, <span class="dv">0</span>)</span>
-<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    qc.measure(<span class="dv">1</span>, <span class="dv">1</span>)</span>
-<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># create a provider</span></span>
-<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># provider account creation can be skipped in case you already saved</span></span>
-<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># your provider account to the `~/.qiskit/tergiterc` file.</span></span>
-<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># See below how that is done.</span></span>
-<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a>    provider <span class="op">=</span> Tergite.use_provider_account(</span>
-<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>        service_name<span class="op">=</span>SERVICE_NAME, url<span class="op">=</span>API_URL, token<span class="op">=</span>API_TOKEN</span>
-<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>    <span class="co"># to save this account to the `~/.qiskit/tergiterc` file, add the `save=True`</span></span>
-<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># provider = Tergite.use_provider_account(</span></span>
-<span id="cb25-38"><a href="#cb25-38" aria-hidden="true" tabindex="-1"></a>    <span class="co">#     service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN, save=True</span></span>
-<span id="cb25-39"><a href="#cb25-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># )</span></span>
-<span id="cb25-40"><a href="#cb25-40" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-41"><a href="#cb25-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Get the tergite backend in case you skipped provider account creation</span></span>
-<span id="cb25-42"><a href="#cb25-42" aria-hidden="true" tabindex="-1"></a>    <span class="co"># provider = Tergite.get_provider(service_name=SERVICE_NAME)</span></span>
-<span id="cb25-43"><a href="#cb25-43" aria-hidden="true" tabindex="-1"></a>    backend <span class="op">=</span> provider.get_backend(BACKEND_NAME)</span>
-<span id="cb25-44"><a href="#cb25-44" aria-hidden="true" tabindex="-1"></a>    backend.set_options(shots<span class="op">=</span><span class="dv">1024</span>)</span>
-<span id="cb25-45"><a href="#cb25-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-46"><a href="#cb25-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># compile the circuit</span></span>
-<span id="cb25-47"><a href="#cb25-47" aria-hidden="true" tabindex="-1"></a>    tc <span class="op">=</span> compiler.transpile(qc, backend<span class="op">=</span>backend)</span>
-<span id="cb25-48"><a href="#cb25-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-49"><a href="#cb25-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># run the circuit</span></span>
-<span id="cb25-50"><a href="#cb25-50" aria-hidden="true" tabindex="-1"></a>    job: Job <span class="op">=</span> backend.run(tc)</span>
-<span id="cb25-51"><a href="#cb25-51" aria-hidden="true" tabindex="-1"></a>    job.wait_for_final_state(timeout<span class="op">=</span>POLL_TIMEOUT)</span>
-<span id="cb25-52"><a href="#cb25-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-53"><a href="#cb25-53" aria-hidden="true" tabindex="-1"></a>    <span class="co"># view the results</span></span>
-<span id="cb25-54"><a href="#cb25-54" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> job.result()</span>
-<span id="cb25-55"><a href="#cb25-55" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result.get_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="co"># main.py</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="co">"""A sample script doing a very simple quantum operation"""</span></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> qiskit.circuit <span class="im">as</span> circuit</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> qiskit.compiler <span class="im">as</span> compiler</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tergite <span class="im">import</span> Job, Tergite</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the Tergite API URL</span></span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a>    API_URL <span class="op">=</span> os.environ.get(<span class="st">"TERGITE_API_URL"</span>, <span class="st">"http://localhost:8002"</span>)</span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># API token for connecting to tergite</span></span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a>    API_TOKEN <span class="op">=</span> os.environ.get(<span class="st">"TERGITE_API_TOKEN"</span>, <span class="st">"THE_API_TOKEN_YOU_CREATED"</span>)</span>
+<span id="cb38-15"><a href="#cb38-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># The name of the Quantum Computer to use from the available quantum computers</span></span>
+<span id="cb38-16"><a href="#cb38-16" aria-hidden="true" tabindex="-1"></a>    BACKEND_NAME <span class="op">=</span> <span class="st">"sim_2q"</span></span>
+<span id="cb38-17"><a href="#cb38-17" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the name of this service. For your own bookkeeping.</span></span>
+<span id="cb38-18"><a href="#cb38-18" aria-hidden="true" tabindex="-1"></a>    SERVICE_NAME <span class="op">=</span> <span class="st">"local"</span></span>
+<span id="cb38-19"><a href="#cb38-19" aria-hidden="true" tabindex="-1"></a>    <span class="co"># the timeout in seconds for how long to keep checking for results</span></span>
+<span id="cb38-20"><a href="#cb38-20" aria-hidden="true" tabindex="-1"></a>    POLL_TIMEOUT <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb38-21"><a href="#cb38-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-22"><a href="#cb38-22" aria-hidden="true" tabindex="-1"></a>    <span class="co"># create the Qiskit circuit</span></span>
+<span id="cb38-23"><a href="#cb38-23" aria-hidden="true" tabindex="-1"></a>    qc <span class="op">=</span> circuit.QuantumCircuit(<span class="dv">2</span>, <span class="dv">2</span>)</span>
+<span id="cb38-24"><a href="#cb38-24" aria-hidden="true" tabindex="-1"></a>    qc.h(<span class="dv">0</span>)</span>
+<span id="cb38-25"><a href="#cb38-25" aria-hidden="true" tabindex="-1"></a>    qc.cx(<span class="dv">0</span>, <span class="dv">1</span>)</span>
+<span id="cb38-26"><a href="#cb38-26" aria-hidden="true" tabindex="-1"></a>    qc.measure(<span class="dv">0</span>, <span class="dv">0</span>)</span>
+<span id="cb38-27"><a href="#cb38-27" aria-hidden="true" tabindex="-1"></a>    qc.measure(<span class="dv">1</span>, <span class="dv">1</span>)</span>
+<span id="cb38-28"><a href="#cb38-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-29"><a href="#cb38-29" aria-hidden="true" tabindex="-1"></a>    <span class="co"># create a provider</span></span>
+<span id="cb38-30"><a href="#cb38-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># provider account creation can be skipped in case you already saved</span></span>
+<span id="cb38-31"><a href="#cb38-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># your provider account to the `~/.qiskit/tergiterc` file.</span></span>
+<span id="cb38-32"><a href="#cb38-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># See below how that is done.</span></span>
+<span id="cb38-33"><a href="#cb38-33" aria-hidden="true" tabindex="-1"></a>    provider <span class="op">=</span> Tergite.use_provider_account(</span>
+<span id="cb38-34"><a href="#cb38-34" aria-hidden="true" tabindex="-1"></a>        service_name<span class="op">=</span>SERVICE_NAME, url<span class="op">=</span>API_URL, token<span class="op">=</span>API_TOKEN</span>
+<span id="cb38-35"><a href="#cb38-35" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb38-36"><a href="#cb38-36" aria-hidden="true" tabindex="-1"></a>    <span class="co"># to save this account to the `~/.qiskit/tergiterc` file, add the `save=True`</span></span>
+<span id="cb38-37"><a href="#cb38-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># provider = Tergite.use_provider_account(</span></span>
+<span id="cb38-38"><a href="#cb38-38" aria-hidden="true" tabindex="-1"></a>    <span class="co">#     service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN, save=True</span></span>
+<span id="cb38-39"><a href="#cb38-39" aria-hidden="true" tabindex="-1"></a>    <span class="co"># )</span></span>
+<span id="cb38-40"><a href="#cb38-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-41"><a href="#cb38-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Get the tergite backend in case you skipped provider account creation</span></span>
+<span id="cb38-42"><a href="#cb38-42" aria-hidden="true" tabindex="-1"></a>    <span class="co"># provider = Tergite.get_provider(service_name=SERVICE_NAME)</span></span>
+<span id="cb38-43"><a href="#cb38-43" aria-hidden="true" tabindex="-1"></a>    backend <span class="op">=</span> provider.get_backend(BACKEND_NAME)</span>
+<span id="cb38-44"><a href="#cb38-44" aria-hidden="true" tabindex="-1"></a>    backend.set_options(shots<span class="op">=</span><span class="dv">1024</span>)</span>
+<span id="cb38-45"><a href="#cb38-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-46"><a href="#cb38-46" aria-hidden="true" tabindex="-1"></a>    <span class="co"># compile the circuit</span></span>
+<span id="cb38-47"><a href="#cb38-47" aria-hidden="true" tabindex="-1"></a>    tc <span class="op">=</span> compiler.transpile(qc, backend<span class="op">=</span>backend)</span>
+<span id="cb38-48"><a href="#cb38-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-49"><a href="#cb38-49" aria-hidden="true" tabindex="-1"></a>    <span class="co"># run the circuit</span></span>
+<span id="cb38-50"><a href="#cb38-50" aria-hidden="true" tabindex="-1"></a>    job: Job <span class="op">=</span> backend.run(tc)</span>
+<span id="cb38-51"><a href="#cb38-51" aria-hidden="true" tabindex="-1"></a>    job.wait_for_final_state(timeout<span class="op">=</span>POLL_TIMEOUT)</span>
+<span id="cb38-52"><a href="#cb38-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-53"><a href="#cb38-53" aria-hidden="true" tabindex="-1"></a>    <span class="co"># view the results</span></span>
+<span id="cb38-54"><a href="#cb38-54" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> job.result()</span>
+<span id="cb38-55"><a href="#cb38-55" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(result.get_counts())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li><p><strong>Make sure you replace the THE_API_TOKEN_YOU_CREATED placeholder with the right API token</strong>, or set it in the <code>TERGITE_API_TOKEN</code> environment variable instead.</p></li>
 <li><p>Execute the above script by running the command below.</p></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> main.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> main.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
 <li>It should print the counts of the circuit’s 1024 shots, mostly <code>00</code> and <code>11</code>, as the simulated chip’s calibration is not perfect, like a real chip’s. The job is listed on the dashboard too.</li>
 </ul>
 <!-- TODO: Paste the output of a real run against the v2026.11.0 sim_2q device here, e.g.
 {'00': ..., '11': ..., '01': ..., '10': ...}. -->
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Instead of installing the packages, MSS and the backend can be run from a checkout of their repositories, with <a href="https://docs.astral.sh/uv/" class="external" target="_blank">uv</a>: see the Development section of the <a href="https://github.com/tergite/tergite-frontend#development" class="external" target="_blank">tergite-frontend README</a> and the Quick Start of the <a href="https://github.com/tergite/tergite-backend#quick-start" class="external" target="_blank">tergite-backend README</a>.</p>
-</div>
-</div>
 
 
 </section>
