@@ -2,8 +2,9 @@
 title: "Authentication"
 ---
 
-This is how the Main Service Server (MSS) in [tergite-frontend](https://github.com/tergite/tergite-frontend) 
-authenticates its users.
+This is how the Main Service Server (MSS) in [tergite-frontend](https://github.com/tergite/tergite-frontend)
+authenticates its users, and how MSS and [tergite-backend](https://github.com/tergite/tergite-backend)
+authenticate each other.
 
 - It uses [Oauth2](https://oauth.net/2/), a standard similar to HTTP in the sense that for any system,
   also called an **Oauth2 client**, to allow its users to authenticate with another system,
@@ -13,18 +14,19 @@ authenticates its users.
 - The two strings are unique to this system, but are given by the Oauth2 provider
 - Common Oauth2 providers include Google, GitHub, Microsoft, Chalmers (which uses Microsoft)
 - Organizations which have a sort of ActiveDirectory can automatically be Oauth2 providers.
-- We also use [OpenID Connect](https://openid.net/developers/how-connect-works/) which is a flavour of Oauth2 that requires a third string, a  
+- We also use [OpenID Connect](https://openid.net/developers/how-connect-works/) which is a flavour of Oauth2 that requires a third string, a
   `OPENID_CONFIGURATION_ENDPOINT`, from where to get the configuration of the openID provider.
+- Login is through Oauth2 or OpenID Connect only: MSS has no password login, and authentication cannot be turned off.
 
 ## Add a New Oauth2 Provider
 
-### Update tergite-mss app in tergite-frontend
-
 - Let's say we want some 'Company B' users to have access to MSS.
-- Copy the `mss-config.example.toml` to `mss-config.toml` in the tergite-frontend folder, and update the configs therein.  
-  Note: You could also create a new toml file based on `mss-config.example.toml`  
+- Copy the `mss-config.example.toml` to `mss-config.toml` in the tergite-frontend folder, and update the configs therein.
+  Note: You could also create a new toml file based on `mss-config.example.toml`
   and set the `MSS_CONFIG_FILE` environment variable to point to that file.
-- Add the new client:
+  An MSS installed from its deb package reads `/etc/tergite-mss/mss-config.toml`, and one installed on macOS
+  `/usr/local/etc/tergite-mss/mss-config.toml`.
+- Add the new client to the `[auth]` table:
 
 ```toml
 [[auth.clients]]
@@ -33,9 +35,11 @@ name = "company-b"
 client_id = "some-openid-client-id"
 client_secret = "some-openid-client-secret"
 # the URL to redirect to after user authenticates with the system.
-# It is of the format {MSS_BASE_URL}/auth/app/{provider_name}/callback
+# It is of the format {MSS_BASE_URL}/auth/{provider_name}/callback
 redirect_url = "http://127.0.0.1:8002/auth/company-b/callback"
+# one of 'microsoft', 'google', 'github', 'okta', 'openid'
 client_type = "openid"
+# the regular expression for the emails that may sign in through this client; default = ".*"
 email_regex = ".*"
 # the domain of the emails of the users that should be directed to this auth client
 email_domain = "example.com"
@@ -43,80 +47,102 @@ email_domain = "example.com"
 # roles can be: "admin", "user", "researcher", "partner". Default is "user".
 roles = ["partner", "user"]
 # openid_configuration_endpoint is necessary if Company B uses OpenID Connect, otherwise ignore.
-openid_configuration_endpoint = "https://proxy.acc.puhuri.eduteams.org/.well-known/openid-configuration"
+openid_configuration_endpoint = "https://example.com/.well-known/openid-configuration"
 ```
 
-### Update tergite-landing-page app in tergite-frontend
-
-- Add the logo for the new provider in the [`tergite-frontend/apps/tergite-landing-page/public/img`](https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-landing-page/public/img) folder.
-- Open the [`tergite-frontend/apps/tergite-landing-page/src/app/api/config/route.ts`](https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-landing-page/src/app/api/config/route.ts) file and update its `OAUTH2_LOGOS` list to include your new provider's logo.
-
-```typescript
-const OAUTH2_LOGOS: { [key: string]: string } = {
-	github: '/img/github-black.png',
-	chalmers: '/img/chalmers-logo.svg',
-	company-b: '/img/company-b-logo.svg',
-};
-```
-
-- Start the frontend application.
+- Restart MSS.
   _Instructions are on the [tergite-frontend/README.md](https://github.com/tergite/tergite-frontend/blob/main/README.md)_
 
 ```zsh
-docker compose -f fresh-docker-compose.yml up -d
+# from a checkout of tergite-frontend
+uv run ./start_mss.sh
+# or, for an MSS installed from its deb package
+sudo systemctl restart tergite-mss
 ```
 
-  **Note: The tergite-landing-page and tergite-mss apps must share the same domain if they are to work with cookies.**
+There is nothing to change in the dashboard: its login page asks for the user's email, and offers
+a "Login with ..." button for each client whose `email_domain` matches it.
+
+### Cookies
+
+The dashboard, which MSS serves at `/ui`, is signed in with a cookie that MSS sets after a successful login.
+It is configured in the `[auth]` table of `mss-config.toml`:
+
+```toml
+[auth]
+# Secret for signing JWT tokens. https://jwt.io/introduction
+jwt_secret = "some hidden secret"
+# Time-to-live for the JWT tokens created by this app, default=3600
+jwt_ttl = 3600
+# domain to be set in the cookie, to limit its use to only that domain.
+cookie_domain = "some.domain.com"
+# name of the cookie to be used when authenticating
+cookie_name = "tergiteauth"
+```
+
+**Note: `cookie_domain` must be the host you open the dashboard at in the browser.**
 
 ## FAQs
 
-### - How do we bypass authentication in development?
+### - How do I log in?
 
-We use feature flag `auth.is_enabled` property in the `mss-config.toml` file, setting it to `false`
+- You need to run [MSS](https://github.com/tergite/tergite-frontend), which serves the dashboard.
+- **Make sure that your `mss-config.toml` file has all variables filled appropriately**.
+- Open the dashboard at `/ui` on MSS, e.g. [http://127.0.0.1:8002/ui](http://127.0.0.1:8002/ui).
+  It redirects you to its login page if you are not logged in yet.
+- Enter your email and click the "Login with ..." button of your Oauth2 provider.
+
+### - Why do I keep being redirected back to the login page even after successful login?
+
+The likely cause is the `cookie_domain` in `mss-config.toml`. It needs to be the same as the host you visit the dashboard at.
+A big culprit is localhost vs 127.0.0.1: if `cookie_domain = "127.0.0.1"`, open the dashboard at `http://127.0.0.1:8002/ui`, not `http://localhost:8002/ui`.
+
+### - Which credential works where?
+
+- The **cookie**, or the same JWT sent as an `Authorization: Bearer <token>` header, is what a logged-in user has.
+  It works on the `/auth...`, `/me...` and `/admin...` endpoints.
+- An **app token** is created by a user, for one of their projects and with a lifespan, on the dashboard's "Tokens"
+  page or at `POST /me/tokens/`. It works on the resource endpoints such as `/jobs`, and is what the
+  [tergite SDK](https://github.com/tergite/tergite) uses. App tokens can be revoked at any time.
+- Using one where the other is expected gives a 401 or 403 error.
+
+### - How do MSS and tergite-backend authenticate each other?
+
+They use RSA key pairs, one for MSS and one for each backend.
+
+- MSS signs every request it sends a backend with its private key, `private-mss-key.pem` by default, or the file the
+  `PRIVATE_KEY_FILE` environment variable names. The password of that key, if it has one, is
+  `private_key_password` in the `[general]` table of `mss-config.toml`.
+- The backend checks that signature with MSS's public key, at its `BCC_MSS_PUBLIC_KEY_PATH`
+  (`public-mss-key.pem` by default), and refuses a request whose nonce it has seen before or whose timestamp is
+  older than `BCC_MSS_NONCE_TTL` seconds.
+- The backend signs the websocket connections on which it sends MSS its events (its device's properties, calibrations
+  and job updates) with its own private key, at its `BCC_PRIVATE_KEY_FILE` (`private-bcc-key.pem` by default).
+- MSS checks that signature with the public key at the `public_key_path` of the backend's `[[backends]]` entry in
+  `mss-config.toml`, and, unless that entry sets `is_strict_ip = false`, the source IP address of the connection.
 
 ```toml
-is_enabled = false
+[[backends]]
+# the backend's BCC_DEFAULT_PREFIX
+name = "loke"
+url = "http://127.0.0.1:8000"
+public_key_path = "public-bcc-key.pem"
 ```
 
-**Note: `/auth` endpoints will still require authentication because they depend on the current user**
+The [tergite-backend README](https://github.com/tergite/tergite-backend/blob/main/README.md) shows how to generate
+both key pairs with `openssl`.
 
-### - How do we ensure that in production, authentication is always turned on?
-
-On startup, we raise a ValueError when `auth.is_enabled = false` in the `mss-config.toml` file yet  
-config variable `environment = production` and log it.
-
-### - How do we allow other qal9000 services (e.g. tergite-backend or calibration workers) to access MSS, without user intervention?
-
-Use app tokens created by any user who had the 'system' role.
-The advantage of using app tokens is that they are more secure because they can easily be revoked and scoped.
-Since they won't be used to run jobs, their project QPU seconds are expected not to run out.
-
-If you are in development mode, you can just switch of authentication altogether.
-
-### How do I log in?
-
-- You need to run the [tergite-frontend](https://github.com/tergite/tergite-frontend).
-- **Make sure that your `mss-config.toml` files have all variables filled appropriately**.
-- The landing page, when running, has appropriate links, say in the navbar, to direct you on how to the authentication screens.
-
-### How does the backend get authenticated?
+### - How does a job reach the backend?
 
 - A client (say [tergite](https://github.com/tergite/tergite)) sends a `POST`
-  request is sent to `/jobs` on MSS (this app) with an `app_token` in its `Authorization` header
-- A new job entry is created in the database, together with a new unique `job_id`.
-- MSS notifies tergite-backend of the `job_id` and its associated `app_token` by sending a `POST` request to `/auth` endpoint
-  of [tergite-backend](https://github.com/tergite/tergite-backend).
-- In the response to the client, MSS returns the `/jobs` url for the given tergite-backend instance
-- The client then sends its experiment data to the tergite-backend `/jobs` url, with the same `app_token` in
-  its `Authorization` header and the same `job_id` in the experiment data.
-- tergite-backend checks if the `job_id` and the `app_token` are first of all associated, and if no other experiment data has
-  been sent already with the same `job_id`-`app_token` pair. This is to ensure no user attempts to fool the system
-  by using the same `job_id` for multiple experiments, which is theoretically possible.
-- If tergite-backend is comfortable with the results of the check, it allows the job to be submitted. Otherwise, either a 401
-  or a 403 HTTP error is thrown.
-- The same `job_id`-`app_token` pair is used to download raw logfiles from tergite-backend at `/logfiles/{job_id}` endpoint.
-  This time, tergite-backend just checks that the pair match but it does not check if the pair was used already.
-- This is the same behaviour when reading the job results at `jobs/{job_id}/result`
-  or the job status at `jobs/{job_id}/status` or the entire job entry at `jobs/{job_id}` in tergite-backend.
-- This is also the same behaviour when attempting to delete the job at `/jobs/{job_id}` or to cancel it at
-  `/jobs/{job_id}/cancel` in tergite-backend.
+  request to `/jobs` on MSS with an app token in its `Authorization` header.
+- MSS checks that the token's project is active and has QPU seconds left, and creates a new job entry, with a new unique `job_id`, in its database.
+- MSS asks the backend for a job token with a `POST` request to its `/token` endpoint, signed as above, naming the user and the `job_id`.
+- The backend creates the user if it does not know them yet, and returns a token for that job alone, encrypted with MSS's public key
+  so that only MSS can read it. The token expires after `BCC_JWT_TTL` seconds.
+- MSS decrypts the token and returns it to the client, together with the `job_id` and the `upload_url`, the `/jobs` url of the backend.
+- The client uploads the job file to the `upload_url` with the job token in its `Authorization` header.
+  The backend refuses the upload if the job file's `job_id` is not the token's job, or if that job exists already.
+- The same job token cancels the job at `/jobs/{job_id}/cancel` and downloads its results at `/logfiles/{job_id}`
+  on the backend.
+- All other backend endpoints are reached through MSS, on behalf of the user.

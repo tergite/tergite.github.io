@@ -3,74 +3,79 @@ title: "Backend"
 subtitle: "System design of the Tergite backend"
 ---
 
+The [Tergite backend](https://github.com/tergite/tergite-backend), also called the Backend Control Computer (BCC),
+runs the jobs of one or more quantum devices: real devices through [Qblox](https://www.qblox.com/) clusters with
+[quantify](https://quantify-os.org/), or simulated ones, a simulated chip behind dummy clusters.
+One backend process tree runs:
+
+- an **API**, the RESTful API that MSS and the SDK call,
+- a **heavy worker** for each device, which preprocesses and executes the device's jobs and recalibrates it,
+- one or more **light workers**, which postprocess the jobs of every device.
+
+They share no memory: they meet in an SQL database, SQLite by default, and a storage folder for the job files and results.
+
+<!-- TODO: assets/img/developer/system_design/2_backend/tergite-backend-flows.svg still shows the job registration,
+preprocessing, execution and postprocessing workers of the RQ queues and an OpenPulse experiment; redraw it for the
+dispatcher, its heavy and light workers and OpenQASM 3 jobs before showing it here again. -->
+
 ## Flows
 
-![Tergite backend flows](../../assets/img/developer/system_design/2_backend/tergite-backend-flows.svg)
+### Before arrival
 
-
-### Before arrival 
-
-The [Tergite SDK](https://github.com/tergite/tergite) is used by the experimantalist to specify the 
-quantum circuits or the pulses to run on the quantum computer, sending these instructions 
-in [OpenPulse](https://arxiv.org/abs/1809.03452) format to the [Tergite backend](https://github.com/tergite/tergite-backend).
+The [Tergite SDK](https://github.com/tergite/tergite) is used by the experimentalist to specify the
+quantum circuits, or the pulses, to run on the quantum computer. It registers the job with the
+[public API](./3_public_api.qmd), which gets it a job token from the backend, and then uploads the job file,
+with that token, to the [Tergite backend](https://github.com/tergite/tergite-backend).
 
 ### On arrival
 
-The [Tergite backend](https://github.com/tergite/tergite-backend) receives the experiments as an
-[HDF5](https://docs.hdfgroup.org/hdf5/v1_14/_intro_h_d_f5.html) file sent to its RESTful API.
-It passes the file over to the quantum jobs queue for processing and execution.
+The [Tergite backend](https://github.com/tergite/tergite-backend) receives the job as a JSON job file sent to its RESTful API.
+The file holds the job's [OpenQASM 3](https://openqasm.com/) circuits, which may hold OpenPulse `cal` blocks and `defcal`s
+for pulse-level jobs, with their `shots`, `meas_level` and `meas_return`.
 
-### In the quantum jobs queue
+The API stores the job in the SQL database and wakes the device's heavy worker.
 
-#### Job Registration worker
+### Waiting in the database
 
-In order to keep track of the experiment(s) while in the queue, it is registered in the database of 
-[Tergite backend](https://github.com/tergite/tergite-backend).
-It is then passed onto the next worker: the preprocessing worker.
+The backend has no queue. A job waits as a row of the database, and the workers decide what runs next by
+querying the database when they look, with the rules of the device's bookings in the query.
+Each stage of a job has a queued step, which a worker claims, and a working step:
 
-#### Preprocessing worker
+| Stage | Worker | What happens |
+| --- | --- | --- |
+| Preprocessing (`PRE_PROC_Q`, `PRE_PROC_W`) | heavy | the circuits are compiled for the device and their duration estimated |
+| Execution (`EXEC_Q`, `EXEC_W`) | heavy | the job the bookings let run next is run on the control instruments, or the simulated chip |
+| Postprocessing (`PST_PROC_Q`, `PST_PROC_W`) | light | the measurements are discriminated into each shot's bits, and the results sent to the public API |
 
-Currently, this worker does nothing of significance.
-The experiment(s) is then passed onto the execution worker.
+A heavy worker prefers executing a job to preprocessing one, and preprocessing to recalibrating its device:
+a recalibration runs only when the device has no job to execute or preprocess.
 
-#### Execution worker
+A job that fails at any stage, or exceeds its stage's time limit, is marked failed and the public API is told.
 
-The experiment(s) are then converted from OpenPulse into the format that the control instruments of the
-quantum computer understand and then forwarded to the control instruments to be executed.
+### After execution
 
-The results are then passed on to the postprocessing worker.
-
-#### Postprocessing worker
-
-In case the final results were expected to be discriminated, this worker discriminates them.
-Discriminating is the transformation of raw measurement values into ones and zeroes (and twos)
-
-The worker saves the results in the database and then sends them to the public API app so 
-that the experimentalist can query it from there.
-
+The workers tell the [public API](./3_public_api.qmd) of a job's results, or of its failure, as they tell it of the
+device's properties and calibrations, over a websocket that they sign with the backend's private key. If the public API cannot be reached, they keep the events and
+send them, in order, once it can.
 
 ## Special Techniques
 
-### Transpiling OpenPulse
+### Compiling OpenQASM 3
 
 The real control devices in current use are produced by [Qblox](https://www.qblox.com/).
-However, the simulators (COMING SOON) are developed on top of the 
-[qiskit dynamics](https://qiskit-community.github.io/qiskit-dynamics/).
+Simulated devices are simulated chips behind dummy Qblox clusters, so both are compiled the same way.
 
-There is therefore two types of native instrument targets to transpile OpenPulse to.
+The backend parses each circuit, OpenPulse included, and translates its gates into the device's native gates.
+It then compiles them, with the device's own calibration, into a quantify `Schedule` for the Qblox clusters.
+A device that takes pulse-level jobs plays their OpenPulse on the frames it publishes, named after its ports
+(`q12_drive`, `q12_readout`, `q12_q13_coupler`), within the `pulse_limits` of its backend config.
 
-#### Real Device (Qblox)
+<!-- TODO: add the compilation process as a diagram -->
 
-Qblox instruments can be controlled using the [quantify](https://quantify-os.org/) python 
-packages produced by Qblox itself. Transpilation is therefore from OpenPulse to quantify's `Schedule`.
+### Recalibration
 
-TODO
+Each device recalibrates with [tergite-tuner](https://github.com/tergite/tergite-tuner) every
+`BCC_DEFAULT_RECALIBRATION_INTERVAL` seconds. The calibration it finds becomes the device's: the jobs after it
+are compiled and discriminated with it, and it is sent to the public API.
 
-- [ ] Add the transpilation process as a diagram and as text
-
-#### Simulator (qiskit dynamics)
-
-TODO
-
-- [ ] Add introduction about what OpenPulse is transpiled to
-- [ ] Add the transpilation process as a diagram and as text
+The [tergite-backend DESIGN.md](https://github.com/tergite/tergite-backend/blob/main/DESIGN.md) describes the backend in detail.

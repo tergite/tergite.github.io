@@ -7,703 +7,384 @@ machine.
 
 We will not need an actual quantum computer.
 
+The stack has three parts, and we will set up each in turn:
+
+- the frontend, [tergite-frontend](https://github.com/tergite/tergite-frontend){.external target="_blank"}:
+  the Main Service Server (MSS), the public API, which also serves the dashboard
+- the backend, [tergite-backend](https://github.com/tergite/tergite-backend){.external target="_blank"}:
+  the Backend Control Computer (BCC), which runs the jobs of a device, here a simulated one
+- the SDK, [tergite](https://github.com/tergite/tergite){.external target="_blank"}, with which we
+  send a job and read its results
+
 ## Prerequisites
 
-You may have to install these software if you don't have them already installed.
+- A computer running Debian 13 or Ubuntu 24.04 or later on amd64, or macOS on Apple silicon
+  (arm64): MSS and the backend install from packages built for these.
+- An account on it that may use `sudo`.
+- [Conda](https://docs.anaconda.com/free/miniconda/index.html), for the SDK's Python 3.13.
+  (_You could simply have python +3.13 installed instead._)
+- A [GitHub](https://github.com) account, to log in to the dashboard with.
 
-- [Docker +v23.0.5](https://www.docker.com/products/docker-desktop/)
-- [Conda](https://docs.anaconda.com/free/miniconda/index.html)
-- [Redis](https://redis.io/docs/latest/operate/oss_and_stack/install/install-redis/)
-- [MongoDb](https://www.mongodb.com/docs/manual/administration/install-community/)
-- [Visual Studio Code](https://code.visualstudio.com/download)
-- [Mongo compass](https://www.mongodb.com/docs/compass/current/install/)
+::: {.callout-note}
+MSS and the backend run as system services, installed from their packages. Docker, Redis and
+Mongo Compass are no longer needed, and neither is MongoDB: on Debian and Ubuntu, MSS's package
+sets up a local PostgreSQL for it, and the backend keeps its jobs in SQLite.
+:::
 
 ## Setup the Frontend
 
-- Ensure you have [docker](https://docs.docker.com/engine/install/) is running.
+- Download the MSS installer of the v2026.11.0 release from the
+  [tergite-frontend releases](https://github.com/tergite/tergite-frontend/releases){.external target="_blank"}:
+  the deb for amd64 on Debian or Ubuntu, or the macOS arm64 installer on macOS.
+
+- Open a terminal in the folder you downloaded it to, and install it.
+
+::: {.panel-tabset group="os"}
+
+### Debian / Ubuntu
 
 ```zsh
-docker --help
+sudo apt install ./tergite-mss_*_amd64.deb
 ```
 
-Note: for MacOS, start docker by running this command 
+When asked for MSS's database, choose **local PostgreSQL**. The package then creates MSS's
+database account, writes `/etc/tergite-mss/mss-config.toml` with a key pair beside it, and starts
+the `tergite-mss` service on port 8002.
+
+- Check that MSS is up: this should print `200`.
 
 ```zsh
-open -a Docker
+curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8002/health
 ```
 
-Note: for Windows, start docker by running this command 
+- If it does not, look at its log.
 
 ```zsh
-Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+journalctl -u tergite-mss -f
 ```
 
-Note: for Linux, start docker by running this command 
+### macOS
 
 ```zsh
-sudo systemctl start docker
+sudo installer -pkg tergite-mss-*-macos-arm64.pkg -target /
 ```
 
-- Clone the [tergite-frontend](https://github.com/tergite/tergite-frontend) repo
+MSS does not start until it has a config, which we write once the backend is installed.
+
+- Create MSS's key pair now, so that the backend's provisioning finds its public key.
+  Note down the password you give the private key: let us call it `MSS_KEY_PASSWORD`.
 
 ```zsh
-git clone https://github.com/tergite/tergite-frontend.git
+sudo openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -aes-256-cbc \
+  -out /usr/local/etc/tergite-mss/private-mss-key.pem
+sudo openssl rsa -pubout \
+  -in /usr/local/etc/tergite-mss/private-mss-key.pem \
+  -out /usr/local/etc/tergite-mss/public-mss-key.pem
+sudo chgrp _tergite-mss /usr/local/etc/tergite-mss/*.pem
+sudo chmod 0640 /usr/local/etc/tergite-mss/private-mss-key.pem
 ```
 
-- Enter the tergite-frontend folder
+<!-- TODO: The macOS path is put together from tergite-frontend's README (Deployment and
+Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 installers. -->
+
+:::
+
+- Create a new GitHub OAuth app via the [official instructions](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app){.external target="_blank"}, with
+**Homepage URL**: "http://127.0.0.1:8002/ui" and **Authorization callback URL**: "http://127.0.0.1:8002/auth/github/callback".
+  Copy its client ID and generate a client secret: let us call them `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
+
+## Setup the Backend
+
+- Download the backend installer of the v2026.11.0 release from the
+  [tergite-backend releases](https://github.com/tergite/tergite-backend/releases){.external target="_blank"}:
+  the deb for amd64 on Debian or Ubuntu, or the macOS arm64 installer on macOS.
+  The one package runs both devices on Qblox clusters and simulated ones.
+
+- Install it, and create a backend instance for a simulated two-qubit device, `sim_2q`.
+
+::: {.panel-tabset group="os"}
+
+### Debian / Ubuntu
 
 ```zsh
-cd tergite-frontend
+sudo apt install ./tergite-backend_*_amd64.deb
 ```
 
-- Create a new GitHub Oauth2 application via the [official instructions](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app), with
-**Homepage URL**: "http://127.0.0.1:8002" and **Authorization callback URL**: "http://127.0.0.1:8002/".  
-  Copy its `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET`.
-
-- Create an `mss-config.toml` file with visual studio code (or any other text editor).
+When asked for the name of a backend instance to create now, leave it empty: we create it next.
 
 ```zsh
-code mss-config.toml
+sudo bcc-provision sim_2q --device sim_2q # <1>
+```
+1. `sim_2q` is the instance's name, its `DEFAULT_PREFIX`, by which MSS and the SDK know the
+   device; `--device sim_2q` makes it a simulated chip of two transmons and their coupler behind
+   dummy clusters. It serves on port 8000 and reports to MSS at `http://localhost:8002`, the
+   defaults of `--port` and `--mss-url`.
+
+Provisioning writes the instance's `backend.env`, its key pair and its configs into
+`/etc/bcc/sim_2q/`, and its calibration seed into `/var/lib/bcc/sim_2q/calibration.seed.toml`.
+A simulated device needs none of them edited.
+
+- Check that it copied MSS's public key, `public-mss-key.pem`, into the instance's folder.
+
+```zsh
+sudo ls /etc/bcc/sim_2q
 ```
 
-- Update the `mss-config.toml` with the following content.  
+- If `public-mss-key.pem` is not listed, as MSS had not yet written it, copy it there.
+
+```zsh
+sudo install -m 0640 -g bcc /etc/tergite-mss/public-mss-key.pem /etc/bcc/sim_2q/
+```
+
+### macOS
+
+```zsh
+sudo installer -pkg tergite-backend-*-macos-arm64.pkg -target /
+sudo /usr/local/sbin/bcc-provision sim_2q --device sim_2q # <1>
+```
+1. `sim_2q` is the instance's name, its `DEFAULT_PREFIX`, by which MSS and the SDK know the
+   device; `--device sim_2q` makes it a simulated chip of two transmons and their coupler behind
+   dummy clusters. It serves on port 8000 and reports to MSS at `http://localhost:8002`, the
+   defaults of `--port` and `--mss-url`. `/usr/local/sbin` is not on macOS's default `PATH`.
+
+Provisioning writes the instance's `backend.env`, its key pair and its configs into
+`/usr/local/etc/bcc/sim_2q/`, and its calibration seed into
+`/usr/local/var/bcc/sim_2q/calibration.seed.toml`. A simulated device needs none of them edited.
+
+- Check that it copied MSS's public key, `public-mss-key.pem`, into the instance's folder.
+
+```zsh
+sudo ls /usr/local/etc/bcc/sim_2q
+```
+
+- If `public-mss-key.pem` is not listed, copy it there.
+
+```zsh
+sudo install -m 0640 -g _bcc /usr/local/etc/tergite-mss/public-mss-key.pem /usr/local/etc/bcc/sim_2q/
+```
+
+:::
+
+`bcc-provision` ends by printing what MSS needs to know of the backend: we give it that next.
+
+## Connect the Frontend and the Backend
+
+MSS and the backend check each other's requests with their RSA keys: the backend has MSS's public
+key from above, and MSS needs the backend's, `public-bcc-key.pem`, and a `[[backends]]` entry for
+it in its config.
+
+::: {.panel-tabset group="os"}
+
+### Debian / Ubuntu
+
+- Copy the backend's public key to where the `tergite-mss` service can read it.
+
+```zsh
+sudo cp /etc/bcc/sim_2q/public-bcc-key.pem /etc/tergite-mss/sim_2q-pub-key.pem
+```
+
+- Open MSS's config.
+
+```zsh
+sudo -e /etc/tergite-mss/mss-config.toml
+```
+
+- Update it to the following content, keeping the secrets and database URL provisioning wrote.
 
 ```toml
-# mss-config.toml
+# /etc/tergite-mss/mss-config.toml
 
-# general configurations
 [general]
-# the port on which MSS is running
-mss_port = 8002
-# environment reflect which environment the app is to run in.
-environment = "development"
-# the host the uvicorn runs on.
-# During testing auth on 127.0.0.1, set this to "127.0.0.1". default: "0.0.0.0"
-mss_host = "127.0.0.1"
+environment = "production"
+private_key_password = "..." # <1>
 
 [database]
-# configurations for the database
-name = "testing"
-# database URI
-# host.docker.internal resolves to the host's 127.0.0.1
-# see https://stackoverflow.com/questions/31324981/how-to-access-host-port-from-docker-container#answer-43541732
-url = "mongodb://host.docker.internal:27017"
-# redis URI; default=redis://tergite-redis:6379/0
-redis_url = "redis://tergite-redis:6379/0"
+name = "tergite-mss"
+url = "postgresql+asyncpg://tergite_mss:...@localhost:5432/tergite_mss" # <1>
 
-[[backends]]
-name = "qiskit_pulse_2q"
-# the URL where this backend is running
-# host.docker.internal resolves to the host's 127.0.0.1
-# see https://stackoverflow.com/questions/31324981/how-to-access-host-port-from-docker-container#answer-43541732
-url = "http://host.docker.internal:8000"
-public_key_path = "/code/bcc_certs/q2-pub-key.pem"
-# the public url for the backend; defaults to the 'url' if not set but can be set to say a reverse proxy
-public_url = "http://localhost:8000"
-is_strict_ip = false
+[[backends]] # <2>
+name = "sim_2q" # <3>
+url = "http://127.0.0.1:8000"
+public_key_path = "/etc/tergite-mss/sim_2q-pub-key.pem"
+is_strict_ip = false # <4>
+
+[projects]
+personal_qpu_seconds = 3600 # <5>
 
 [auth]
-is_enabled = true
-jwt_secret = "f236ffd1332dc9e38effd8fff582a69e56d72d7dae9a377f1fda5e0ebedeaa42"
-jwt_ttl = 3600
-cookie_domain = "127.0.0.1"
+jwt_secret = "..." # <1>
+cookie_domain = "127.0.0.1" # <6>
 cookie_name = "tergiteauth"
 
 [[auth.clients]]
 name = "github"
-client_id = "GITHUB_CLIENT_ID"
-client_secret = "GITHUB_CLIENT_SECRET"
+client_id = "GITHUB_CLIENT_ID" # <7>
+client_secret = "GITHUB_CLIENT_SECRET" # <7>
 redirect_url = "http://127.0.0.1:8002/auth/github/callback"
 client_type = "github"
 email_regex = ".*"
-# change this if your email is not a gmail.com
-email_domain = "gmail.com"
+email_domain = "gmail.com" # <8>
 roles = ["admin", "user"]
-
-# Puhuri synchronization
-# Puhuri is a resource management platform for HPC systems, that is also to be used for Quantum Computer's
-[puhuri]
-# turn puhuri synchronization OFF or ON, default=true
-is_enabled = false
 ```
+1. Keep the value provisioning wrote.
+2. This replaces the `backends = []` line provisioning wrote: TOML refuses a file with both.
+3. The backend's name, as `bcc-provision` named it.
+4. Otherwise MSS refuses the backend's websocket from any address but that of `url`'s host.
+5. The QPU seconds each user's personal project starts with, on their first login. A job needs
+   a project with QPU seconds left, and the default is 0.
+6. It must be the host you open the dashboard at.
+7. Replace with the values of your GitHub OAuth app.
+8. Change this to the domain of the email address you log in with.
 
-- **Note: Replace GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET with the values you got earlier.**
-
-- Create a `.env` file with visual studio code (or any other text editor).
+- Restart MSS, so that it reads its new config.
 
 ```zsh
-code .env
+sudo systemctl restart tergite-mss
 ```
 
-- Update the `.env` with the following content
+- Start the backend, now and on every boot.
 
 ```zsh
-# .env
-
-MSS_PORT=8002
-
-# required
-ENVIRONMENT="development"
-MSS_URL="http://127.0.0.1:8002"
-GRAFANA_LOKI_URL=http://127.0.0.1:3100/loki/api/v1/push
-LOKI_LOGGER_ID=some-generic-id
-
-# docker LOGGING_DRIVER can be journald, json-file, local etc. 
-LOGGING_DRIVER=json-file
-# image versions:
-# Note: If you ever want the images to be rebuilt, 
-# you have to change the app version numbers here 
-# before running "docker compose up"
-MSS_VERSION=v0.0.1
-DASHBOARD_VERSION=v0.0.1
-GRAFANA_ALLOY_VERSION=v1.13.2
+sudo systemctl enable --now bcc@sim_2q
 ```
 
-- **For Linux**: open MongoDB configurations file
+- To view their logs, to catch any errors, run:
 
 ```zsh
-code /etc/mongod.conf
-``` 
-
-- **For Linux**: Replace the contents that config file with the following:
-
-```zsh
-# mongod.conf
-
-# for documentation of all options, see:
-#   http://docs.mongodb.org/manual/reference/configuration-options/
-
-# Where and how to store data.
-storage:
-  dbPath: /var/lib/mongodb
-#  engine:
-#  wiredTiger:
-
-# where to write logging data.
-systemLog:
-  destination: file
-  logAppend: true
-  path: /var/log/mongodb/mongod.log
-
-# network interfaces
-net:
-  port: 27017
-  bindIp: 0.0.0.0
-
-
-# how the process runs
-processManagement:
-  timeZoneInfo: /usr/share/zoneinfo
-
-#security:
-
-#operationProfiling:
-
-#replication:
-
-#sharding:
-
-## Enterprise-Only Options:
-
-#auditLog:
-
+journalctl -u tergite-mss -f
+journalctl -u bcc@sim_2q -f
 ```
 
-- **For Linux**: restart mongod service and make sure that it's active
+### macOS
+
+- Copy the backend's public key to where the MSS service can read it.
+
 ```zsh
-sudo service mongod restart
-sudo service mongod status
+sudo cp /usr/local/etc/bcc/sim_2q/public-bcc-key.pem /usr/local/etc/tergite-mss/sim_2q-pub-key.pem
 ```
 
-- Open the Mongo compass application and connect to the default local mongo database
+- Generate a secret for signing MSS's session tokens: let us call it `JWT_SECRET`.
 
-::: {layout-ncol=1}
-![](../assets/img/tutorials/quick_start/mongo-compass-new-connection.png)
+```zsh
+openssl rand -hex 32
+```
+
+- Create MSS's config.
+
+```zsh
+sudo -e /usr/local/etc/tergite-mss/mss-config.toml
+```
+
+- Update it with the following content.
+
+```toml
+# /usr/local/etc/tergite-mss/mss-config.toml
+
+[general]
+environment = "production"
+private_key_password = "MSS_KEY_PASSWORD" # <1>
+
+[database]
+name = "tergite-mss"
+url = "sqlite+aiosqlite:////usr/local/var/tergite-mss/mss.sqlite" # <2>
+
+[[backends]]
+name = "sim_2q" # <3>
+url = "http://127.0.0.1:8000"
+public_key_path = "/usr/local/etc/tergite-mss/sim_2q-pub-key.pem"
+is_strict_ip = false # <4>
+
+[projects]
+personal_qpu_seconds = 3600 # <5>
+
+[auth]
+jwt_secret = "JWT_SECRET" # <6>
+cookie_domain = "127.0.0.1" # <7>
+cookie_name = "tergiteauth"
+
+[[auth.clients]]
+name = "github"
+client_id = "GITHUB_CLIENT_ID" # <8>
+client_secret = "GITHUB_CLIENT_SECRET" # <8>
+redirect_url = "http://127.0.0.1:8002/auth/github/callback"
+client_type = "github"
+email_regex = ".*"
+email_domain = "gmail.com" # <9>
+roles = ["admin", "user"]
+```
+1. The password you gave MSS's private key.
+2. A SQLite database in MSS's own data folder; MSS also takes a MongoDB or PostgreSQL URL.
+3. The backend's name, as `bcc-provision` named it.
+4. Otherwise MSS refuses the backend's websocket from any address but that of `url`'s host.
+5. The QPU seconds each user's personal project starts with, on their first login. A job needs
+   a project with QPU seconds left, and the default is 0.
+6. The secret you generated above.
+7. It must be the host you open the dashboard at.
+8. Replace with the values of your GitHub OAuth app.
+9. Change this to the domain of the email address you log in with.
+
+- Start MSS, and the backend.
+
+```zsh
+sudo launchctl bootstrap system /Library/LaunchDaemons/se.chalmersnextlabs.tergite-mss.plist
+sudo launchctl bootstrap system /Library/LaunchDaemons/se.chalmersnextlabs.bcc.sim_2q.plist
+```
+
+- To restart MSS after changing its config later, run:
+
+```zsh
+sudo launchctl kickstart -k system/se.chalmersnextlabs.tergite-mss
+```
+
+- To view their logs, to catch any errors, run:
+
+```zsh
+sudo tail -f /usr/local/var/log/tergite-mss.log
+sudo tail -f /usr/local/var/log/bcc/sim_2q.log
+```
+
 :::
-
-- Create a new mongo database called "testing" that contains a "backends" collection.
-
-::: {layout-ncol=1}
-![](../assets/img/tutorials/quick_start/mongo-compass-new-database-collection.png)
-:::
-
-- Create the RSA key files for MSS 
-
-```zsh
-openssl genpkey -algorithm RSA -out private-mss-key.pem -pkeyopt rsa_keygen_bits:4096
-openssl rsa -pubout -in private-mss-key.pem -out public-mss-key.pem
-MSS_PUBLIC_KEY_PATH="$(pwd)/public-mss-key.pem"
-echo "MSS_PUBLIC_KEY_PATH=$MSS_PUBLIC_KEY_PATH"
-```
-
-- Create the RSA key files for BCC 
-
-```zsh
-mkdir -p bcc_certs
-openssl genpkey -algorithm RSA -out q2-priv-key.pem -pkeyopt rsa_keygen_bits:4096
-openssl rsa -pubout -in q2-priv-key.pem -out bcc_certs/q2-pub-key.pem
-BCC_PRIVATE_KEY_PATH="$(pwd)/q2-priv-key.pem"
-echo "BCC_PRIVATE_KEY_PATH=$BCC_PRIVATE_KEY_PATH"
-```
-
-- Delete the old docker images of "tergite/tergite-mss", "tergite/tergite-dashboard" from docker if they exist.
-
-```zsh
-docker rmi -f tergite/tergite-mss:v0.0.1
-docker rmi -f tergite/tergite-dashboard:v0.0.1
-```
-
-- To Run the services, use the `fresh-docker-compose.yml`.
-
-```zsh
-docker compose -f fresh-docker-compose.yml up -d
-```
-
-- Remove any stale artefacts created during the docker build
-
-```zsh
-docker system prune
-```
 
 - Open your browser at
 
-  - [http://localhost:8002](http://localhost:8002){.external target="_blank"} to see the MSS service
-  - [http://localhost:3000](http://localhost:3000){.external target="_blank"} to see the Dashboard application
+  - [http://localhost:8002/docs](http://localhost:8002/docs){.external target="_blank"} to see the interactive API docs of MSS
+  - [http://localhost:8000/docs](http://localhost:8000/docs){.external target="_blank"} to see the interactive API docs of the backend
 
-- To view the status of the services, run:
+## Get an API Token
 
-```zsh
-docker compose -f fresh-docker-compose.yml ps
-```
+- Open your browser at [http://127.0.0.1:8002/ui](http://127.0.0.1:8002/ui){.external target="_blank"}
+  to see the dashboard, which MSS serves, and log in with GitHub.
 
-- To stop the services, run:
-
-```zsh
-docker compose -f fresh-docker-compose.yml stop
-```
-
-- To remove stop the services and remove their containers also, run:
-
-```zsh
-docker compose -f fresh-docker-compose.yml down
-```
-
-- To view logs of the docker containers to catch some errors, use:
-
-```zsh
-docker compose -f fresh-docker-compose.yml logs -f
-```
-
-_see more at https://docs.docker.com/reference/cli/docker/compose/logs/_
-
-- Ensure that the services are running. If they are not, restart them.
-
-```zsh
-docker compose -f fresh-docker-compose.yml up -d
-```
-
-- Open your browser at [http://127.0.0.1:3000](http://127.0.0.1:3000){.external target="_blank"} to see the dashboard and attempt to login with github.
+<!-- TODO: MSS always sets its session cookie Secure, and this guide serves it over plain
+http://127.0.0.1. Confirm the login works there in the browsers we point newcomers to. -->
 
 ::: {layout-ncol=1}
 ![](../assets/img/tutorials/adding_authentication/dashboard-login.png)
 :::
 
-- After successful login, open the Mongo compass application and connect to the default local mongo database
+- Check that the `sim_2q` device is listed as online under "Devices". It may take a minute
+  after the backend starts.
 
-::: {layout-ncol=1}
-![](../assets/img/tutorials/quick_start/mongo-compass-new-connection.png)
-:::
-
-- Open the "auth_users" collection in the "testing" database in your mongo compass
-
-- Note down the "_id" of the document that contains your details. Let us call it `YOUR_USER_ID` for now.
-
-- Double-click the "roles" field on the document containing your user details in the "auth_users" collection. 
-
-- Click the `+` button on the left side of the "roles" field and then click "Add item to roles" in the popup that appears.
-
-::: {layout-ncol=1}
-![](../assets/img/tutorials/adding_authentication/mongo-compass-edit-user-document.png)
-:::
-
-- Type in "system" in the new empty value that appears under roles
-
-::: {layout-ncol=1}
-![](../assets/img/tutorials/adding_authentication/mongo-compass-update-system-user-role.png)
-:::
-
-- Click on "ADD DATA" then "Insert document" in your "auth_app_tokens" collection in the "testing" database in your mongo compass
-
-- Copy and paste the following document into the window that opens, replacing everything that was already there.
-
-```JSON
-{
-  "_id": {
-    "$oid": "66bb23aaf19421387021040b"
-  },
-  "title": "test1-1723540394175",
-  "project_ext_id": "test1",
-  "lifespan_seconds": 720000000,
-  "token": "QPsDjT6LcDeSfW1HbYnE6xkhDRiN-2v4PSuUAo55tL0",
-  "user_id": {
-    "$oid": "YOUR_USER_ID"
-  },
-  "created_at": {
-    "$date": "CURRENT_TIMESTAMP"
-  }
-}
-```
-
-```{ojs}
-//| echo: false
-//| output: false
-""
-```
-
-**Make sure to replace the `YOUR_USER_ID` place holder with the actual string value from your database.**  
-
-
-**Make sure to replace the `CURRENT_TIMESTAMP` place holder with ' `{ojs} new Date().toISOString()` '**
-
-- Click "Insert" to insert the document into the "auth_app_tokens" collection.
-
-::: {layout-ncol=1}
-![](../assets/img/tutorials/adding_authentication/mongo-compass-add-system-token.png)
-:::
-
-
-- Click on "ADD DATA" then "Insert document" in your "auth_projects" collection in the "testing" database in your mongo compass
-
-- Copy and paste the following document into the window that opens, replacing everything that was already there.
-
-```JSON
-{
-  "_id": {
-    "$oid": "66ba1b56f073eac3b195814c"
-  },
-    "version": 2,
-    "name": "Test 1",
-    "ext_id": "test1",
-    "admin_id": "YOUR_USER_ID",
-    "user_ids": [ "YOUR_USER_ID"],
-    "qpu_seconds": 54000,
-    "is_active": true,
-    "description": "This is a test project by the International Group of Other Testers",
-    "created_at": "2024-06-20T09:12:00.733Z",
-    "updated_at": "2024-06-20T09:12:00.733Z"
-}
-```
-
-**Make sure to replace the `YOUR_USER_ID` place holder with the actual string value from your database.**
-
-- Click "Insert" to insert the document into the "auth_projects" collection.
-
-::: {layout-ncol=1}
-![](../assets/img/tutorials/adding_authentication/mongo-compass-add-new-auth-project.png)
-:::
- 
-- Open the dashboard at [http://127.0.0.1:3000](http://127.0.0.1:3000){.external target="_blank"}
-
-- Select project "Test 1" in the top bar.
+- Select your personal project, named after your email address, e.g. "john.doe (personal)",
+  in the "Project" menu of the top bar. (The screenshot shows a project called "Test 1".)
 
 ::: {layout-ncol=1}
 ![](../assets/img/tutorials/adding_authentication/select-project-test-1.png)
 :::
 
-- Generate a new api token and copy it to the clipboard. Let's call it `THE_API_TOKEN_YOU_CREATED` for the sake of this tutorial.
+- Generate a new API token with the button beside "API token", and copy it to the clipboard with
+  the button beside that. Let's call it `THE_API_TOKEN_YOU_CREATED` for the sake of this tutorial.
+  It expires after two hours: generate another when it does.
 
 ::: {layout-ncol=1}
 ![](../assets/img/tutorials/adding_authentication/generate-api-token.png)
 :::
 
-## Setup the Backend
-
-- Ensure you have [conda](https://docs.anaconda.com/free/miniconda/index.html) installed. 
- (_You could simply have python +3.12 installed instead._)
-- Ensure you have the [Redis](https://redis.io/) server running. 
-
-```zsh
-redis-server
-```
-
-- Open terminal. 
-- Clone the [tergite-backend](https://github.com/tergite/tergite-backend) repo
-
-```zsh
-git clone https://github.com/tergite/tergite-backend.git
-```
-
-- Create conda environment
-
-```zsh
-conda create -n bcc -y python=3.12
-conda activate bcc
-```
-
-- Install dependencies
-
-```zsh
-cd tergite-backend
-pip install .
-```
-
-- Create an `.env` file with visual studio code (or any other text editor).
-
-```zsh
-code .env
-```
-
-- Update the `.env` file with the following content.
-
-```zsh
-APP_SETTINGS=development
-
-DEFAULT_PREFIX=qiskit_pulse_2q
-STORAGE_ROOT=/tmp
-LOGFILE_DOWNLOAD_POOL_DIRNAME=logfile_download_pool
-LOGFILE_UPLOAD_POOL_DIRNAME=logfile_upload_pool
-JOB_UPLOAD_POOL_DIRNAME=job_upload_pool
-JOB_PRE_PROC_POOL_DIRNAME=job_preproc_pool
-JOB_EXECUTION_POOL_DIRNAME=job_execution_pool
-
-# Main Service Server
-MSS_MACHINE_ROOT_URL=http://localhost:8002
-MSS_PORT=8002
-
-# Backend Control computer
-BCC_MACHINE_ROOT_URL=http://localhost:8000
-BCC_PORT=8000
-JWT_SECRET=a2d19ac3cdaea2718b5803fb397c4afb238ae3c581cc5161b62279daef87a694
-
-EXECUTOR_TYPE=qiskit_pulse_2q
-
-LOG_LEVEL=INFO
-DEBUG=false
-UVICORN_LOG_LEVEL=info
-
-# Make sure you replace the values below
-MSS_PUBLIC_KEY_PATH=MSS_PUBLIC_KEY_PATH
-PRIVATE_KEY_FILE=BCC_PRIVATE_KEY_PATH
-```
-
-- **Note: Replace BCC_PRIVATE_KEY_PATH and MSS_PUBLIC_KEY_PATH in .env with the values you got earlier**
-
-- Create a `backend_config.toml` file with visual studio code (or any other text editor).
-
-```zsh
-code backend_config.toml
-```
-
-- Update the `backend_config.toml` file with the following content.
-
-```toml
-# backend_config.toml
-[general_config]
-name = "qiskit_pulse_2q"
-is_active = true
-characterized = true
-open_pulse = true
-simulator = true
-version = "1.0.0"
-online_date = "2024-10-09T00:00:00"
-num_qubits = 2
-num_couplers = 1
-num_resonators = 2
-description = "A two-qubit transmon Hamiltonian with 4 levels per qubit"
-dt = 0.01e-9
-dtm = 0.01e-9
-
-[device_config]
-discriminators = [ "lda" ]
-qubit_ids = [ "q0", "q1" ]
-meas_map = [ [ 0 ], [ 1 ] ]
-coordinates = [
-  [0, 0],
-  [1, 0]
-]
-
-qubit_parameters = [
-  "id",
-  "x_position",
-  "y_position",
-  "xy_drive_line",
-  "z_drive_line",
-  "frequency",
-  "pi_pulse_amplitude",
-  "pi_pulse_duration",
-  "pulse_type",
-  "pulse_sigma",
-  "t1_decoherence",
-  "t2_decoherence"
-]
-resonator_parameters = [
-  "id",
-  "x_position",
-  "y_position",
-  "readout_line",
-  "acq_delay",
-  "acq_integration_time",
-  "frequency",
-  "pulse_delay",
-  "pulse_duration",
-  "pulse_type",
-  "pulse_amplitude"
-]
-
-coupler_parameters = [
-  "id",
-  "frequency",
-  "frequency_detuning",
-  "anharmonicity",
-  "coupling_strength_02",
-  "coupling_strength_12",
-  "cz_pulse_amplitude",
-  "cz_pulse_dc_bias",
-  "cz_pulse_phase_offset",
-  "cz_pulse_duration_before",
-  "cz_pulse_duration_rise",
-  "cz_pulse_duration_constant",
-  "pulse_type"
-]
-
-[device_config.discriminator_parameters]
-lda = [
-  "coef_0",
-  "coef_1",
-  "intercept"
-]
-
-[device_config.coupling_dict]
-u0 = ["q0", "q1"]
-
-[gates.x]
-coupling_map = [ [ 0, 1], [1, 0] ]
-qasm_def = "gate x q { U(pi, 0, pi) q; }"
-parameters = [ ]
-```
-
-- Create a `calibration.seed.toml` file with visual studio code (or any other text editor).
-
-```zsh
-code calibration.seed.toml
-```
-
-- Update the `calibration.seed.toml` file with the following content.
-```toml
-[calibration_config]
-coupling_strength = 0.02e9
-
-[calibration_config.units.qubit]
-frequency = "Hz"
-t1_decoherence = "s"
-t2_decoherence = "s"
-anharmonicity = "Hz"
-
-[calibration_config.units.readout_resonator]
-acq_delay = "s"
-acq_integration_time = "s"
-frequency = "Hz"
-pulse_delay = "s"
-pulse_duration = "s"
-pulse_amplitude = ""
-pulse_type = ""
-
-[calibration_config.units.coupler]
-frequency = "Hz"
-frequency_detuning = "Hz"
-anharmonicity = "Hz"
-coupling_strength_02 = "Hz"
-coupling_strength_12 = "Hz"
-cz_pulse_amplitude = ""
-cz_pulse_dc_bias = ""
-cz_pulse_phase_offset = "rad"
-cz_pulse_duration_before = "s"
-cz_pulse_duration_rise = "s"
-cz_pulse_duration_constant = "s"
-control_rz_lambda = "rad"
-target_rz_lambda = "rad"
-pulse_type = ""
-
-[[calibration_config.qubit]]
-id = "q0"
-frequency = 4.8e9
-anharmonicity = -0.17e9
-t1_decoherence = 3.4e-5
-t2_decoherence = 3.3e-5
-pi_pulse_amplitude = 0.029
-pi_pulse_duration = 5.6e-8
-pulse_sigma = 7e-9
-pulse_type = "Gaussian"
-
-[[calibration_config.qubit]]
-id = "q1"
-frequency = 4.225e9
-anharmonicity = -0.17e9
-t1_decoherence = 3.4e-5
-t2_decoherence = 3.3e-5
-pi_pulse_amplitude = 0.029
-pi_pulse_duration = 5.6e-8
-pulse_sigma = 7e-9
-pulse_type = "Gaussian"
-
-[[calibration_config.readout_resonator]]
-id = "q0"
-acq_delay = 0
-acq_integration_time = 0
-frequency = 0
-pulse_delay = 0
-pulse_duration = 0
-pulse_amplitude = 0
-pulse_type = ""
-
-[[calibration_config.readout_resonator]]
-id = "q1"
-acq_delay = 0
-acq_integration_time = 0
-frequency = 0
-pulse_delay = 0
-pulse_duration = 0
-pulse_amplitude = 0
-pulse_type = ""
-
-[[calibration_config.coupler]]
-id = "u0"
-frequency = 7.8e9
-frequency_detuning = -0.015e9
-anharmonicity = -0.17e9
-coupling_strength_02 = 0.07e9
-coupling_strength_12 = 0.07e9
-cz_pulse_amplitude = 0.08
-cz_pulse_dc_bias = 0.275
-cz_pulse_phase_offset = 0
-cz_pulse_duration_before = 88e-9
-cz_pulse_duration_rise = 25e-9
-cz_pulse_duration_constant = 370e-9
-control_rz_lambda = 0.6
-target_rz_lambda = 0.3
-pulse_type = "wacqt_cz_gate_pulse"
-
-
-[calibration_config.discriminators.lda.q0]
-intercept = -37.36457774060694
-coef_0 = 22.99757458442274
-coef_1 = -0.38509625914248247
-
-[calibration_config.discriminators.lda.q1]
-intercept = -37.36457774060694
-coef_0 = 22.99757458442274
-coef_1 = -0.38509625914248247
-
-```
-
-- Run start script
-
-```zsh
-./start_bcc.sh
-```
-
-- Open your browser at [http://localhost:8000/docs](http://localhost:8000/docs){.external target="_blank"} to see the interactive API docs
-
+::: {.callout-important}
+A personal project gets its QPU seconds when it is created, on your first login. If you logged in
+before setting `personal_qpu_seconds`, your project has none and MSS refuses its jobs: give it
+QPU seconds on the dashboard's admin projects page, which the `admin` role lets you open.
+:::
 
 ## Run an Experiment
 
@@ -719,17 +400,17 @@ cd tergite-test
 - Create conda environment and activate it
 
 ```zsh
-conda create -n tergite -y python=3.12
+conda create -n tergite -y python=3.13
 conda activate tergite
 ```
 
-- Install [qiskit](https://github.com/Qiskit/qiskit) and [Tergite SDK](https://github.com/tergite/tergite) by running the command below:
-
+- Install the [Tergite SDK](https://github.com/tergite/tergite), which brings
+  [qiskit](https://github.com/Qiskit/qiskit) with it, by running the command below:
 
 ```zsh
-pip install qiskit
-pip install tergite
+pip install "tergite>=2026.11.0" # <1>
 ```
+1. An older SDK sends pulse schedules as a qobj, which the 2026.11.0 backend refuses.
 
 - Create a file `main.py` with visual studio code (or any other text editor).
 
@@ -742,7 +423,7 @@ code main.py
 ```python
 # main.py
 """A sample script doing a very simple quantum operation"""
-import time
+import os
 
 import qiskit.circuit as circuit
 import qiskit.compiler as compiler
@@ -751,11 +432,11 @@ from tergite import Job, Tergite
 
 if __name__ == "__main__":
     # the Tergite API URL
-    API_URL = "http://localhost:8002"
+    API_URL = os.environ.get("TERGITE_API_URL", "http://localhost:8002")
+    # API token for connecting to tergite
+    API_TOKEN = os.environ.get("TERGITE_API_TOKEN", "THE_API_TOKEN_YOU_CREATED")
     # The name of the Quantum Computer to use from the available quantum computers
-    BACKEND_NAME = "qiskit_pulse_2q"
-    # the application token for logging in
-    API_TOKEN = "THE_API_TOKEN_YOU_CREATED"
+    BACKEND_NAME = "sim_2q"
     # the name of this service. For your own bookkeeping.
     SERVICE_NAME = "local"
     # the timeout in seconds for how long to keep checking for results
@@ -772,11 +453,15 @@ if __name__ == "__main__":
     # provider account creation can be skipped in case you already saved
     # your provider account to the `~/.qiskit/tergiterc` file.
     # See below how that is done.
-    provider = Tergite.use_provider_account(service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN)
+    provider = Tergite.use_provider_account(
+        service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN
+    )
     # to save this account to the `~/.qiskit/tergiterc` file, add the `save=True`
-    # provider = Tergite.use_provider_account(service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN, save=True)
+    # provider = Tergite.use_provider_account(
+    #     service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN, save=True
+    # )
 
-    # Get the Tergite backend in case you skipped provider account creation
+    # Get the tergite backend in case you skipped provider account creation
     # provider = Tergite.get_provider(service_name=SERVICE_NAME)
     backend = provider.get_backend(BACKEND_NAME)
     backend.set_options(shots=1024)
@@ -785,7 +470,7 @@ if __name__ == "__main__":
     tc = compiler.transpile(qc, backend=backend)
 
     # run the circuit
-    job: Job = backend.run(tc, meas_level=2, meas_return="single")
+    job: Job = backend.run(tc)
     job.wait_for_final_state(timeout=POLL_TIMEOUT)
 
     # view the results
@@ -793,7 +478,8 @@ if __name__ == "__main__":
     print(result.get_counts())
 ```
 
-- **Make sure you replace the THE_API_TOKEN_YOU_CREATED placeholder with the right API token.**
+- **Make sure you replace the THE_API_TOKEN_YOU_CREATED placeholder with the right API token**,
+  or set it in the `TERGITE_API_TOKEN` environment variable instead.
 
 - Execute the above script by running the command below.
 
@@ -801,9 +487,15 @@ if __name__ == "__main__":
 python main.py
 ```
 
-- It should return something like:
+- It should print the counts of the circuit's 1024 shots, mostly `00` and `11`, as the simulated
+  chip's calibration is not perfect, like a real chip's. The job is listed on the dashboard too.
 
-```zsh
-Results OK
-{'00': 495, '01': 51, '11': 449, '10': 29}
-```
+<!-- TODO: Paste the output of a real run against the v2026.11.0 sim_2q device here, e.g.
+{'00': ..., '11': ..., '01': ..., '10': ...}. -->
+
+::: {.callout-note}
+Instead of installing the packages, MSS and the backend can be run from a checkout of their
+repositories, with [uv](https://docs.astral.sh/uv/){.external target="_blank"}: see the Development
+section of the [tergite-frontend README](https://github.com/tergite/tergite-frontend#development){.external target="_blank"}
+and the Quick Start of the [tergite-backend README](https://github.com/tergite/tergite-backend#quick-start){.external target="_blank"}.
+:::

@@ -287,11 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../tutorials/08_quick_start_dummy_cluster.html">
@@ -414,7 +410,8 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>TODO</p>
+<p>The dashboard is the web client of the Tergite stack: a React single-page app, in the <code>ui/</code> folder of <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a>, that shows the state of the quantum computers and lets users manage their projects, API tokens, requests and bookings, and superusers the projects, requests, notices and backends.</p>
+<p>It has no backend of its own. MSS ships its build and serves it at <code>/ui</code>, to which <code>/</code> redirects, and every piece of data comes from <a href="../../developer/system_design/3_public_api.html">MSS</a> over HTTP, signed in with MSS’s auth cookie. The TypeScript types of its API client are generated from MSS’s OpenAPI schema, so a change to MSS’s API that the dashboard does not follow fails its type check.</p>
 
 
 

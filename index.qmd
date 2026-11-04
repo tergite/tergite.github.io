@@ -28,6 +28,8 @@ about:
 
 ## Structure
 
+<!-- TODO: the diagram labels the instructions from the SDK to the backend "OpenPulse Instructions"; since 2026.11.0
+the SDK sends OpenQASM 3 circuits, which may hold OpenPulse. Redraw assets/img/index/tergite-overview.svg. -->
 ![](./assets/img/index/tergite-overview.svg){width=100%}
   
     
@@ -55,8 +57,9 @@ stack but mught be in future
 
 ### Language of Communication
 
-We use [OpenPulse](https://arxiv.org/abs/1809.03452) to communicate pass quantum computer instructions from 
-the SDK to the backend part of the Tergite stack.
+We use [OpenQASM 3](https://openqasm.com/) to pass quantum computer instructions from
+the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in
+[OpenPulse](https://openqasm.com/language/openpulse.html) within the OpenQASM 3 programs.
 
 
 ## Development

@@ -3,4 +3,16 @@ title: "SDK"
 subtitle: "System design of the Tergite SDK"
 ---
 
-TODO
+The [Tergite SDK](https://github.com/tergite/tergite), `tergite`, is a [Qiskit](https://www.ibm.com/quantum/qiskit)
+provider for the Tergite quantum computers: a user writes circuits in Qiskit, transpiles them to a device's backend,
+runs them there and gets Qiskit's own `Result` back.
+
+The SDK does not compile pulses. It sends circuits as OpenQASM 3, and each backend compiles them from its own
+calibration, so the SDK takes from [MSS](./3_public_api.qmd) only what the transpiler needs: a device's qubits,
+couplings and gates, with their durations and errors. Pulse-level programs are OpenQASM 3 with OpenPulse, written
+by hand or with [oqpy](https://github.com/openqasm/oqpy); the backend, not the SDK, checks their pulses against the
+device's limits.
+
+It asks MSS for the devices, their calibrations, a new job's ID, upload URL and job token, and the job's results, using
+an app token; and it uploads the job file to, or cancels a job on, the device's [backend](./2_backend.qmd) with the job token.
+Its models of what MSS and the backend send and accept are generated from their OpenAPI specs.

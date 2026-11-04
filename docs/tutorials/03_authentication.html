@@ -322,11 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
@@ -470,13 +466,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/06_resource_management.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Resource Management with Puhuri</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/07_puhuri_tergite_flows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Puhuri-Tergite playground</span></a>
+ <span class="menu-text">Resource Management</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -499,16 +489,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#add-a-new-oauth2-provider" id="toc-add-a-new-oauth2-provider" class="nav-link active" data-scroll-target="#add-a-new-oauth2-provider">Add a New Oauth2 Provider</a>
   <ul class="collapse">
-  <li><a href="#update-tergite-mss-app-in-tergite-frontend" id="toc-update-tergite-mss-app-in-tergite-frontend" class="nav-link" data-scroll-target="#update-tergite-mss-app-in-tergite-frontend">Update tergite-mss app in tergite-frontend</a></li>
-  <li><a href="#update-tergite-landing-page-app-in-tergite-frontend" id="toc-update-tergite-landing-page-app-in-tergite-frontend" class="nav-link" data-scroll-target="#update-tergite-landing-page-app-in-tergite-frontend">Update tergite-landing-page app in tergite-frontend</a></li>
+  <li><a href="#cookies" id="toc-cookies" class="nav-link" data-scroll-target="#cookies">Cookies</a></li>
   </ul></li>
   <li><a href="#faqs" id="toc-faqs" class="nav-link" data-scroll-target="#faqs">FAQs</a>
   <ul class="collapse">
-  <li><a href="#how-do-we-bypass-authentication-in-development" id="toc-how-do-we-bypass-authentication-in-development" class="nav-link" data-scroll-target="#how-do-we-bypass-authentication-in-development">- How do we bypass authentication in development?</a></li>
-  <li><a href="#how-do-we-ensure-that-in-production-authentication-is-always-turned-on" id="toc-how-do-we-ensure-that-in-production-authentication-is-always-turned-on" class="nav-link" data-scroll-target="#how-do-we-ensure-that-in-production-authentication-is-always-turned-on">- How do we ensure that in production, authentication is always turned on?</a></li>
-  <li><a href="#how-do-we-allow-other-qal9000-services-e.g.-tergite-backend-or-calibration-workers-to-access-mss-without-user-intervention" id="toc-how-do-we-allow-other-qal9000-services-e.g.-tergite-backend-or-calibration-workers-to-access-mss-without-user-intervention" class="nav-link" data-scroll-target="#how-do-we-allow-other-qal9000-services-e.g.-tergite-backend-or-calibration-workers-to-access-mss-without-user-intervention">- How do we allow other qal9000 services (e.g.&nbsp;tergite-backend or calibration workers) to access MSS, without user intervention?</a></li>
-  <li><a href="#how-do-i-log-in" id="toc-how-do-i-log-in" class="nav-link" data-scroll-target="#how-do-i-log-in">How do I log in?</a></li>
-  <li><a href="#how-does-the-backend-get-authenticated" id="toc-how-does-the-backend-get-authenticated" class="nav-link" data-scroll-target="#how-does-the-backend-get-authenticated">How does the backend get authenticated?</a></li>
+  <li><a href="#how-do-i-log-in" id="toc-how-do-i-log-in" class="nav-link" data-scroll-target="#how-do-i-log-in">- How do I log in?</a></li>
+  <li><a href="#why-do-i-keep-being-redirected-back-to-the-login-page-even-after-successful-login" id="toc-why-do-i-keep-being-redirected-back-to-the-login-page-even-after-successful-login" class="nav-link" data-scroll-target="#why-do-i-keep-being-redirected-back-to-the-login-page-even-after-successful-login">- Why do I keep being redirected back to the login page even after successful login?</a></li>
+  <li><a href="#which-credential-works-where" id="toc-which-credential-works-where" class="nav-link" data-scroll-target="#which-credential-works-where">- Which credential works where?</a></li>
+  <li><a href="#how-do-mss-and-tergite-backend-authenticate-each-other" id="toc-how-do-mss-and-tergite-backend-authenticate-each-other" class="nav-link" data-scroll-target="#how-do-mss-and-tergite-backend-authenticate-each-other">- How do MSS and tergite-backend authenticate each other?</a></li>
+  <li><a href="#how-does-a-job-reach-the-backend" id="toc-how-does-a-job-reach-the-backend" class="nav-link" data-scroll-target="#how-does-a-job-reach-the-backend">- How does a job reach the backend?</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -536,7 +525,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>This is how the Main Service Server (MSS) in <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a> authenticates its users.</p>
+<p>This is how the Main Service Server (MSS) in <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a> authenticates its users, and how MSS and <a href="https://github.com/tergite/tergite-backend">tergite-backend</a> authenticate each other.</p>
 <ul>
 <li>It uses <a href="https://oauth.net/2/">Oauth2</a>, a standard similar to HTTP in the sense that for any system, also called an <strong>Oauth2 client</strong>, to allow its users to authenticate with another system, called an <strong>Oauth2 provider</strong>, all that is needed are two strings:
 <ul>
@@ -546,19 +535,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>The two strings are unique to this system, but are given by the Oauth2 provider</li>
 <li>Common Oauth2 providers include Google, GitHub, Microsoft, Chalmers (which uses Microsoft)</li>
 <li>Organizations which have a sort of ActiveDirectory can automatically be Oauth2 providers.</li>
-<li>We also use <a href="https://openid.net/developers/how-connect-works/">OpenID Connect</a> which is a flavour of Oauth2 that requires a third string, a<br>
-<code>OPENID_CONFIGURATION_ENDPOINT</code>, from where to get the configuration of the openID provider.</li>
+<li>We also use <a href="https://openid.net/developers/how-connect-works/">OpenID Connect</a> which is a flavour of Oauth2 that requires a third string, a <code>OPENID_CONFIGURATION_ENDPOINT</code>, from where to get the configuration of the openID provider.</li>
+<li>Login is through Oauth2 or OpenID Connect only: MSS has no password login, and authentication cannot be turned off.</li>
 </ul>
 <section id="add-a-new-oauth2-provider" class="level2">
 <h2 class="anchored" data-anchor-id="add-a-new-oauth2-provider">Add a New Oauth2 Provider</h2>
-<section id="update-tergite-mss-app-in-tergite-frontend" class="level3">
-<h3 class="anchored" data-anchor-id="update-tergite-mss-app-in-tergite-frontend">Update tergite-mss app in tergite-frontend</h3>
 <ul>
 <li>Let’s say we want some ‘Company B’ users to have access to MSS.</li>
-<li>Copy the <code>mss-config.example.toml</code> to <code>mss-config.toml</code> in the tergite-frontend folder, and update the configs therein.<br>
-Note: You could also create a new toml file based on <code>mss-config.example.toml</code><br>
-and set the <code>MSS_CONFIG_FILE</code> environment variable to point to that file.</li>
-<li>Add the new client:</li>
+<li>Copy the <code>mss-config.example.toml</code> to <code>mss-config.toml</code> in the tergite-frontend folder, and update the configs therein. Note: You could also create a new toml file based on <code>mss-config.example.toml</code> and set the <code>MSS_CONFIG_FILE</code> environment variable to point to that file. An MSS installed from its deb package reads <code>/etc/tergite-mss/mss-config.toml</code>, and one installed on macOS <code>/usr/local/etc/tergite-mss/mss-config.toml</code>.</li>
+<li>Add the new client to the <code>[auth]</code> table:</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># this name will appear in the URLs e.g. http://127.0.0.1:8002/auth/company-b/...</span></span>
@@ -566,75 +551,92 @@ and set the <code>MSS_CONFIG_FILE</code> environment variable to point to that f
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"some-openid-client-id"</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"some-openid-client-secret"</span></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># the URL to redirect to after user authenticates with the system.</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># It is of the format {MSS_BASE_URL}/auth/app/{provider_name}/callback</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># It is of the format {MSS_BASE_URL}/auth/{provider_name}/callback</span></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/company-b/callback"</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"openid"</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># the domain of the emails of the users that should be directed to this auth client</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"example.com"</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Roles that are automatically given to users who authenticate through Company B</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="co"># roles can be: "admin", "user", "researcher", "partner". Default is "user".</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"partner"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># openid_configuration_endpoint is necessary if Company B uses OpenID Connect, otherwise ignore.</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="dt">openid_configuration_endpoint</span> <span class="op">=</span> <span class="st">"https://proxy.acc.puhuri.eduteams.org/.well-known/openid-configuration"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="update-tergite-landing-page-app-in-tergite-frontend" class="level3">
-<h3 class="anchored" data-anchor-id="update-tergite-landing-page-app-in-tergite-frontend">Update tergite-landing-page app in tergite-frontend</h3>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># one of 'microsoft', 'google', 'github', 'okta', 'openid'</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"openid"</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># the regular expression for the emails that may sign in through this client; default = ".*"</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co"># the domain of the emails of the users that should be directed to this auth client</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"example.com"</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Roles that are automatically given to users who authenticate through Company B</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co"># roles can be: "admin", "user", "researcher", "partner". Default is "user".</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"partner"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># openid_configuration_endpoint is necessary if Company B uses OpenID Connect, otherwise ignore.</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="dt">openid_configuration_endpoint</span> <span class="op">=</span> <span class="st">"https://example.com/.well-known/openid-configuration"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Add the logo for the new provider in the <a href="https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-landing-page/public/img"><code>tergite-frontend/apps/tergite-landing-page/public/img</code></a> folder.</li>
-<li>Open the <a href="https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-landing-page/src/app/api/config/route.ts"><code>tergite-frontend/apps/tergite-landing-page/src/app/api/config/route.ts</code></a> file and update its <code>OAUTH2_LOGOS</code> list to include your new provider’s logo.</li>
+<li>Restart MSS. <em>Instructions are on the <a href="https://github.com/tergite/tergite-frontend/blob/main/README.md">tergite-frontend/README.md</a></em></li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode typescript code-with-copy"><code class="sourceCode typescript"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">const</span> OAUTH2_LOGOS<span class="op">:</span> { [key<span class="op">:</span> <span class="dt">string</span>]<span class="op">:</span> <span class="dt">string</span> } <span class="op">=</span> {</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    github<span class="op">:</span> <span class="st">'/img/github-black.png'</span><span class="op">,</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    chalmers<span class="op">:</span> <span class="st">'/img/chalmers-logo.svg'</span><span class="op">,</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    company<span class="op">-</span>b<span class="op">:</span> <span class="st">'/img/company-b-logo.svg'</span><span class="op">,</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}<span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Start the frontend application. <em>Instructions are on the <a href="https://github.com/tergite/tergite-frontend/blob/main/README.md">tergite-frontend/README.md</a></em></li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> compose <span class="at">-f</span> fresh-docker-compose.yml up <span class="at">-d</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Note: The tergite-landing-page and tergite-mss apps must share the same domain if they are to work with cookies.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># from a checkout of tergite-frontend</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">uv</span> run ./start_mss.sh</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># or, for an MSS installed from its deb package</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> systemctl restart tergite-mss</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>There is nothing to change in the dashboard: its login page asks for the user’s email, and offers a “Login with …” button for each client whose <code>email_domain</code> matches it.</p>
+<section id="cookies" class="level3">
+<h3 class="anchored" data-anchor-id="cookies">Cookies</h3>
+<p>The dashboard, which MSS serves at <code>/ui</code>, is signed in with a cookie that MSS sets after a successful login. It is configured in the <code>[auth]</code> table of <code>mss-config.toml</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Secret for signing JWT tokens. https://jwt.io/introduction</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"some hidden secret"</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Time-to-live for the JWT tokens created by this app, default=3600</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_ttl</span> <span class="op">=</span> <span class="dv">3600</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="co"># domain to be set in the cookie, to limit its use to only that domain.</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"some.domain.com"</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="co"># name of the cookie to be used when authenticating</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Note: <code>cookie_domain</code> must be the host you open the dashboard at in the browser.</strong></p>
 </section>
 </section>
 <section id="faqs" class="level2">
 <h2 class="anchored" data-anchor-id="faqs">FAQs</h2>
-<section id="how-do-we-bypass-authentication-in-development" class="level3">
-<h3 class="anchored" data-anchor-id="how-do-we-bypass-authentication-in-development">- How do we bypass authentication in development?</h3>
-<p>We use feature flag <code>auth.is_enabled</code> property in the <code>mss-config.toml</code> file, setting it to <code>false</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">is_enabled</span> <span class="op">=</span> <span class="cn">false</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Note: <code>/auth</code> endpoints will still require authentication because they depend on the current user</strong></p>
-</section>
-<section id="how-do-we-ensure-that-in-production-authentication-is-always-turned-on" class="level3">
-<h3 class="anchored" data-anchor-id="how-do-we-ensure-that-in-production-authentication-is-always-turned-on">- How do we ensure that in production, authentication is always turned on?</h3>
-<p>On startup, we raise a ValueError when <code>auth.is_enabled = false</code> in the <code>mss-config.toml</code> file yet<br>
-config variable <code>environment = production</code> and log it.</p>
-</section>
-<section id="how-do-we-allow-other-qal9000-services-e.g.-tergite-backend-or-calibration-workers-to-access-mss-without-user-intervention" class="level3">
-<h3 class="anchored" data-anchor-id="how-do-we-allow-other-qal9000-services-e.g.-tergite-backend-or-calibration-workers-to-access-mss-without-user-intervention">- How do we allow other qal9000 services (e.g.&nbsp;tergite-backend or calibration workers) to access MSS, without user intervention?</h3>
-<p>Use app tokens created by any user who had the ‘system’ role. The advantage of using app tokens is that they are more secure because they can easily be revoked and scoped. Since they won’t be used to run jobs, their project QPU seconds are expected not to run out.</p>
-<p>If you are in development mode, you can just switch of authentication altogether.</p>
-</section>
 <section id="how-do-i-log-in" class="level3">
-<h3 class="anchored" data-anchor-id="how-do-i-log-in">How do I log in?</h3>
+<h3 class="anchored" data-anchor-id="how-do-i-log-in">- How do I log in?</h3>
 <ul>
-<li>You need to run the <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a>.</li>
-<li><strong>Make sure that your <code>mss-config.toml</code> files have all variables filled appropriately</strong>.</li>
-<li>The landing page, when running, has appropriate links, say in the navbar, to direct you on how to the authentication screens.</li>
+<li>You need to run <a href="https://github.com/tergite/tergite-frontend">MSS</a>, which serves the dashboard.</li>
+<li><strong>Make sure that your <code>mss-config.toml</code> file has all variables filled appropriately</strong>.</li>
+<li>Open the dashboard at <code>/ui</code> on MSS, e.g.&nbsp;<a href="http://127.0.0.1:8002/ui">http://127.0.0.1:8002/ui</a>. It redirects you to its login page if you are not logged in yet.</li>
+<li>Enter your email and click the “Login with …” button of your Oauth2 provider.</li>
 </ul>
 </section>
-<section id="how-does-the-backend-get-authenticated" class="level3">
-<h3 class="anchored" data-anchor-id="how-does-the-backend-get-authenticated">How does the backend get authenticated?</h3>
+<section id="why-do-i-keep-being-redirected-back-to-the-login-page-even-after-successful-login" class="level3">
+<h3 class="anchored" data-anchor-id="why-do-i-keep-being-redirected-back-to-the-login-page-even-after-successful-login">- Why do I keep being redirected back to the login page even after successful login?</h3>
+<p>The likely cause is the <code>cookie_domain</code> in <code>mss-config.toml</code>. It needs to be the same as the host you visit the dashboard at. A big culprit is localhost vs 127.0.0.1: if <code>cookie_domain = "127.0.0.1"</code>, open the dashboard at <code>http://127.0.0.1:8002/ui</code>, not <code>http://localhost:8002/ui</code>.</p>
+</section>
+<section id="which-credential-works-where" class="level3">
+<h3 class="anchored" data-anchor-id="which-credential-works-where">- Which credential works where?</h3>
 <ul>
-<li>A client (say <a href="https://github.com/tergite/tergite">tergite</a>) sends a <code>POST</code> request is sent to <code>/jobs</code> on MSS (this app) with an <code>app_token</code> in its <code>Authorization</code> header</li>
-<li>A new job entry is created in the database, together with a new unique <code>job_id</code>.</li>
-<li>MSS notifies tergite-backend of the <code>job_id</code> and its associated <code>app_token</code> by sending a <code>POST</code> request to <code>/auth</code> endpoint of <a href="https://github.com/tergite/tergite-backend">tergite-backend</a>.</li>
-<li>In the response to the client, MSS returns the <code>/jobs</code> url for the given tergite-backend instance</li>
-<li>The client then sends its experiment data to the tergite-backend <code>/jobs</code> url, with the same <code>app_token</code> in its <code>Authorization</code> header and the same <code>job_id</code> in the experiment data.</li>
-<li>tergite-backend checks if the <code>job_id</code> and the <code>app_token</code> are first of all associated, and if no other experiment data has been sent already with the same <code>job_id</code>-<code>app_token</code> pair. This is to ensure no user attempts to fool the system by using the same <code>job_id</code> for multiple experiments, which is theoretically possible.</li>
-<li>If tergite-backend is comfortable with the results of the check, it allows the job to be submitted. Otherwise, either a 401 or a 403 HTTP error is thrown.</li>
-<li>The same <code>job_id</code>-<code>app_token</code> pair is used to download raw logfiles from tergite-backend at <code>/logfiles/{job_id}</code> endpoint. This time, tergite-backend just checks that the pair match but it does not check if the pair was used already.</li>
-<li>This is the same behaviour when reading the job results at <code>jobs/{job_id}/result</code> or the job status at <code>jobs/{job_id}/status</code> or the entire job entry at <code>jobs/{job_id}</code> in tergite-backend.</li>
-<li>This is also the same behaviour when attempting to delete the job at <code>/jobs/{job_id}</code> or to cancel it at <code>/jobs/{job_id}/cancel</code> in tergite-backend.</li>
+<li>The <strong>cookie</strong>, or the same JWT sent as an <code>Authorization: Bearer &lt;token&gt;</code> header, is what a logged-in user has. It works on the <code>/auth...</code>, <code>/me...</code> and <code>/admin...</code> endpoints.</li>
+<li>An <strong>app token</strong> is created by a user, for one of their projects and with a lifespan, on the dashboard’s “Tokens” page or at <code>POST /me/tokens/</code>. It works on the resource endpoints such as <code>/jobs</code>, and is what the <a href="https://github.com/tergite/tergite">tergite SDK</a> uses. App tokens can be revoked at any time.</li>
+<li>Using one where the other is expected gives a 401 or 403 error.</li>
+</ul>
+</section>
+<section id="how-do-mss-and-tergite-backend-authenticate-each-other" class="level3">
+<h3 class="anchored" data-anchor-id="how-do-mss-and-tergite-backend-authenticate-each-other">- How do MSS and tergite-backend authenticate each other?</h3>
+<p>They use RSA key pairs, one for MSS and one for each backend.</p>
+<ul>
+<li>MSS signs every request it sends a backend with its private key, <code>private-mss-key.pem</code> by default, or the file the <code>PRIVATE_KEY_FILE</code> environment variable names. The password of that key, if it has one, is <code>private_key_password</code> in the <code>[general]</code> table of <code>mss-config.toml</code>.</li>
+<li>The backend checks that signature with MSS’s public key, at its <code>BCC_MSS_PUBLIC_KEY_PATH</code> (<code>public-mss-key.pem</code> by default), and refuses a request whose nonce it has seen before or whose timestamp is older than <code>BCC_MSS_NONCE_TTL</code> seconds.</li>
+<li>The backend signs the websocket connections on which it sends MSS its events (its device’s properties, calibrations and job updates) with its own private key, at its <code>BCC_PRIVATE_KEY_FILE</code> (<code>private-bcc-key.pem</code> by default).</li>
+<li>MSS checks that signature with the public key at the <code>public_key_path</code> of the backend’s <code>[[backends]]</code> entry in <code>mss-config.toml</code>, and, unless that entry sets <code>is_strict_ip = false</code>, the source IP address of the connection.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the backend's BCC_DEFAULT_PREFIX</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"loke"</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"public-bcc-key.pem"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="https://github.com/tergite/tergite-backend/blob/main/README.md">tergite-backend README</a> shows how to generate both key pairs with <code>openssl</code>.</p>
+</section>
+<section id="how-does-a-job-reach-the-backend" class="level3">
+<h3 class="anchored" data-anchor-id="how-does-a-job-reach-the-backend">- How does a job reach the backend?</h3>
+<ul>
+<li>A client (say <a href="https://github.com/tergite/tergite">tergite</a>) sends a <code>POST</code> request to <code>/jobs</code> on MSS with an app token in its <code>Authorization</code> header.</li>
+<li>MSS checks that the token’s project is active and has QPU seconds left, and creates a new job entry, with a new unique <code>job_id</code>, in its database.</li>
+<li>MSS asks the backend for a job token with a <code>POST</code> request to its <code>/token</code> endpoint, signed as above, naming the user and the <code>job_id</code>.</li>
+<li>The backend creates the user if it does not know them yet, and returns a token for that job alone, encrypted with MSS’s public key so that only MSS can read it. The token expires after <code>BCC_JWT_TTL</code> seconds.</li>
+<li>MSS decrypts the token and returns it to the client, together with the <code>job_id</code> and the <code>upload_url</code>, the <code>/jobs</code> url of the backend.</li>
+<li>The client uploads the job file to the <code>upload_url</code> with the job token in its <code>Authorization</code> header. The backend refuses the upload if the job file’s <code>job_id</code> is not the token’s job, or if that job exists already.</li>
+<li>The same job token cancels the job at <code>/jobs/{job_id}/cancel</code> and downloads its results at <code>/logfiles/{job_id}</code> on the backend.</li>
+<li>All other backend endpoints are reached through MSS, on behalf of the user.</li>
 </ul>
 
 

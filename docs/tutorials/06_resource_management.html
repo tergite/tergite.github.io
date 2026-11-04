@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Resource Management with Puhuri – Tergite</title>
+<title>Resource Management – Tergite</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -83,9 +83,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/bootstrap/bootstrap-b2ca0feb31531bb3dceb288d0fc166c5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../site_libs/bootstrap/bootstrap-dark-7dd0a1512ab8e84bc8e4248cca37fc15.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="../site_libs/bootstrap/bootstrap-b2ca0feb31531bb3dceb288d0fc166c5.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -325,11 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
@@ -425,7 +418,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/01_quick_start.html">Tutorials</a></li><li class="breadcrumb-item"><a href="../tutorials/06_resource_management.html">Resource Management with Puhuri</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/01_quick_start.html">Tutorials</a></li><li class="breadcrumb-item"><a href="../tutorials/06_resource_management.html">Resource Management</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -473,13 +466,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/06_resource_management.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Resource Management with Puhuri</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/07_puhuri_tergite_flows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Puhuri-Tergite playground</span></a>
+ <span class="menu-text">Resource Management</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -500,9 +487,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#flows" id="toc-flows" class="nav-link active" data-scroll-target="#flows">Flows</a></li>
-  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">Assumptions</a></li>
-  <li><a href="#how-to-start-the-puhuri-sync" id="toc-how-to-start-the-puhuri-sync" class="nav-link" data-scroll-target="#how-to-start-the-puhuri-sync">How to Start the Puhuri Sync</a></li>
+  <li><a href="#qpu-time" id="toc-qpu-time" class="nav-link active" data-scroll-target="#qpu-time">QPU Time</a></li>
+  <li><a href="#notices" id="toc-notices" class="nav-link" data-scroll-target="#notices">Notices</a></li>
+  <li><a href="#bookings" id="toc-bookings" class="nav-link" data-scroll-target="#bookings">Bookings</a></li>
   </ul>
 </nav>
     </div>
@@ -510,9 +497,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/01_quick_start.html">Tutorials</a></li><li class="breadcrumb-item"><a href="../tutorials/06_resource_management.html">Resource Management with Puhuri</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../tutorials/01_quick_start.html">Tutorials</a></li><li class="breadcrumb-item"><a href="../tutorials/06_resource_management.html">Resource Management</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Resource Management with Puhuri</h1>
+<h1 class="title">Resource Management</h1>
 </div>
 
 
@@ -529,70 +516,92 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><a href="https://puhuri.neic.no/">Puhuri</a> is an HPC resource management platform that could also be used to manage Quantum Computer systems.</p>
-<p>We need to synchronize MSS’s resource management with that in Puhuri</p>
-<p>The Puhuri Entity Layout</p>
-<div class="quarto-layout-panel" data-layout-ncol="1">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../assets/img/tutorials/resource_management/puhuri-entity-layout.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Puhuri Layout"><img src="../assets/img/tutorials/resource_management/puhuri-entity-layout.png" class="img-fluid figure-img" alt="Puhuri Layout"></a></p>
-<figcaption>Puhuri Layout</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<section id="flows" class="level2">
-<h2 class="anchored" data-anchor-id="flows">Flows</h2>
-<p>More information about flows can be found in the <a href="../tutorials/07_puhuri_tergite_flows.html">puhuri Tergite flows tutorial</a></p>
-<div class="quarto-layout-panel" data-layout-ncol="1">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 100.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><a href="../assets/img/tutorials/resource_management/puhuri-resource-usage-reporting-flow.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Selecting resource to report on"><img src="../assets/img/tutorials/resource_management/puhuri-resource-usage-reporting-flow.png" class="img-fluid figure-img" alt="Selecting resource to report on"></a></p>
-<figcaption>Selecting resource to report on</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
+<p>The Main Service Server (MSS) in <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a> manages who may use the quantum computers and for how long, with projects and their QPU seconds, and the backends in <a href="https://github.com/tergite/tergite-backend">tergite-backend</a> let users book time on a device. How projects control access is described in <a href="../tutorials/04_authorization.html">Authorization</a>.</p>
+<section id="qpu-time" class="level2">
+<h2 class="anchored" data-anchor-id="qpu-time">QPU Time</h2>
+<ul>
+<li>Each project has <code>qpu_seconds</code>, the time its jobs may still use on the quantum computers. A job can only be created with an app token of a project with positive QPU seconds.</li>
+<li>When a job’s backend reports how long the job ran, MSS takes that time off the job’s project.</li>
+<li>Every user gets a personal project, with the <code>personal_qpu_seconds</code> of the <code>[projects]</code> table in <code>mss-config.toml</code>.</li>
+<li>A member of a project asks for more QPU seconds with a <code>project-qpu-seconds</code> request, which a superuser approves or rejects. Superusers can also set a project’s QPU seconds directly when they create or edit it.</li>
+<li>When a job takes a project below <code>qpu_seconds_low_threshold</code>, the project admin is told it is running low, and when it takes it to zero, the admin and the members are told it has run out.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># QPU seconds a personal project is created with; default = 0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># notify the project admin when remaining QPU seconds fall below this; default = 600</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="dt">qpu_seconds_low_threshold</span> <span class="op">=</span> <span class="dv">600</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="assumptions" class="level2">
-<h2 class="anchored" data-anchor-id="assumptions">Assumptions</h2>
+<section id="notices" class="level2">
+<h2 class="anchored" data-anchor-id="notices">Notices</h2>
+<p>MSS tells users what concerns them with notices, which the dashboard shows in its notifications bell, and announcements in a banner at its top.</p>
 <ul>
-<li>When creating components in the puhuri UI, the ‘measurement unit’s set on the component are of the following possible values: ’second’, ‘hour’, ‘minute’, ‘day’, ‘week’, ‘half_month’, and ‘month’.</li>
+<li>MSS creates notices of its own when a request is made or decided, when a user is added to a project or made its admin, and when a project’s QPU seconds run low or out.</li>
+<li>Superusers send announcements from the dashboard’s admin control page, or at <code>POST /admin/notices</code>.</li>
+<li>Users read and dismiss their notices at <code>/me/notices/</code>, and choose which ones they also get by email on the dashboard’s settings page.</li>
 </ul>
+<p>To also send notices by email, configure an SMTP server under <code>[email]</code> in <code>mss-config.toml</code>, with the dashboard’s URL in <code>[notices]</code> for the links in the emails. Without <code>[email]</code>, notices stay in the dashboard.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[notices]</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># days a notice is kept; default = 90</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">retention_days</span> <span class="op">=</span> <span class="dv">90</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># base URL of the dashboard, which MSS serves at /ui; required whenever [email] is set</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">dashboard_url</span> <span class="op">=</span> <span class="st">"https://mss.example.com/ui"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[email]</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="dt">hostname</span> <span class="op">=</span> <span class="st">"smtp.example.com"</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">port</span> <span class="op">=</span> <span class="dv">587</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">username</span> <span class="op">=</span> <span class="st">"mss@example.com"</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">password</span> <span class="op">=</span> <span class="st">"some hidden secret"</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="dt">from_address</span> <span class="op">=</span> <span class="st">"no-reply@example.com"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>See <a href="https://github.com/tergite/tergite-frontend/blob/main/mss-config.example.toml"><code>mss-config.example.toml</code></a> for all their settings.</p>
 </section>
-<section id="how-to-start-the-puhuri-sync" class="level2">
-<h2 class="anchored" data-anchor-id="how-to-start-the-puhuri-sync">How to Start the Puhuri Sync</h2>
+<section id="bookings" class="level2">
+<h2 class="anchored" data-anchor-id="bookings">Bookings</h2>
+<p>By default, a device runs jobs first come, first served. A user can also book a time slot on a device, on the device’s page in the dashboard or at <code>/bookings/{backend}</code> on MSS, which passes the booking on to the device’s backend.</p>
 <ul>
-<li>Ensure that the <code>is_enabled = true</code> in the <code>[puhuri]</code> table in your <code>mss-config.toml</code> file</li>
-<li>Ensure all other variables in the <code>[puhuri]</code> table in your <code>mss-config.toml</code> file are appropriately set e.g.</li>
+<li>During a booking, the device runs the booker’s jobs ahead of other users’ jobs.</li>
+<li>Other users’ jobs run only once the booker has been idle for <code>BCC_MAX_IDLE_TIME</code> seconds, 15 minutes by default.</li>
+<li>Outside bookings, a job only starts if it is expected to end before the next booking starts.</li>
+<li>A booker’s job that is expected to take longer than what is left of their booking fails at once, unless it was submitted with <code>force_normal_queue=true</code>, which puts it in the queue with everyone else’s.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode toml code-with-copy"><code class="sourceCode toml"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">[puhuri]</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># the URI to the Puhuri WALDUR server instance</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Please contact the Puhuri team to get this.</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">waldur_api_uri</span> <span class="op">=</span> <span class="st">"&lt;the URI to the Puhuri Waldur server&gt;"</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># The access token to be used in the Waldur client [https://docs.waldur.com/user-guide/] to connect to Puhuri</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Please contact the Puhuri team on how to get this from the UI</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">waldur_client_token</span> <span class="op">=</span> <span class="st">"&lt;API token for a puhuri user who has 'service provider manager' role for our offering on puhuri&gt;"</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># The unique ID for the service provider associated with this app in the Waldur Puhuri server</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Please contact the Puhuri team on how to get this from the UI</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">provider_uuid</span> <span class="op">=</span> <span class="st">"&lt;the unique ID for the service provider associated with this app in Puhuri&gt;"</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co"># the interval in seconds at which puhuri is polled. default is 900 (15 minutes)</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">poll_interval</span> <span class="op">=</span> <span class="st">"&lt;some value&gt;"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>If you wish to start only the puhuri synchronization script without the REST API, run in your virtual environment:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> api.scripts.puhuri_sync <span class="at">--ignore-if-disabled</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>In order to run both the REST API and this puhuri synchronization script, run in your virtual environment:</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python</span> <span class="at">-m</span> api.scripts.puhuri_sync <span class="at">--ignore-if-disabled</span> <span class="kw">&amp;</span> <span class="dt">\</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="ex">uvicorn</span> <span class="at">--host</span> 0.0.0.0 <span class="at">--port</span> 8000 api.rest:app  <span class="at">--proxy-headers</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each backend limits the bookings on its device with its env variables:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Env variable</th>
+<th>Default</th>
+<th>What it limits</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BCC_MAX_TIME_SLOT_LENGTH</code></td>
+<td>21600 (6 hours)</td>
+<td>the longest booking, in seconds</td>
+</tr>
+<tr class="even">
+<td><code>BCC_MIN_TIME_SLOT_LENGTH</code></td>
+<td>120 (2 minutes)</td>
+<td>the shortest booking, in seconds</td>
+</tr>
+<tr class="odd">
+<td><code>BCC_MAX_SLOTS_PER_DAY</code></td>
+<td>1</td>
+<td>the bookings a user may have per day</td>
+</tr>
+<tr class="even">
+<td><code>BCC_MAX_IDLE_TIME</code></td>
+<td>900 (15 minutes)</td>
+<td>how long a booker may leave their booking idle before others’ jobs run</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://github.com/tergite/tergite-backend/blob/main/docs/booking_and_queuing.md">tergite-backend booking docs</a> describe the rules in full.</p>
 
 
 </section>
@@ -1078,38 +1087,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
   </div>
 </footer>
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

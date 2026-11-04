@@ -287,11 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tutorials/08_quick_start_dummy_cluster.html">
@@ -431,6 +427,8 @@ ul.task-list li input[type="checkbox"] {
 <div style="page-break-after: always;"></div>
 <section id="structure" class="level2">
 <h2 data-anchor-id="structure">Structure</h2>
+<!-- TODO: the diagram labels the instructions from the SDK to the backend "OpenPulse Instructions"; since 2026.11.0
+the SDK sends OpenQASM 3 circuits, which may hold OpenPulse. Redraw assets/img/index/tergite-overview.svg. -->
 <p><img src="./assets/img/index/tergite-overview.svg" class="img-fluid" style="width:100.0%"></p>
 <section id="components" class="level3">
 <h3 data-anchor-id="components">Components</h3>
@@ -462,7 +460,7 @@ The Python commandline application (CLI) that is used to automatically tune the 
 </section>
 <section id="language-of-communication" class="level3">
 <h3 data-anchor-id="language-of-communication">Language of Communication</h3>
-<p>We use <a href="https://arxiv.org/abs/1809.03452">OpenPulse</a> to communicate pass quantum computer instructions from the SDK to the backend part of the Tergite stack.</p>
+<p>We use <a href="https://openqasm.com/">OpenQASM 3</a> to pass quantum computer instructions from the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in <a href="https://openqasm.com/language/openpulse.html">OpenPulse</a> within the OpenQASM 3 programs.</p>
 </section>
 </section>
 <section id="development" class="level2">

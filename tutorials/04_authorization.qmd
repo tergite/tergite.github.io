@@ -2,19 +2,66 @@
 title: "Authorization"
 ---
 
-This is how the Main Service Server (MSS) in [tergite-frontend](https://github.com/tergite/tergite-frontend) 
+This is how the Main Service Server (MSS) in [tergite-frontend](https://github.com/tergite/tergite-frontend)
 controls the user access to the quantum computer resource.
 
 - We control access to MSS, and its tergite-backend instances using two ways
-  - `roles` control basic access to auth-related endpoints e.g. project creation, token management etc.
-  - `projects` control access to all other endpoints. To create a job, or get its results etc,
-    one must be attached to a project that has more than zero QPU seconds.
+  - `roles` control access to the administrative endpoints, under `/admin`.
+  - `projects` control access to all other resources. To create a job, or get its results etc,
+    one must use an app token of a project that is active and, to create a job, has more than zero QPU seconds.
 - QPU seconds are the number of seconds a project's experiments are allocated on the quantum computer.
 - QPU seconds can be increased, decreased etc., but no job can be created without positive QPU seconds.
-- A job could run for longer than the allocated project QPU seconds but
-  it may fail to update MSS of its results. A user must thus make sure their project has enough QPU seconds.
+- A job's usage is taken off its project's QPU seconds when the backend reports it, so a job could run for
+  longer than the QPU seconds its project has left, leaving the project below zero.
+  A user must thus make sure their project has enough QPU seconds.
 
-### How Authorization Works
+## Roles
+
+- Every user has one or more roles: `user`, `researcher`, `admin`, `partner` or `system`.
+  A user gets the `roles` of the `[[auth.clients]]` entry they sign in through, `user` by default.
+- A user with the `admin` role is a **superuser**. Superusers may use the `/admin` endpoints and the dashboard's admin
+  pages: they create and edit projects, look up users, send notices, and switch backends on and off or recalibrate
+  them. They also decide the requests that are addressed to the system (see below), and see every user's jobs.
+- MSS also tells the backend, in every request it signs, whether the user is an admin there, so that a superuser may
+  manage the backend's users and other users' bookings and jobs.
+
+## Projects
+
+- A project has a `name`, `qpu_seconds`, one admin (the project admin) and its members.
+- Every user gets a personal project on login, named after their email, e.g. `paul.doe (personal)`,
+  with the `personal_qpu_seconds` of the `[projects]` table in `mss-config.toml` (default 0).
+- An app token belongs to one user and one of their projects. Users create them on the dashboard's "Tokens" page
+  or at `POST /me/tokens/`, and the jobs created with a token are charged to its project.
+- A user sees only the jobs they submitted, unless they are a superuser.
+- A project admin can remove a member from their project, which also revokes that member's app tokens for the project.
+
+### Pulse-level jobs
+
+- A project's `is_pulse_allowed`, false by default, says whether its jobs may be pulse-level, i.e. OpenQASM 3 with
+  OpenPulse `cal` blocks and `defcal`s. Only a superuser sets it.
+- MSS sends it to the backend when it asks for each job's token, and the backend lets the project's pulse-level jobs
+  in only within the `[pulse_limits]` of its device's `backend_config.toml`.
+  See [Hardware Configuration](./05_hardware_configuration.qmd#pulse-level-limits).
+
+## Requests
+
+Users ask for changes to projects with requests, on the dashboard's "Projects" page or at `POST /me/requests/`,
+and follow them on its "Requests" page. Whoever may decide a request approves or rejects it, on the dashboard or at
+`PUT /me/requests/{_id}`, and approving it makes the change.
+
+| Request | Who may ask | Who decides |
+| --- | --- | --- |
+| `create-project` | any user | superusers |
+| `close-project` | the project admin | superusers |
+| `transfer-project` | the project admin | superusers |
+| `project-qpu-seconds` | a member of the project | superusers |
+| `project-pulse-access` | a member of the project | superusers |
+| `project-access` | any user | the project admin |
+
+Both sides are told with notices: whoever may decide a request when it is made, and the requester when it is decided.
+See [Resource Management](./06_resource_management.qmd#notices).
+
+## How Authorization Works
 
 Here is an interaction diagram of auth showcasing authentication via [MyAccessID](https://ds.myaccessid.org/).
 

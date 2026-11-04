@@ -287,11 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../../tutorials/08_quick_start_dummy_cluster.html">
@@ -430,6 +426,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>The public API is the Main Service Server (MSS) in <a href="https://github.com/tergite/tergite-frontend">tergite-frontend</a>, a FastAPI application backed by MongoDB or PostgreSQL. It owns the users, projects, jobs, the devices’ calibrations and the notices, talks to the <a href="../../developer/system_design/2_backend.html">backends</a> on its users’ behalf, and serves the <a href="../../developer/system_design/4_dashboard.html">dashboard</a> at <code>/ui</code>.</p>
 <section id="flows" class="level2">
 <h2 class="anchored" data-anchor-id="flows">Flows</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -440,28 +437,29 @@ ul.task-list li input[type="checkbox"] {
 </div>
 <section id="initializing-experiment" class="level3">
 <h3 class="anchored" data-anchor-id="initializing-experiment">Initializing experiment</h3>
-<p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> sends a request to the <a href="https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-mss">Tergite public API</a> to initialize the experiment for a given backend.</p>
-<p>The public API creates an empty job with a unique ID and saves it in ites database. It responds to the SDK with the job ID and the URL of the backend.</p>
+<p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> sends a request to the <a href="https://github.com/tergite/tergite-frontend">Tergite public API</a> to initialize the experiment for a given backend.</p>
+<p>The public API creates an empty job with a unique ID and saves it in its database. It asks the backend for a job token, and responds to the SDK with the job ID, the token and the URL of the backend.</p>
 </section>
 <section id="updating-experiment-results" class="level3">
 <h3 class="anchored" data-anchor-id="updating-experiment-results">Updating experiment results</h3>
-<p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> sends the OpenPulse representation of the experiment(s) to the <a href="https://github.com/tergite/tergite-backend">Tergite backend</a>. The Tergite backend runs the experiments and sends the results to the <a href="https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-mss">Tergite public API</a> app.</p>
-<p>The public API app updates the job in the database with the status of the run and the results, if any, of the experiment(s).</p>
+<p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> uploads the experiment(s), as OpenQASM 3 circuits, with the job token to the <a href="https://github.com/tergite/tergite-backend">Tergite backend</a>. The Tergite backend runs the experiments and sends the results to the <a href="https://github.com/tergite/tergite-frontend">Tergite public API</a> over the device’s websocket, <code>/devices/ws/{name}</code>.</p>
+<p>The public API updates the job in the database with the status of the run and the results, if any, of the experiment(s), and takes the job’s run time off its project’s QPU seconds.</p>
 </section>
 <section id="retrieving-experiment-results" class="level3">
 <h3 class="anchored" data-anchor-id="retrieving-experiment-results">Retrieving experiment results</h3>
-<p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> then requests the <a href="https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-mss">Tergite public API</a> for the results. The public API then reads the results from its database and responds to the SDK with them.</p>
+<p>The <a href="https://github.com/tergite/tergite">Tergite SDK</a> then requests the <a href="https://github.com/tergite/tergite-frontend">Tergite public API</a> for the results. The public API then reads the results from its database and responds to the SDK with them.</p>
 </section>
 </section>
 <section id="special-techniques" class="level2">
 <h2 class="anchored" data-anchor-id="special-techniques">Special Techniques</h2>
 <section id="authentication" class="level3">
 <h3 class="anchored" data-anchor-id="authentication">Authentication</h3>
-<p>TODO</p>
+<p>Users log in through OAuth2 or OpenID Connect providers, the <code>[[auth.clients]]</code> of <code>mss-config.toml</code>; there is no password login. A logged-in user holds a JWT, as a cookie in the dashboard or a bearer token, which works on the <code>/auth</code>, <code>/me</code> and <code>/admin</code> endpoints. The SDK uses an app token instead, which a user creates for one of their projects and which works on the resource endpoints such as <code>/jobs</code>.</p>
+<p>The public API and each backend authenticate each other with RSA key pairs: MSS signs its requests to a backend with its private key, and a backend signs its websocket connection to MSS with its own, which MSS checks with the <code>public_key_path</code> of that backend’s <code>[[backends]]</code> entry. See <a href="../../tutorials/03_authentication.html">Authentication</a>.</p>
 </section>
 <section id="accounting" class="level3">
 <h3 class="anchored" data-anchor-id="accounting">Accounting</h3>
-<p>TODO</p>
+<p>Each project has QPU seconds. A job can only be created with an app token of a project with positive QPU seconds, and the time a job ran is taken off its project’s QPU seconds when its backend reports it. Users ask for more QPU seconds with requests that superusers decide. See <a href="../../tutorials/06_resource_management.html">Resource Management</a>.</p>
 
 
 </section>
