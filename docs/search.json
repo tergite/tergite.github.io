@@ -1405,7 +1405,7 @@
     "href": "tutorials/01_quick_start.html#prerequisites",
     "title": "Quick Start",
     "section": "Prerequisites",
-    "text": "Prerequisites\n\nA computer running Debian 13 or Ubuntu 24.04 or later on amd64, or macOS on Apple silicon (arm64): MSS and the backend install from packages built for these.\nAn account on it that may use sudo.\nConda, for the SDK’s Python 3.13. (You could simply have python +3.13 installed instead.)\nA GitHub account, to log in to the dashboard with.\nTo run from source: git, uv, Node.js 20.12 or later, to build the dashboard, and OpenSSL, to create the key pairs.\n\n\n\n\n\n\n\nNote\n\n\n\nMSS and the backend run as system services, installed from their packages. Docker, Redis and Mongo Compass are no longer needed, and neither is MongoDB: on Debian and Ubuntu, MSS’s package sets up a local PostgreSQL for it, and the backend keeps its jobs in SQLite.",
+    "text": "Prerequisites\n\nA computer running Debian 13 or Ubuntu 24.04 or later on amd64, or macOS on Apple silicon (arm64): MSS and the backend install from packages built for these.\nAn account on it that may use sudo.\nConda, for the SDK’s Python 3.13. (You could simply have python +3.13 installed instead.)\nA GitHub account, to log in to the dashboard with.\nTo run from source: git, uv, Node.js 26.12.1 or later, to build the dashboard, and OpenSSL, to create the key pairs.\n\n\n\n\n\n\n\nNote\n\n\n\nMSS and the backend run as system services, installed from their packages. Docker, Redis and Mongo Compass are no longer needed, and neither is MongoDB: on Debian and Ubuntu, MSS’s package sets up a local PostgreSQL for it, and the backend keeps its jobs in SQLite.",
     "crumbs": [
       "Tutorials",
       "Quick Start"
