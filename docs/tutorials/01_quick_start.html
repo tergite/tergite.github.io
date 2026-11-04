@@ -612,11 +612,11 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <div id="tabset-2-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-2-1-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> apt install ./tergite-backend_<span class="pp">*</span>_amd64.deb</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>When asked for the name of a backend instance to create now, leave it empty: we create it next.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-26"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><button class="code-annotation-anchor" data-target-cell="annotated-cell-26" data-target-annotation="1">1</button><span id="annotated-cell-26-1" class="code-annotation-target"><a href="#annotated-cell-26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-27"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><button class="code-annotation-anchor" data-target-cell="annotated-cell-27" data-target-annotation="1">1</button><span id="annotated-cell-27-1" class="code-annotation-target"><a href="#annotated-cell-27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-26" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-27" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-26" data-code-lines="1" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>BCC_DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>.</span>
+<span data-code-cell="annotated-cell-27" data-code-lines="1" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>BCC_DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>.</span>
 </dd>
 </dl>
 <p>Provisioning writes the instance’s <code>backend.env</code>, its key pair and its configs into <code>/etc/bcc/sim_2q/</code>, and its calibration seed into <code>/var/lib/bcc/sim_2q/calibration.seed.toml</code>. A simulated device needs none of them edited.</p>
@@ -630,12 +630,12 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> install <span class="at">-m</span> 0640 <span class="at">-g</span> bcc /etc/tergite-mss/public-mss-key.pem /etc/bcc/sim_2q/</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-2-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-2-2-tab">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-29"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><span id="annotated-cell-29-1"><a href="#annotated-cell-29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> installer <span class="at">-pkg</span> tergite-backend-<span class="pp">*</span>-macos-arm64.pkg <span class="at">-target</span> /</span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-29" data-target-annotation="1">1</button><span id="annotated-cell-29-2" class="code-annotation-target"><a href="#annotated-cell-29-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> /usr/local/sbin/bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-30"><pre class="sourceCode zsh code-annotation-code code-with-copy code-annotated"><code class="sourceCode zsh"><span id="annotated-cell-30-1"><a href="#annotated-cell-30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> installer <span class="at">-pkg</span> tergite-backend-<span class="pp">*</span>-macos-arm64.pkg <span class="at">-target</span> /</span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-30" data-target-annotation="1">1</button><span id="annotated-cell-30-2" class="code-annotation-target"><a href="#annotated-cell-30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> /usr/local/sbin/bcc-provision sim_2q <span class="at">--device</span> sim_2q</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-29" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-30" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-29" data-code-lines="2" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>BCC_DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>. <code>/usr/local/sbin</code> is not on macOS’s default <code>PATH</code>.</span>
+<span data-code-cell="annotated-cell-30" data-code-lines="2" data-code-annotation="1"><code>sim_2q</code> is the instance’s name, its <code>BCC_DEFAULT_PREFIX</code>, by which MSS and the SDK know the device; <code>--device sim_2q</code> makes it a simulated chip of two transmons and their coupler behind dummy clusters. It serves on port 8000 and reports to MSS at <code>http://localhost:8002</code>, the defaults of <code>--port</code> and <code>--mss-url</code>. <code>/usr/local/sbin</code> is not on macOS’s default <code>PATH</code>.</span>
 </dd>
 </dl>
 <p>Provisioning writes the instance’s <code>backend.env</code>, its key pair and its configs into <code>/usr/local/etc/bcc/sim_2q/</code>, and its calibration seed into <code>/usr/local/var/bcc/sim_2q/calibration.seed.toml</code>. A simulated device needs none of them edited.</p>
@@ -670,71 +670,71 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <ul>
 <li>Update it to the following content, keeping the secrets and database URL provisioning wrote.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-34"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-34-1"><a href="#annotated-cell-34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /etc/tergite-mss/mss-config.toml</span></span>
-<span id="annotated-cell-34-2"><a href="#annotated-cell-34-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-34-3"><a href="#annotated-cell-34-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
-<span id="annotated-cell-34-4"><a href="#annotated-cell-34-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="1">1</button><span id="annotated-cell-34-5" class="code-annotation-target"><a href="#annotated-cell-34-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"..."</span></span>
-<span id="annotated-cell-34-6"><a href="#annotated-cell-34-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-34-7"><a href="#annotated-cell-34-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
-<span id="annotated-cell-34-8"><a href="#annotated-cell-34-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
-<span id="annotated-cell-34-9"><a href="#annotated-cell-34-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"postgresql+asyncpg://tergite_mss:...@localhost:5432/tergite_mss"</span></span>
-<span id="annotated-cell-34-10"><a href="#annotated-cell-34-10" aria-hidden="true" tabindex="-1"></a></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="2">2</button><span id="annotated-cell-34-11" class="code-annotation-target"><a href="#annotated-cell-34-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="3">3</button><span id="annotated-cell-34-12" class="code-annotation-target"><a href="#annotated-cell-34-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
-<span id="annotated-cell-34-13"><a href="#annotated-cell-34-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
-<span id="annotated-cell-34-14"><a href="#annotated-cell-34-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="4">4</button><span id="annotated-cell-34-15" class="code-annotation-target"><a href="#annotated-cell-34-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="annotated-cell-34-16"><a href="#annotated-cell-34-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-34-17"><a href="#annotated-cell-34-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="5">5</button><span id="annotated-cell-34-18" class="code-annotation-target"><a href="#annotated-cell-34-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
-<span id="annotated-cell-34-19"><a href="#annotated-cell-34-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-34-20"><a href="#annotated-cell-34-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
-<span id="annotated-cell-34-21"><a href="#annotated-cell-34-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"..."</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="6">6</button><span id="annotated-cell-34-22" class="code-annotation-target"><a href="#annotated-cell-34-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
-<span id="annotated-cell-34-23"><a href="#annotated-cell-34-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
-<span id="annotated-cell-34-24"><a href="#annotated-cell-34-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-34-25"><a href="#annotated-cell-34-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
-<span id="annotated-cell-34-26"><a href="#annotated-cell-34-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="7">7</button><span id="annotated-cell-34-27" class="code-annotation-target"><a href="#annotated-cell-34-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
-<span id="annotated-cell-34-28"><a href="#annotated-cell-34-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
-<span id="annotated-cell-34-29"><a href="#annotated-cell-34-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
-<span id="annotated-cell-34-30"><a href="#annotated-cell-34-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<span id="annotated-cell-34-31"><a href="#annotated-cell-34-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-34" data-target-annotation="8">8</button><span id="annotated-cell-34-32" class="code-annotation-target"><a href="#annotated-cell-34-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
-<span id="annotated-cell-34-33"><a href="#annotated-cell-34-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-35"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-35-1"><a href="#annotated-cell-35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /etc/tergite-mss/mss-config.toml</span></span>
+<span id="annotated-cell-35-2"><a href="#annotated-cell-35-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-35-3"><a href="#annotated-cell-35-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
+<span id="annotated-cell-35-4"><a href="#annotated-cell-35-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="1">1</button><span id="annotated-cell-35-5" class="code-annotation-target"><a href="#annotated-cell-35-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"..."</span></span>
+<span id="annotated-cell-35-6"><a href="#annotated-cell-35-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-35-7"><a href="#annotated-cell-35-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
+<span id="annotated-cell-35-8"><a href="#annotated-cell-35-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
+<span id="annotated-cell-35-9"><a href="#annotated-cell-35-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"postgresql+asyncpg://tergite_mss:...@localhost:5432/tergite_mss"</span></span>
+<span id="annotated-cell-35-10"><a href="#annotated-cell-35-10" aria-hidden="true" tabindex="-1"></a></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="2">2</button><span id="annotated-cell-35-11" class="code-annotation-target"><a href="#annotated-cell-35-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="3">3</button><span id="annotated-cell-35-12" class="code-annotation-target"><a href="#annotated-cell-35-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
+<span id="annotated-cell-35-13"><a href="#annotated-cell-35-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
+<span id="annotated-cell-35-14"><a href="#annotated-cell-35-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="4">4</button><span id="annotated-cell-35-15" class="code-annotation-target"><a href="#annotated-cell-35-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="annotated-cell-35-16"><a href="#annotated-cell-35-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-35-17"><a href="#annotated-cell-35-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="5">5</button><span id="annotated-cell-35-18" class="code-annotation-target"><a href="#annotated-cell-35-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
+<span id="annotated-cell-35-19"><a href="#annotated-cell-35-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-35-20"><a href="#annotated-cell-35-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
+<span id="annotated-cell-35-21"><a href="#annotated-cell-35-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"..."</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="6">6</button><span id="annotated-cell-35-22" class="code-annotation-target"><a href="#annotated-cell-35-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
+<span id="annotated-cell-35-23"><a href="#annotated-cell-35-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
+<span id="annotated-cell-35-24"><a href="#annotated-cell-35-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-35-25"><a href="#annotated-cell-35-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
+<span id="annotated-cell-35-26"><a href="#annotated-cell-35-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="7">7</button><span id="annotated-cell-35-27" class="code-annotation-target"><a href="#annotated-cell-35-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
+<span id="annotated-cell-35-28"><a href="#annotated-cell-35-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
+<span id="annotated-cell-35-29"><a href="#annotated-cell-35-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
+<span id="annotated-cell-35-30"><a href="#annotated-cell-35-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<span id="annotated-cell-35-31"><a href="#annotated-cell-35-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-35" data-target-annotation="8">8</button><span id="annotated-cell-35-32" class="code-annotation-target"><a href="#annotated-cell-35-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
+<span id="annotated-cell-35-33"><a href="#annotated-cell-35-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-34" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="5,9,21" data-code-annotation="1">Keep the value provisioning wrote.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="5,9,21" data-code-annotation="1">Keep the value provisioning wrote.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="11" data-code-annotation="2">This replaces the <code>backends = []</code> line provisioning wrote: TOML refuses a file with both.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="11" data-code-annotation="2">This replaces the <code>backends = []</code> line provisioning wrote: TOML refuses a file with both.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="6">6</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="22" data-code-annotation="6">It must be the host you open the dashboard at.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="22" data-code-annotation="6">It must be the host you open the dashboard at.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="7">7</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="7">7</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="27,28" data-code-annotation="7">Replace with the values of your GitHub OAuth app.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="27,28" data-code-annotation="7">Replace with the values of your GitHub OAuth app.</span>
 </dd>
-<dt data-target-cell="annotated-cell-34" data-target-annotation="8">8</dt>
+<dt data-target-cell="annotated-cell-35" data-target-annotation="8">8</dt>
 <dd>
-<span data-code-cell="annotated-cell-34" data-code-lines="32" data-code-annotation="8">Change this to the domain of the email address you log in with.</span>
+<span data-code-cell="annotated-cell-35" data-code-lines="32" data-code-annotation="8">Change this to the domain of the email address you log in with.</span>
 </dd>
 </dl>
 <ul>
@@ -767,75 +767,75 @@ Development) and pkg/macos/; confirm it end to end on a Mac with the v2026.11.0 
 <ul>
 <li>Update it with the following content.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-41"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-41-1"><a href="#annotated-cell-41-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /usr/local/etc/tergite-mss/mss-config.toml</span></span>
-<span id="annotated-cell-41-2"><a href="#annotated-cell-41-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-41-3"><a href="#annotated-cell-41-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
-<span id="annotated-cell-41-4"><a href="#annotated-cell-41-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="1">1</button><span id="annotated-cell-41-5" class="code-annotation-target"><a href="#annotated-cell-41-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"MSS_KEY_PASSWORD"</span></span>
-<span id="annotated-cell-41-6"><a href="#annotated-cell-41-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-41-7"><a href="#annotated-cell-41-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
-<span id="annotated-cell-41-8"><a href="#annotated-cell-41-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="2">2</button><span id="annotated-cell-41-9" class="code-annotation-target"><a href="#annotated-cell-41-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"sqlite+aiosqlite:////usr/local/var/tergite-mss/mss.sqlite"</span></span>
-<span id="annotated-cell-41-10"><a href="#annotated-cell-41-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-41-11"><a href="#annotated-cell-41-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="3">3</button><span id="annotated-cell-41-12" class="code-annotation-target"><a href="#annotated-cell-41-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
-<span id="annotated-cell-41-13"><a href="#annotated-cell-41-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
-<span id="annotated-cell-41-14"><a href="#annotated-cell-41-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/usr/local/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="4">4</button><span id="annotated-cell-41-15" class="code-annotation-target"><a href="#annotated-cell-41-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
-<span id="annotated-cell-41-16"><a href="#annotated-cell-41-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-41-17"><a href="#annotated-cell-41-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="5">5</button><span id="annotated-cell-41-18" class="code-annotation-target"><a href="#annotated-cell-41-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
-<span id="annotated-cell-41-19"><a href="#annotated-cell-41-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-41-20"><a href="#annotated-cell-41-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="6">6</button><span id="annotated-cell-41-21" class="code-annotation-target"><a href="#annotated-cell-41-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"JWT_SECRET"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="7">7</button><span id="annotated-cell-41-22" class="code-annotation-target"><a href="#annotated-cell-41-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
-<span id="annotated-cell-41-23"><a href="#annotated-cell-41-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
-<span id="annotated-cell-41-24"><a href="#annotated-cell-41-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="annotated-cell-41-25"><a href="#annotated-cell-41-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
-<span id="annotated-cell-41-26"><a href="#annotated-cell-41-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="8">8</button><span id="annotated-cell-41-27" class="code-annotation-target"><a href="#annotated-cell-41-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
-<span id="annotated-cell-41-28"><a href="#annotated-cell-41-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
-<span id="annotated-cell-41-29"><a href="#annotated-cell-41-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
-<span id="annotated-cell-41-30"><a href="#annotated-cell-41-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
-<span id="annotated-cell-41-31"><a href="#annotated-cell-41-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
-<button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="9">9</button><span id="annotated-cell-41-32" class="code-annotation-target"><a href="#annotated-cell-41-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
-<span id="annotated-cell-41-33"><a href="#annotated-cell-41-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="annotated-cell-42"><pre class="sourceCode toml code-annotation-code code-with-copy code-annotated"><code class="sourceCode toml"><span id="annotated-cell-42-1"><a href="#annotated-cell-42-1" aria-hidden="true" tabindex="-1"></a><span class="co"># /usr/local/etc/tergite-mss/mss-config.toml</span></span>
+<span id="annotated-cell-42-2"><a href="#annotated-cell-42-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-42-3"><a href="#annotated-cell-42-3" aria-hidden="true" tabindex="-1"></a><span class="kw">[general]</span></span>
+<span id="annotated-cell-42-4"><a href="#annotated-cell-42-4" aria-hidden="true" tabindex="-1"></a><span class="dt">environment</span> <span class="op">=</span> <span class="st">"production"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="1">1</button><span id="annotated-cell-42-5" class="code-annotation-target"><a href="#annotated-cell-42-5" aria-hidden="true" tabindex="-1"></a><span class="dt">private_key_password</span> <span class="op">=</span> <span class="st">"MSS_KEY_PASSWORD"</span></span>
+<span id="annotated-cell-42-6"><a href="#annotated-cell-42-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-42-7"><a href="#annotated-cell-42-7" aria-hidden="true" tabindex="-1"></a><span class="kw">[database]</span></span>
+<span id="annotated-cell-42-8"><a href="#annotated-cell-42-8" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"tergite-mss"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="2">2</button><span id="annotated-cell-42-9" class="code-annotation-target"><a href="#annotated-cell-42-9" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"sqlite+aiosqlite:////usr/local/var/tergite-mss/mss.sqlite"</span></span>
+<span id="annotated-cell-42-10"><a href="#annotated-cell-42-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-42-11"><a href="#annotated-cell-42-11" aria-hidden="true" tabindex="-1"></a><span class="kw">[[backends]]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="3">3</button><span id="annotated-cell-42-12" class="code-annotation-target"><a href="#annotated-cell-42-12" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"sim_2q"</span></span>
+<span id="annotated-cell-42-13"><a href="#annotated-cell-42-13" aria-hidden="true" tabindex="-1"></a><span class="dt">url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8000"</span></span>
+<span id="annotated-cell-42-14"><a href="#annotated-cell-42-14" aria-hidden="true" tabindex="-1"></a><span class="dt">public_key_path</span> <span class="op">=</span> <span class="st">"/usr/local/etc/tergite-mss/sim_2q-pub-key.pem"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="4">4</button><span id="annotated-cell-42-15" class="code-annotation-target"><a href="#annotated-cell-42-15" aria-hidden="true" tabindex="-1"></a><span class="dt">is_strict_ip</span> <span class="op">=</span> <span class="cn">false</span></span>
+<span id="annotated-cell-42-16"><a href="#annotated-cell-42-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-42-17"><a href="#annotated-cell-42-17" aria-hidden="true" tabindex="-1"></a><span class="kw">[projects]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="5">5</button><span id="annotated-cell-42-18" class="code-annotation-target"><a href="#annotated-cell-42-18" aria-hidden="true" tabindex="-1"></a><span class="dt">personal_qpu_seconds</span> <span class="op">=</span> <span class="dv">3600</span></span>
+<span id="annotated-cell-42-19"><a href="#annotated-cell-42-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-42-20"><a href="#annotated-cell-42-20" aria-hidden="true" tabindex="-1"></a><span class="kw">[auth]</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="6">6</button><span id="annotated-cell-42-21" class="code-annotation-target"><a href="#annotated-cell-42-21" aria-hidden="true" tabindex="-1"></a><span class="dt">jwt_secret</span> <span class="op">=</span> <span class="st">"JWT_SECRET"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="7">7</button><span id="annotated-cell-42-22" class="code-annotation-target"><a href="#annotated-cell-42-22" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_domain</span> <span class="op">=</span> <span class="st">"127.0.0.1"</span></span>
+<span id="annotated-cell-42-23"><a href="#annotated-cell-42-23" aria-hidden="true" tabindex="-1"></a><span class="dt">cookie_name</span> <span class="op">=</span> <span class="st">"tergiteauth"</span></span>
+<span id="annotated-cell-42-24"><a href="#annotated-cell-42-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="annotated-cell-42-25"><a href="#annotated-cell-42-25" aria-hidden="true" tabindex="-1"></a><span class="kw">[[auth.clients]]</span></span>
+<span id="annotated-cell-42-26"><a href="#annotated-cell-42-26" aria-hidden="true" tabindex="-1"></a><span class="dt">name</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="8">8</button><span id="annotated-cell-42-27" class="code-annotation-target"><a href="#annotated-cell-42-27" aria-hidden="true" tabindex="-1"></a><span class="dt">client_id</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_ID"</span></span>
+<span id="annotated-cell-42-28"><a href="#annotated-cell-42-28" aria-hidden="true" tabindex="-1"></a><span class="dt">client_secret</span> <span class="op">=</span> <span class="st">"GITHUB_CLIENT_SECRET"</span></span>
+<span id="annotated-cell-42-29"><a href="#annotated-cell-42-29" aria-hidden="true" tabindex="-1"></a><span class="dt">redirect_url</span> <span class="op">=</span> <span class="st">"http://127.0.0.1:8002/auth/github/callback"</span></span>
+<span id="annotated-cell-42-30"><a href="#annotated-cell-42-30" aria-hidden="true" tabindex="-1"></a><span class="dt">client_type</span> <span class="op">=</span> <span class="st">"github"</span></span>
+<span id="annotated-cell-42-31"><a href="#annotated-cell-42-31" aria-hidden="true" tabindex="-1"></a><span class="dt">email_regex</span> <span class="op">=</span> <span class="st">".*"</span></span>
+<button class="code-annotation-anchor" data-target-cell="annotated-cell-42" data-target-annotation="9">9</button><span id="annotated-cell-42-32" class="code-annotation-target"><a href="#annotated-cell-42-32" aria-hidden="true" tabindex="-1"></a><span class="dt">email_domain</span> <span class="op">=</span> <span class="st">"gmail.com"</span></span>
+<span id="annotated-cell-42-33"><a href="#annotated-cell-42-33" aria-hidden="true" tabindex="-1"></a><span class="dt">roles</span> <span class="op">=</span> <span class="op">[</span><span class="st">"admin"</span><span class="op">,</span> <span class="st">"user"</span><span class="op">]</span></span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl class="code-annotation-container-hidden code-annotation-container-grid">
-<dt data-target-cell="annotated-cell-41" data-target-annotation="1">1</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="1">1</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="5" data-code-annotation="1">The password you gave MSS’s private key.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="5" data-code-annotation="1">The password you gave MSS’s private key.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="2">2</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="2">2</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="9" data-code-annotation="2">A SQLite database in MSS’s own data folder; MSS also takes a MongoDB or PostgreSQL URL.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="9" data-code-annotation="2">A SQLite database in MSS’s own data folder; MSS also takes a MongoDB or PostgreSQL URL.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="3">3</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="3">3</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="12" data-code-annotation="3">The backend’s name, as <code>bcc-provision</code> named it.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="4">4</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="4">4</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="15" data-code-annotation="4">Otherwise MSS refuses the backend’s websocket from any address but that of <code>url</code>’s host.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="5">5</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="5">5</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="18" data-code-annotation="5">The QPU seconds each user’s personal project starts with, on their first login. A job needs a project with QPU seconds left, and the default is 0.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="6">6</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="6">6</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="21" data-code-annotation="6">The secret you generated above.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="21" data-code-annotation="6">The secret you generated above.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="7">7</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="7">7</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="22" data-code-annotation="7">It must be the host you open the dashboard at.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="22" data-code-annotation="7">It must be the host you open the dashboard at.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="8">8</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="8">8</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="27,28" data-code-annotation="8">Replace with the values of your GitHub OAuth app.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="27,28" data-code-annotation="8">Replace with the values of your GitHub OAuth app.</span>
 </dd>
-<dt data-target-cell="annotated-cell-41" data-target-annotation="9">9</dt>
+<dt data-target-cell="annotated-cell-42" data-target-annotation="9">9</dt>
 <dd>
-<span data-code-cell="annotated-cell-41" data-code-lines="32" data-code-annotation="9">Change this to the domain of the email address you log in with.</span>
+<span data-code-cell="annotated-cell-42" data-code-lines="32" data-code-annotation="9">Change this to the domain of the email address you log in with.</span>
 </dd>
 </dl>
 <ul>
@@ -1152,8 +1152,8 @@ Important
 <ul>
 <li>It should print the counts of the circuit’s 1024 shots, mostly <code>00</code> and <code>11</code>, as the simulated chip’s calibration is not perfect, like a real chip’s. The job is listed on the dashboard too.</li>
 </ul>
-<!-- TODO: Paste the output of a real run against the v2026.11.0 sim_2q device here, e.g.
-{'00': ..., '11': ..., '01': ..., '10': ...}. -->
+<pre class="text"><code>{'00': 533, '11': 438, '01': 44, '10': 9}</code></pre>
+<p><em>Note: Your counts will differ from run to run, as a real chip’s would.</em></p>
 
 
 </section>
