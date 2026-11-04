@@ -287,11 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
@@ -450,11 +446,17 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">[2026.06.0]</a>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">[2026.10.0]</a>
   <ul class="collapse">
   <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
   <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
   <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
+  </ul></li>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[2026.06.0]</a>
+  <ul class="collapse">
+  <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
+  <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
+  <li><a href="#fixed-1" id="toc-fixed-1" class="nav-link" data-scroll-target="#fixed-1">Fixed</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -484,17 +486,81 @@ ul.task-list li input[type="checkbox"] {
 
 <hr>
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">[2026.06.0]</h2>
-<p><em>released on 26th of June 2026</em></p>
+<h2 class="anchored" data-anchor-id="section">[2026.10.0]</h2>
+<p><em>not yet released</em></p>
 <section id="added" class="level3">
 <h3 class="anchored" data-anchor-id="added">Added</h3>
+<ul>
+<li>Added AllXY’s analysis: each pulse pair’s |1&gt; population against the ideal gates’, with their mean deviation stored as <code>all_xy_error</code>; the node raised <code>NotImplementedError</code></li>
+<li>Added how long each node’s compile, measurement and analysis take to the log, so a run’s log shows where its time went</li>
+<li>Added each run’s results in <code>results.json</code> in its folder, which a later session takes as its <code>calibration</code>, unless <code>keep_data_files=False</code></li>
+<li>Added the result models <code>QubitResults</code> and <code>CouplerResults</code> in <code>tergite_tuner.export</code>, replacing the private <code>_QubitInRedis</code> and <code>_CouplerInRedis</code>; the JSON they read and write is unchanged</li>
+</ul>
+</section>
+<section id="changed" class="level3">
+<h3 class="anchored" data-anchor-id="changed">Changed</h3>
+<ul>
+<li>[BREAKING] Requires Python 3.13 or later, as tergite-backend does, instead of 3.12</li>
+<li>[BREAKING] Kept the device’s values and calibration statuses in the session, which starts from the device config with an earlier run’s results, passed as <code>calibration</code>, over it; <code>redis_url</code>, <code>RedisStore</code> and the <code>redis</code> dependency are gone</li>
+<li>[BREAKING] Defined each node as a <code>NodeSpec</code> in <code>tergite_tuner.lib.nodes.DEFAULT_NODE_SPECS</code>, replacing the node classes, <code>BaseNode</code>, <code>QubitNode</code>, <code>CouplerNode</code>, the analysis base classes and <code>DEFAULT_NODE_CLS_MAP</code>; custom nodes go in the session’s <code>node_specs</code>, which replaces <code>node_cls_map</code></li>
+<li>[BREAKING] Replaced <code>tergite_tuner.tuner.HardwareManager</code> and the nodes’ <code>lab_instr_coordinator</code> and <code>spi_manager</code> with <code>tergite_tuner.backend.Hardware</code>, which a node reaches as <code>node.hardware</code></li>
+<li>[BREAKING] Moved the transmon, coupler edge, extended gates and device helpers from <code>tergite_tuner.utils.types.extended_*</code> and <code>tergite_tuner.lib.utils.device</code> to <code>tergite_tuner.backend</code></li>
+<li>[BREAKING] Loaded every config file with <code>tergite_tuner.config.types.load_config(model, path)</code>, replacing <code>from_toml</code> and <code>from_json</code>; <code>NodeConfig</code> and <code>SpiConfig</code> are read through <code>.root</code>, as they no longer index like dicts</li>
+<li>[BREAKING] Read the session with pydantic-settings, so an environment variable now wins over the <code>.env</code> file, and <code>SessionContext(...)</code> reads the environment too; <code>pydantic-settings</code> replaces <code>python-dotenv</code> as a dependency</li>
+<li>[BREAKING] Wrote each run’s node folders, or a recalibration’s files, into a folder of the run’s own in <code>data_dir</code>, which <code>keep_data_files=False</code> deletes; it deleted all of <code>data_dir</code>, and <code>reanalyse</code> deleted the dataset it re-analysed, so <code>reanalyse</code> no longer takes <code>keep_data_files</code></li>
+<li>Read the TOML config files with Python’s <code>tomllib</code>; a malformed one raises <code>tomllib.TOMLDecodeError</code> where it raised <code>toml.TomlDecodeError</code>, and <code>toml</code>, <code>h5py</code> and <code>requests</code> are no longer direct dependencies</li>
+<li>Required pydantic 2.11.3 and pydantic-settings 2.9.1 or later, below 3, instead of their 2.11 and 2.9 series; an application that installs the tuner could not use a newer pydantic-settings</li>
+<li>Removed <code>NodeEnum.PROCESS_TOMOGRAPHY_SSRO</code>, whose node could not run and was left out of the node map, with the unused reset chevron node</li>
+<li>Waited for a schedule’s estimated duration plus <code>cluster_timeout</code> before raising, instead of a fixed hour, and dropped the progress bar, which only slept for the estimate</li>
+<li>Marked a node <code>not_calibrated</code> on an element its analysis failed on, where it kept the element’s earlier status</li>
+<li>Defaulted <code>SessionContext.ignored_nodes</code> and <code>node_dag_edges</code> to <code>None</code>, which the run reads as the default graph’s</li>
+<li>Gave the dummy cluster the modules in the cluster config’s <code>hardware_description</code>; it had 15 QCM-RF and 2 QRM-RF modules whatever the config said</li>
+<li>Skipped the pause between T1 and T2 repetitions on a dummy cluster</li>
+</ul>
+</section>
+<section id="fixed" class="level3">
+<h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
+<ul>
+<li>Applied the session options of <code>run_node</code>, <code>tune_device</code>, <code>reanalyse</code> and <code>generate_calib_seed_file</code> to a session passed in, setting them over its values; they were ignored, so tergite-backend’s one-qubit-at-a-time recalibration ran every qubit</li>
+<li>Fixed a node run on some of a session’s qubits building the couplers of the others into its device, which then failed to compile: tergite-backend’s Ramsey 12, one qubit at a time, failed on any device with couplers</li>
+<li>Logged each run to the console at <code>STDOUT_LOG_LEVEL</code> and to <code>tergite_tuner.log</code> in its folder at <code>FILE_LOG_LEVEL</code>; both settings were ignored and the tuner set up no logging, and importing it made <code>ExtendedLogger</code> the class of every logger made after</li>
+<li>Read only the session’s own fields from the environment; <code>SessionContext.from_env</code> copied every environment variable, secrets included, into the session</li>
+<li>Applied a qubit’s own section of the node config (<code>[node.q01]</code>) over its <code>all</code> section; only <code>all</code> reached the qubits before</li>
+<li>Matched <code>read_result</code>‘s session fields exactly; it returned fields whose name merely appeared inside a touched one (RB’s <code>fidelity</code> for <code>purity_fidelity</code>) and dropped flat fields’ <code>_error</code> values</li>
+<li>Raised <code>ClusterUnreachableError</code> when the cluster refuses the connection, instead of exiting the calling program</li>
+<li>Raised the instruments’ errors while running a schedule, which a background thread swallowed, so a measurement that failed to start went on to analyse whatever acquisitions the instrument held</li>
+<li>Kept the caller’s matplotlib backend; every node switched it, to TkAgg when <code>save_plot</code> was set, which fails on a headless machine</li>
+<li>Restored quantify-scheduler’s grid-time tolerance after each compile; every compile raised it for the rest of the calling program</li>
+<li>Gave every node a dummy dataset; dummy mode raised <code>AttributeError</code> on punchout, NRabi12, T1, T2, T2 echo, AllXY, purity benchmarking and two spectroscopies</li>
+<li>Fixed qubit spectroscopy of several amplitudes failing to compile at its 6 µs pulses, whose soft square waveforms overflow a sequencer’s memory: it plays long square pulses beyond 4 µs, and <code>node_config.example.toml</code> sets qubit 01 spectroscopy’s pulse to 3 µs and amplitude 0.03</li>
+<li>Used <code>long_square_pulse</code> for spectroscopy pulses longer than 6.5 µs in amplitude spectroscopy; such pulses raised <code>UnboundLocalError</code></li>
+<li>Drove each qubit with its own pulse duration in Rabi oscillations and three-state readout amplitude optimization; every qubit took the last qubit’s</li>
+<li>Prepared |2&gt; in resonator spectroscopy with the calibrated ef motzoi, as the readout optimizations do; its ef π pulse had none</li>
+<li>Stored the fitted <code>Ql_1</code> in resonator spectroscopy 1, where a frequency was stored, and failed the analysis when the resonator fit raises instead of crashing with <code>AttributeError</code></li>
+<li>Failed punchout when no resonator fit succeeds, where it stored <code>None</code> as a successful amplitude, and plotted its fitted frequencies against amplitude instead of the swapped axes</li>
+<li>Stored qubit spectroscopy vs current’s results and status under its own name; they went under <code>coupler_anticrossing</code>, so the node was never in spec</li>
+<li>Failed the T2 and CZ RB fits on data they cannot fit, where they raised <code>ZeroDivisionError</code>: a T2 repetition with no oscillation, a CZ RB standard decay fitted to zero</li>
+<li>Ran purity benchmarking, whose schedule raised <code>TypeError</code>; its sweep also gave its 128, 256 and 512 lengths up as calibration points, so they were never measured</li>
+<li>Rounded CZ chevron’s working durations down to 4 ns from whole nanoseconds; floating-point division turned an exact 100 ns into 99, and so 96</li>
+<li>Reset and excited only each coupler’s own qubits in CZ parametrization; with several couplers, every coupler’s loop drove all of their qubits</li>
+<li>Interleaved the CZ only in two-qubit RB’s interleaved mode, where the order of <code>interleave_modes</code> decided it, and raised <code>ValueError</code> for more than one coupler instead of silently benchmarking only the first</li>
+<li>Shifted no phase for a CZ’s uncalibrated (NaN) phase correction; the check for it never matched, so the CZ shifted the qubit’s clock by NaN</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">[2026.06.0]</h2>
+<p><em>released on 26th of June 2026</em></p>
+<section id="added-1" class="level3">
+<h3 class="anchored" data-anchor-id="added-1">Added</h3>
 <ul>
 <li>Added the <code>delete_many()</code> and <code>prune_fields()</code> methods on the <code>RedisStore</code></li>
 <li>Added default parking currents in device_config.example.toml</li>
 </ul>
 </section>
-<section id="changed" class="level3">
-<h3 class="anchored" data-anchor-id="changed">Changed</h3>
+<section id="changed-1" class="level3">
+<h3 class="anchored" data-anchor-id="changed-1">Changed</h3>
 <ul>
 <li>[BREAKING] Changed the output of <code>read_results</code> to return a stronger-typed <code>CalibrationResults</code> pydantic model instance</li>
 <li>[BREAKING] Renamed <code>read_session_results</code> to <code>read_results</code></li>
@@ -505,8 +571,8 @@ ul.task-list li input[type="checkbox"] {
 <li>Allowed passing a <code>QbloxHardwareCompilationConfig</code> instance as cluster_config in <code>SessionContext</code></li>
 </ul>
 </section>
-<section id="fixed" class="level3">
-<h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
+<section id="fixed-1" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-1">Fixed</h3>
 <ul>
 <li>Removed the hard-coded fixes for CZ local phases for reverse phase qubits</li>
 <li>Fixed value error Invalid type <code>&lt;class 'NoneType'&gt;</code> in generate_calib_seed_file()</li>

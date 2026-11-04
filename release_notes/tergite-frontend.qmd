@@ -4,6 +4,172 @@ title: "Tergite Frontend"
 
 ---
 
+## [2026.11.0]
+_not yet released_
+
+### Added
+
+- MSS:
+    - Added an amd64 deb, for Debian 13 and Ubuntu 24.04 onwards, and a macOS arm64 installer, which
+      carry the dashboard and are attached to each tag's GitHub release and GitLab's package
+      registry; the deb asks where the database is and provisions it
+    - Added the dashboard at `/ui`, with `/` redirecting to it, when its build is in the `ui` folder
+      beside `main.py`, as the packages ship it
+    - Added `mss start`, the default command, which runs the Alembic or MongoDB migrations and then
+      serves, and `mss migrate` and `mss serve`, which do one alone, so a compiled MSS needs no
+      Python checkout
+    - Added `--workers` to `mss start` and `mss serve`, defaulting as uvicorn does to
+      `$WEB_CONCURRENCY` or 1; several processes, or MSS instances sharing a database, start
+      together and send each notice email once
+    - Added an unlogged `GET /health` for healthchecks
+    - Added POST `/me/requests/`, GET `/me/requests/` and PUT `/me/requests/{_id}` so users can ask
+      to join, create, close or transfer a project, or for QPU time, and whoever may decide can
+      approve or reject; previously only a superuser could change a project
+    - Added in-app notifications as notices: GET `/me/notices/`, POST `/me/notices/{id}/dismiss` and
+      `/me/notices/{id}/unread` or, for all at once, `/me/notices/dismiss` and `/me/notices/unread`,
+      GET/PUT `/me/notices/preferences/` for email opt-outs, and `type` filters on GET
+      `/admin/notices` and, with `is_read`, on GET `/counts/notices`
+    - Added notifications telling requesters when a request of theirs is decided and approvers when
+      one needs them, `project-membership-granted` and `project-admin-assigned` when an admin
+      creates or edits a project, or approves a request to create one, and `qpu-seconds-low` and
+      `qpu-seconds-depleted` from the job that takes a project below
+      `projects.qpu_seconds_low_threshold` (default 600) or to zero
+    - Added an optional email copy of every notification, configured under `[email]` with
+      `notices.dashboard_url`; omit `[email]` and nothing changes. A background sweeper sends them,
+      so an approval is never as slow as the mail server and a restart resumes the queue
+    - Added an auto-created personal project for every user, named after their email's local part,
+      e.g. `paul.doe (personal)`, and granted on login with `projects.personal_qpu_seconds` (default
+      0); project responses include `is_personal`, and only a superuser may delete one
+    - Added DELETE `/me/projects/{_id}/members/{member_id}` so a project admin can remove a member,
+      which also revokes that member's app tokens for the project
+    - Added the `id`, `user_ids`, `name`, `is_active`, `min_qpu_seconds` and `max_qpu_seconds`
+      filters of GET `/admin/projects/` to GET `/me/projects/`, which ignored them
+    - Added `GET /admin/users/emails/`, a superuser-only lookup of user email addresses behind the
+      admin project forms
+    - Added a project's `is_pulse_allowed`, which only a superuser sets, and which MSS sends the
+      backend on asking for each job's token, and the `project-pulse-access` request, by which a
+      member asks for it, with its `pulse-access-requested`, `-granted` and `-denied` notices
+    - Added a calibration's optional `frames` and `defcals`, and a job result's optional `shots`,
+      `meas_level`, `meas_return` and `circuits`, which the backend sends with the memory, so the
+      SDK reads a job's result back without its payload
+    - Added structured logging with `loguru`, as flat JSON in production for `journalctl`, also
+      capturing Uvicorn's, FastAPI's and Beanie's logs; server errors are logged with their
+      tracebacks, and 4xx client errors as warnings without
+
+- Dashboard:
+    - Added a notifications bell, with approve and reject inline on the requests awaiting the
+      reader, and a `/settings` page, reached from the user menu, with an email switch per
+      notification type
+    - Added a `/requests` page listing the reader's requests with their status, decision and what
+      was asked for, a "Request project access" dialog on the projects page, and an `/approvals`
+      page where a project admin decides requests for projects they administer
+    - Added Approve and Reject buttons to each pending row of the admin requests table, so a queue
+      can be cleared without opening every request in turn
+    - Added an "Access" group to the sidebar and mobile menu holding Projects, Tokens and Requests;
+      Projects and Tokens were reachable only from the user menu in the top bar
+    - Added the remaining QPU time of the user's personal project at the foot of the sidebar,
+      pointing at the request flow when it is empty
+    - Added a "Pulse-level jobs" column to the projects page, from which a member asks for a
+      project's pulse-level jobs, or sees that they are allowed
+    - Added address completion to the "Admin email" and "Member emails" inputs of the admin project
+      forms
+
+### Changed
+
+- MSS:
+    - [BREAKING] Removed the Docker images of MSS and the dashboard, with `fresh-docker-compose.yml`
+      and `prebuilt-docker-compose.yml`; MSS installs from its deb or macOS installer and serves the
+      dashboard, as the README's deployment section describes, and `config.alloy` ships MSS's
+      journal instead of docker's logs
+    - [BREAKING] Moved MSS from `apps/tergite-mss` to the repository's root, the dashboard into its
+      `ui/`, and the `api.rest` package into `api`, so the ASGI app is `api:app`; `start_mss.sh`
+      runs `main.py start` after decrypting a SOPS config, and no longer installs sops or yq
+    - [BREAKING] Requires Python 3.13 or later
+    - [BREAKING] Changed `/admin/qpu-user-requests` to the `/me/requests` endpoints, which handle
+      every type of user request
+    - [BREAKING] Moved `/admin/bcc-users`, `/admin/recalibration` and `/admin/switch` to
+      `/admin/bcc/users`, `/admin/bcc/recalibration` and `/admin/bcc/switch`, and GET `/me` to GET
+      `/me/profile`
+    - [BREAKING] Removed `ext_id`, `source` and `resource_ids` from the project schema, and puhuri
+      support
+    - [BREAKING] Notice severities are numbers in requests, responses and storage (1 critical, 2
+      warning, 3 info) and `severity_number` is gone, so posting `"warning"` gets a 422; the start
+      script converts stored ones
+    - [BREAKING] Made the MongoDB schema strict at the database level, and added MongoDB migrations,
+      applied as Alembic's are for SQL as MSS starts, so its MongoDB user needs the
+      `bypassDocumentValidation` privilege, e.g. the `dbAdmin` role
+    - [BREAKING] Users sign in through `libs/authlib` instead of fastapi-users, and emails are now
+      unique in any case, so startup fails while two users' emails differ only in case: merge them
+      first
+    - [BREAKING] MSS signs a BCC request's `x-mss-is-admin`, method and path as well as its user,
+      nonce and timestamp, so it needs tergite-backend 2026.11.0; an older BCC refuses its requests
+      with 401
+    - Changed MSS to need no Redis: the request log is `bcc_nonces` in MSS's own database, holding
+      only the backends' websocket nonces for `bcc_nonce_ttl`, and `database.redis_url`,
+      `request_log_ttl` and `request_log_clean_interval` are ignored
+    - Changed MSS's SQLite databases to write ahead to a log, synced at checkpoints, so a commit no
+      longer waits on the disk
+    - Notices that no longer fit MSS's schema, such as those `v2026.06.0` stored, are left out of
+      listings with a warning in the log, where they failed the whole listing
+
+- Dashboard:
+    - [BREAKING] Changed the base path to `/ui/`, where MSS serves the dashboard, and the production
+      build to call the API on the origin that served it; the dashboard's Docker image, nginx config
+      and `run-nginx.sh` are gone
+    - [BREAKING] Projects are known by their ID alone, as MSS dropped `ext_id`: the projects tables
+      show and filter by it, the access-request form asks for it, and tokens refer to it
+    - Notifications and notices are one thing, as in MSS: the bell lists and counts the unread ones,
+      the top banner shows the announcements among them, and both now show on the admin screens too
+    - The user menu no longer repeats Projects and Tokens, which the sidebar now carries; it keeps
+      only Settings and Logout
+    - The projects page's access-request button is now a primary button reading "Request access",
+      submitting a request confirms with a toast, and the "Request Pending" button carries how much
+      QPU time was asked for
+    - The projects page no longer offers Delete on the reader's own personal project, matching the
+      API; the admin projects page still offers it, for offboarding
+    - Made the sidebar and mobile menu scrollable
+
+### Fixed
+
+- MSS:
+    - Fixed MSS signing its calls to BCC with the client's own `x-request-id`, which let a client
+      choose, or reuse, the nonce BCC refuses replays by; each call now has a nonce of MSS's own
+    - A device stays online while any of its backend's websockets is open, whichever MSS process
+      holds it; a device whose backend died without closing it is shown offline within 90 s, and a
+      switched-off device stays offline when its backend reconnects, until switched on
+    - GET `/jobs/`, `/jobs/{id}` and `/jobs/{id}/status` now show a job only to the user who
+      submitted it or an admin; any active project's app token could read any job, decrypted BCC
+      token included
+    - An app token of a deleted or deactivated user now gets a 401 on the job routes, where it
+      caused a 500 or kept working
+    - GET `/counts/job-submitters` now counts the users who submitted jobs between `start_utc` and
+      `end_utc`, or every submission with `count_distinct=false`, for admins only; it answered every
+      caller with a 500
+    - An `x-request-id` header that is not a UUID4 now gets a 400 naming the bad id on the routes
+      that read it; it was an unexplained 500
+    - An unhandled server error now answers with a 500 carrying the CORS headers, where a browser
+      reported "Failed to fetch" and a CORS violation instead
+    - Expired notices are no longer shown for up to a minute past their `expires_at`
+    - Fixed error OAUTH_USER_ALREADY_EXISTS when a user signs in with a different OAuth provider but
+      the same email
+    - Fixed a read of a SQLite database waiting for another connection's write to finish
+
+- Dashboard:
+    - Logging out now forgets the selected project and API token, which the next user in the same
+      tab started out on
+    - Switching project or theme no longer remounts every page, which threw away open dialogs, form
+      input and scroll position
+    - Fixed the device summary's calibration medians, which sorted values as text and counted qubits
+      with no value, and the qubit map, which ordered coordinates of 10 and above before 2
+    - A selected token, project or request now stays selected when its table refetches in a
+      different order, or refreshes after a delete, create or approval
+    - An error while loading the dashboard or the login page now shows the dashboard's error card
+      with working "Try again" and "Back" buttons, instead of React Router's bare error page
+    - Fixed the QPU-time request form sending a duration other than the one displayed: its days box
+      counted a day as 24 seconds, and empty boxes counted as zero while showing blank
+
+---
+
 ## [2026.06.0]
 _released on 26th of June 2026_
 

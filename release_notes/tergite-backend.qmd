@@ -4,6 +4,187 @@ title: "Tergite Backend"
 
 ---
 
+## [2026.11.0]
+_not yet released_
+
+### Added
+
+- Added amd64 debs, for Debian 13 and Ubuntu 24.04 onwards, and macOS arm64 packages of
+  `tergite-backend`, attached to each tag's GitHub release and GitLab's package registry; each
+  backend instance, named for its `BCC_DEFAULT_PREFIX`, runs as a `bcc@<name>` service set up by
+  `bcc-provision`
+- Added the `bcc` command: `bcc start`, the default, runs the API, a heavy worker per device for
+  preprocessing, executions and recalibrations, and `--light-workers` (default 1) for postprocessing
+  as one process tree; `bcc serve` and `bcc worker --kind` run one part alone
+- Added `--env-file`, given once per device, to `bcc start`, `serve` and `worker`, which serves
+  several devices from one process, each device's API under `/<BCC_DEFAULT_PREFIX>/`; `BCC_ENV_FILE` may
+  name several env files, separated as in PATH
+- Added `--workers` to `bcc start` and `serve`, the number of API processes, defaulting as uvicorn
+  does to `$WEB_CONCURRENCY` or 1
+- Added `BCC_<PREFIX>_<NAME>` env variables, e.g. `BCC_LOKE_MAX_IDLE_TIME`, which set one device's
+  `<NAME>` over the `BCC_<NAME>` that sets every device's
+- Added `GET /health`, unauthenticated, which `bcc start` asks every 5 s, killing an API that misses
+  3 in a row, and a systemd watchdog on `bcc@.service`, `WatchdogSec=60s`, so a hung API, worker or
+  `bcc start` is restarted
+- Added `BCC_MAX_WORKER_START_TIME`, 10 minutes by default, after which `bcc start` kills a worker
+  still starting, e.g. stuck connecting to the clusters, and `BCC_MAX_EXECUTION_QUEUE_TIME`, a day
+  by default, after which a preprocessed job still waiting to execute is failed and its user told; 0
+  turns either off
+- Added `BCC_MAX_WORKER_WAIT_TIME`, the longest a worker with nothing to do waits before looking
+  again, which bounds how late a due recalibration or a dead worker's job is noticed; 5 seconds by
+  default
+- Added `BCC_SHOULD_RECALIBRATE_AT_START`, off by default: a device now starts with its calibration
+  seed and first recalibrates an interval later, where before every start ran tergite-tuner for
+  minutes before any job; set it to recalibrate at start as before
+- Added `<seed>.tuner.json` beside the calibration seed file, tergite-tuner's results of the last
+  recalibration, which the next one starts from
+- Added gate-level jobs: `POST /jobs` takes OpenQASM 3 circuits, with `shots`, `meas_level` and
+  `meas_return`, which the quantify executor compiles with the device's own calibration; their
+  memory has a qobj's shapes, each measurement in its circuit's classical bit, and the job file,
+  `JobFile`, is in the OpenAPI spec
+- Added pulse-level jobs on the quantify executor: a gate-level job's OpenQASM 3 may hold OpenPulse
+  `cal` blocks and `defcal`s, played on the frames each device publishes (`q12_drive`,
+  `q12_readout`, `q12_q13_coupler`); the calibration a device sends MSS holds its frames and its
+  gates' `defcal`s (x, sx, rz and cz), which a job may copy or override
+- Added limits to pulse-level jobs: a device takes them only from projects MSS says may send them,
+  as `is_pulse_allowed`, and only within the `pulse_limits` of its backend config, checked at upload
+  and before they run; a device without `pulse_limits` refuses them all
+- Added how a gate-level job ran to the result it sends MSS: its shots, `meas_level`, `meas_return`
+  and each circuit's name and number of classical bits, so the SDK reads a job's result back without
+  its payload
+- Added simulated chips: a `[simulator.chip]` section of a chip's true parameters, couplers with
+  their parametric CZ among them, puts it behind a device's dummy clusters, so its jobs run through
+  quantify's whole path and tergite-tuner calibrates it as it would real hardware
+- Added `dev/check_gate_level.py`, which checks each device env file's configs for gate-level jobs
+  without the instruments: missing calibration or LDA values, couplers whose CZ plays no pulse, and
+  ports the compiler refuses or whose LO puts an NCO beyond ±500 MHz
+
+### Changed
+
+- [BREAKING] Changed `POST /jobs` to take OpenQASM 3 circuits only, deleting the qobj path: an older
+  SDK's qobj job is now refused with 400, so send circuits, and pulses as OpenPulse, as tergite
+  2026.11.0 does
+- [BREAKING] Removed the Docker images and their release jobs, `bcc.service` and `start_bcc.sh`'s
+  conda-based systemd mode; the debs and macOS packages, or `bcc` from a checkout, run the backend
+- [BREAKING] Changed the backend to install as one package with no `quantify` or `qiskit` extras,
+  and deleted the qiskit-dynamics simulators: `BCC_EXECUTOR_TYPE=qiskit_pulse_1q`/`qiskit_pulse_2q`
+  is now refused, a simulated device being executor type `quantify` with a `[simulator]` section in
+  its backend config
+- [BREAKING] Requires Python 3.13 or later
+- [BREAKING] Changed every env variable and env file key the backend reads to its `BCC_` name, e.g.
+  `BCC_DEFAULT_PREFIX`: a bare one is no longer read, and in an env file is an error; `BCC_ENV_FILE`
+  replaces `ENV_FILE`, and `dot-env-template.txt` is now `.env.example`, which documents them
+- [BREAKING] Removed Redis: jobs, whether a device is switched off, device parameters and MSS's
+  request nonces are kept in the bookings database, `BCC_BOOKING_DB_URL`, and `BCC_RQ_REDIS_URL` and
+  the `BCC_REDIS_*` settings are ignored. Jobs stored in Redis before upgrading are no longer
+  listed, and a device switched off before upgrading is on after it, so switch it off again
+- [BREAKING] Removed RQ: the workers take their jobs and recalibrations from the bookings database,
+  so work queued in RQ before upgrading is dropped; let the queues empty first.
+  `BCC_MAX_GENERAL_QUEUE_TIME` is gone, and macOS no longer needs
+  `OBJC_DISABLE_INITIALIZE_FORK_SAFETY`
+- [BREAKING] Removed `BCC_IS_ASYNC`; `BCC_JOBS_STORE_CLEAN_INTERVAL`, as a job older than
+  `BCC_JOBS_STORE_TTL` is deleted as another is stored; and `BCC_REQUEST_LOG_TTL` and
+  `BCC_REQUEST_LOG_CLEAN_INTERVAL`, with the request log nothing read
+- Changed the settings to be read with pydantic-settings: their names now match whatever their case,
+  and an empty value counts as unset rather than as an empty string
+- Changed the bookings database to be created and upgraded with Alembic as the API and the workers
+  start; an existing one is kept as it is, but for its unused `user.password` column, which is
+  dropped as the BCC keeps no password for a user
+- Moved `start_bcc.sh` to `dev/start_bcc.sh`, which runs `main.py start` after decrypting a SOPS env
+  file; it no longer installs sops, and `BCC_DEBUG` and `BCC_UVICORN_LOG_LEVEL` are gone
+- Changed the API to start without building a quantum executor or importing quantify, in about 2 s
+  and 80 MB instead of 10 s and 330 MB; a broken quantify config or metadata file now fails the
+  heavy worker's start instead
+- Changed tergite-tuner to 2026.10.0, which keeps its sessions in memory instead of Redis
+- Changed recalibration to run tergite-tuner on the SPI rack the quantify metadata lists, a real one
+  on its serial port, where before it always ran a dummy rack and so never set a coupler's current
+- Changed a recalibration's calibration to hold every stored value, not only those the run set
+- Changed which qubit of a coupler gets each of its CZ's phase corrections to the roles
+  tergite-tuner's device config gives it, `control_qubit` and `target_qubit`; before, the
+  even-numbered qubit was taken as the control, so a device configured otherwise had its corrections
+  swapped
+- Changed the `basis_gates` each device publishes to MSS to the gates gate-level jobs are transpiled
+  to (rz, sx, x, rx, measure, reset and delay, and cz where it has couplers)
+- Changed the simulated devices' names, and their example seeds', to `sim_1q` and `sim_2q`
+- Changed `GET /jobs` to list 100 jobs unless `limit` asks for more, up to 1000, where it listed all
+  of them; page through with `skip`
+- Changed a booker's job submitted before their booking to run in it, ahead of other users' jobs,
+  instead of waiting behind them
+- Changed the 422 for a booking that starts in the past or lasts outside the device's limits to give
+  its message as `detail`, as the other errors do
+- Changed the job supervisor log to plain lines, without ANSI colour codes
+
+### Fixed
+
+- Fixed bookings and recalibrations never taking effect: no release's workers ran RQ's scheduler, so
+  a booking's start and end, and recalibration's start and repeats, never ran
+- Fixed one failed recalibration ending recalibration for good, and `/recalibration/cancel` not
+  stopping a recalibration that was running; the interval now runs from one recalibration's start to
+  the next's
+- Fixed a recalibration whose worker died showing as under way in `/recalibration/info` from then
+  on, and `GET /recalibration/info` failing with 500 when one recalibration was queued and another
+  scheduled
+- Fixed `/recalibration/init` scheduling a `start_timestamp` without a timezone in the server's
+  local time, not UTC
+- Fixed a recalibration's results reaching only MSS and the seed file: jobs ran on the old qubit
+  frequencies and were discriminated with the old calibration until the worker restarted
+- Fixed recalibration with several clusters in the quantify metadata recalibrating the whole device
+  once per cluster and keeping the last; as tergite-tuner works through one cluster, recalibration
+  now refuses several
+- Fixed the calibration published at start giving couplers no control or target qubit; they are
+  named from the device config's `coupling_dict`, and a coupler missing from it is refused at start
+- Fixed a restart of the API alone overwriting, in Redis and MSS, the calibration the worker
+  published, so that jobs were discriminated wrongly until the worker restarted
+- Fixed `BCC_ARE_CLUSTERS_RESETTABLE` being ignored: the quantify executor never reset its clusters,
+  whatever it was set to
+- Fixed a quantify job with `meas_return` avg failing in postprocessing, as its averaged results,
+  which have no repetitions, could not be read back
+- Fixed failed jobs not reaching MSS, and some staying `executing`: a job failing in preprocessing,
+  execution or postprocessing, or too long for its booking, is now marked failed and sent to MSS
+- Fixed a job cancelled with its job token, as the SDK cancels, staying pending in MSS for good
+- Fixed cancelling a job leaving it queued to run anyway, taking whatever job was next in its queue,
+  and finished jobs being cancellable; cancelling a finished job now answers 406, and deleting a
+  cancelled job no longer fails with 500
+- Fixed queue durations: cancelling a job lowered the duration of every queue it was not in, and the
+  running job's time was left out, so a job could be queued as fitting before a booking, or in what
+  was left of one, when it did not
+- Fixed a booker's job being queued when it fit the booking's whole length but not the time left in
+  it, and a job whose booking ended during its preprocessing waiting on the waitlist for ever; it
+  now goes to the normal queue
+- Fixed devices on one Redis sharing their jobs and executor lock, so one device listed, and could
+  cancel, another's, and switching one device off taking them all offline
+- Fixed an unreachable MSS stopping the workers, and failing a job that had succeeded when its
+  results could not be sent; the workers keep the events MSS cannot take, in order, and send them
+  once it can
+- Fixed waits on MSS: a reply was awaited past `BCC_MSS_RESPONSE_TIMEOUT` while other messages kept
+  arriving, an event whose connection dropped before MSS replied timed out and failed a job that had
+  succeeded, and the first wait before reconnecting was a second whatever
+  `mss_max_reconnection_delay` said
+- Fixed `/switch/on` and `/switch/off` freezing every other request on their API worker, for up to
+  120 s, while they waited on MSS
+- Fixed a worker stuck in a call its time limit cannot interrupt, e.g. an instrument driver's,
+  stalling its device until someone restarted the backend; `bcc start` now kills a worker past its
+  deadline
+- Fixed replayed MSS requests being accepted while the first was still running, or after it crashed:
+  the nonce is now claimed before the route runs
+- [BREAKING] Fixed MSS-signed requests whose `x-mss-is-admin`, method or path could be changed in
+  transit, as only the user, nonce and timestamp were signed; MSS must sign the new message too, so
+  upgrade the backend and MSS to 2026.11.0 together
+- Fixed MSS admins being refused, with 401 or 404, the jobs and bookings of a device they had not
+  yet fetched a job token from
+- Fixed deleting a user leaving their running jobs to finish, and leaving other users' jobs waiting
+  on the waitlist until a later booking ended, when the user's booking was under way
+- Fixed two API workers being able to book the same slot, and a first request for a new user, or a
+  duplicate `POST /users`, failing with 500 when it raced another; a duplicate user now answers 409
+- Fixed misleading status codes: an offline device now answers 503, not 404; a job that does not
+  exist 404, not 403; and MSS refusing or not answering a request 502 or 504, not 500
+- Fixed every job token being expired when issued on a device whose `BCC_CURRENT_DATE` is in the
+  past: its expiry is now counted from the real time
+- Fixed a backend config without `online_date` getting the time the backend was started, not when it
+  was read
+
+---
+
 ## [2026.06.0]
 _released on 26th of June 2026_
 
