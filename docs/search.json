@@ -337,19 +337,19 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section",
-    "href": "release_notes/tergite-autocalibration.html#section",
+    "objectID": "release_notes/tergite-autocalibration.html",
+    "href": "release_notes/tergite-autocalibration.html",
     "title": "Tergite Autocalibration",
-    "section": "[2026.11.0]",
-    "text": "[2026.11.0]\nreleased on 2nd of December 2026\n\nNo Change",
+    "section": "",
+    "text": "Since v2026.06.0 the backend recalibrates the quantum computer with tergite-tuner, a library forked from tergite-autocalibration. Its changes are in the Tergite Tuner release notes; these notes end at v2026.06.0.",
     "crumbs": [
       "Release Notes",
       "Tergite Autocalibration"
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-1",
-    "href": "release_notes/tergite-autocalibration.html#section-1",
+    "objectID": "release_notes/tergite-autocalibration.html#section",
+    "href": "release_notes/tergite-autocalibration.html#section",
     "title": "Tergite Autocalibration",
     "section": "[2026.06.0]",
     "text": "[2026.06.0]\nreleased on 26th of June 2026\n\nNo Change",
@@ -359,8 +359,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-2",
-    "href": "release_notes/tergite-autocalibration.html#section-2",
+    "objectID": "release_notes/tergite-autocalibration.html#section-1",
+    "href": "release_notes/tergite-autocalibration.html#section-1",
     "title": "Tergite Autocalibration",
     "section": "[2026.03.0] - 2026-03-16",
     "text": "[2026.03.0] - 2026-03-16\nreleased on 16th of March 2026\n\nNo Change",
@@ -370,8 +370,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-3",
-    "href": "release_notes/tergite-autocalibration.html#section-3",
+    "objectID": "release_notes/tergite-autocalibration.html#section-2",
+    "href": "release_notes/tergite-autocalibration.html#section-2",
     "title": "Tergite Autocalibration",
     "section": "[2025.12.0] - 2026-03-16",
     "text": "[2025.12.0] - 2026-03-16\nreleased on 16th of March 2026\n\nAdded\n\nBackup functions for redis storage\nMotzoi parameter for DRAG pulse in tergite SDK\nCLI endpoint for automatic mixer calibration\n\n\n\nChanged\n\nRemoved development folder (can still be accessed in the git history)\nReplaced MSS update script with BCC calibration seed script\nRefactored CZ Parametrization node\nAdded CZ Chevron node\nAdded CZ local phases node\nRemoved quickstart endpoint\nMoved scripts that handle SPI operations to the CLI\nCleanup of the BaseNode\nInterface for measurement types\nWizard for the hardware configuration\n\n\n\nFixed\n\nFixes in the n_rabi_12_oscillations\nImprovements in how coupler data is loaded from redis\nCleanup unused scripts and modules",
@@ -381,8 +381,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-4",
-    "href": "release_notes/tergite-autocalibration.html#section-4",
+    "objectID": "release_notes/tergite-autocalibration.html#section-3",
+    "href": "release_notes/tergite-autocalibration.html#section-3",
     "title": "Tergite Autocalibration",
     "section": "[2025.09.0] - 2025-09-16",
     "text": "[2025.09.0] - 2025-09-16\nreleased on 16th of September 2025\n\nAdded\n\nDatasets from IQT Nordics\n\n\n\nChanged\n\nData browser uses plotly instead of PyQT and integrates better with CLI\nRun single calibration node in re-analysis\nMigrated documentation from Quarto to MkDocs Material.\n\n\n\nFixed\n\nSimplify GitLab pipeline",
@@ -392,8 +392,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-5",
-    "href": "release_notes/tergite-autocalibration.html#section-5",
+    "objectID": "release_notes/tergite-autocalibration.html#section-4",
+    "href": "release_notes/tergite-autocalibration.html#section-4",
     "title": "Tergite Autocalibration",
     "section": "[2025.06.0]",
     "text": "[2025.06.0]\nreleased on 16th of June 2025\n\nAdded\n\nBetter labelling for the analysis output plots\n\n\n\nChanged\n\nUpgrade Python to version 3.12\nMigration from poetry to setuptools\nMake external samplespace multidimensional\n\n\n\nFixed\n\nReduced the packaged library size to below pypi’s limit by using a MANIFEST.in file",
@@ -403,8 +403,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-6",
-    "href": "release_notes/tergite-autocalibration.html#section-6",
+    "objectID": "release_notes/tergite-autocalibration.html#section-5",
+    "href": "release_notes/tergite-autocalibration.html#section-5",
     "title": "Tergite Autocalibration",
     "section": "[2025.03.0]",
     "text": "[2025.03.0]\nreleased on 16th of March 2025\n\nAdded\n\nAdvanced logging\nDebugging endpoint\nQuickstart endpoint to generate templates semi-automatically\n\n\n\nChanged\n\nRename all node class names to camel case\nRe-analysis is more user-friendly\nMake pipeline more modular\nImproved node documentation",
@@ -414,8 +414,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-7",
-    "href": "release_notes/tergite-autocalibration.html#section-7",
+    "objectID": "release_notes/tergite-autocalibration.html#section-6",
+    "href": "release_notes/tergite-autocalibration.html#section-6",
     "title": "Tergite Autocalibration",
     "section": "[2024.12.0]",
     "text": "[2024.12.0]\nreleased on 12th of December 2024\n\nAdded\n\nDataset browser\nScheduleNode and ExternalParameterSweepNode as subclasses of BaseNode\nDeviceManager class\n\n\n\nChanged\n\nMigrated cli from click to typer\nSwitch to quantify-scheduler version 0.21.2\nSwitch to qblox-instruments version 0.14.1 (qblox-firmware should be 9.0.1)\nUpgrade to Python version 3.10",
@@ -425,8 +425,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-8",
-    "href": "release_notes/tergite-autocalibration.html#section-8",
+    "objectID": "release_notes/tergite-autocalibration.html#section-7",
+    "href": "release_notes/tergite-autocalibration.html#section-7",
     "title": "Tergite Autocalibration",
     "section": "[2024.09.0]",
     "text": "[2024.09.0]\nreleased on 16th of September 2024\n\nAdded\n\nRedis storage manager\n\n\n\nChanged\n\nSwitch to quantify-scheduler version 0.20.0",
@@ -436,8 +436,8 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-9",
-    "href": "release_notes/tergite-autocalibration.html#section-9",
+    "objectID": "release_notes/tergite-autocalibration.html#section-8",
+    "href": "release_notes/tergite-autocalibration.html#section-8",
     "title": "Tergite Autocalibration",
     "section": "[2024.04.0]",
     "text": "[2024.04.0]\nreleased on 29th of May 2024\nInitial Public Release\n\nAdded\n\nAll research-related features regarding the calibration of a CZ gate\nUpdater to push calibration values as a backend to MSS/database\n\n\n\nChanged\n\nImproved command line interface\nRenamed from tergite-acl to tergite-autocalibration\nUpdated the contribution guidelines and government model statements",
@@ -1072,7 +1072,7 @@
     "href": "index.html#structure",
     "title": "Tergite",
     "section": "Structure",
-    "text": "Structure\n\n\nComponents\nThe Tergite stack is composed of three components\n\ntergite-backend\n\nThe operating system of the quantum computer. It communicates with the world via a RESTful API.\n\ntergite-frontend\n\nThe server that gives remote access to any tergite-backend instance. It communicates with the world via a RESTful API.\n\nTergite SDK (or just tergite)\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\n\n\n\nAccessories\nThe Tergite stack has a number of accessory softwares that are currently not initmately woven into the stack but mught be in future\n\ntergite-autocalibration\n\nThe Python commandline application (CLI) that is used to automatically tune the quantum computer.\n\n\n\n\nLanguage of Communication\nWe use OpenQASM 3 to pass quantum computer instructions from the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in OpenPulse within the OpenQASM 3 programs."
+    "text": "Structure\n\n\nComponents\nThe Tergite stack is composed of four components\n\ntergite-backend\n\nThe operating system of the quantum computer. It communicates with the world via a RESTful API.\n\ntergite-frontend\n\nThe server that gives remote access to any tergite-backend instance. It communicates with the world via a RESTful API.\n\nTergite SDK (or just tergite)\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\ntergite-tuner\n\nThe Python library the backend recalibrates the quantum computer with.\n\n\n\n\nLanguage of Communication\nWe use OpenQASM 3 to pass quantum computer instructions from the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in OpenPulse within the OpenQASM 3 programs."
   },
   {
     "objectID": "index.html#development",

@@ -2,12 +2,9 @@
 title: "Tergite Autocalibration"
 ---
 
----
-
-## [2026.11.0]
-_released on 2nd of December 2026_
-
-- No Change
+_Since v2026.06.0 the backend recalibrates the quantum computer with
+[tergite-tuner](https://github.com/tergite/tergite-tuner), a library forked from tergite-autocalibration.
+Its changes are in the [Tergite Tuner](./tergite-tuner.qmd) release notes; these notes end at v2026.06.0._
 
 ---
 

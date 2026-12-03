@@ -33,7 +33,7 @@ about:
     
 ### Components
 
-The Tergite stack is composed of three components
+The Tergite stack is composed of four components
 
 [tergite-backend](https://github.com/tergite/tergite-backend)
 : The operating system of the quantum computer. It communicates with the world via a RESTful API.  
@@ -44,14 +44,9 @@ The Tergite stack is composed of three components
 [Tergite SDK (or just _tergite_)](https://github.com/tergite/tergite)
 : The Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.
 
+[tergite-tuner](https://github.com/tergite/tergite-tuner)
+: The Python library the backend recalibrates the quantum computer with.
 
-### Accessories
-
-The Tergite stack has a number of accessory softwares that are currently not initmately woven into the
-stack but mught be in future
-
-[tergite-autocalibration](https://github.com/tergite/tergite-autocalibration)
-: The Python commandline application (CLI) that is used to automatically tune the quantum computer.  
 
 ### Language of Communication
 
