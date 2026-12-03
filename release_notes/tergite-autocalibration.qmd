@@ -4,6 +4,13 @@ title: "Tergite Autocalibration"
 
 ---
 
+## [2026.11.0]
+_released on 2nd of December 2026_
+
+- No Change
+
+---
+
 ## [2026.06.0]
 _released on 26th of June 2026_
 
