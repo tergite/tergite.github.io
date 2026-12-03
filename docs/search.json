@@ -337,475 +337,146 @@
     ]
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html",
-    "href": "release_notes/tergite-autocalibration.html",
-    "title": "Tergite Autocalibration",
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Tergite",
     "section": "",
-    "text": "Since v2026.06.0 the backend recalibrates the quantum computer with tergite-tuner, a library forked from tergite-autocalibration. Its changes are in the Tergite Tuner release notes; these notes end at v2026.06.0.",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
+    "text": "Quick Start\n  \n  \n    \n     GitHub\n  \n  \n    \n     Why Tergite?"
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section",
-    "href": "release_notes/tergite-autocalibration.html#section",
-    "title": "Tergite Autocalibration",
-    "section": "[2026.06.0]",
-    "text": "[2026.06.0]\nreleased on 26th of June 2026\n\nNo Change",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
+    "objectID": "index.html#structure",
+    "href": "index.html#structure",
+    "title": "Tergite",
+    "section": "Structure",
+    "text": "Structure\n\n\nComponents\nThe Tergite stack is composed of four components\n\ntergite-backend\n\nThe operating system of the quantum computer. It communicates with the world via a RESTful API.\n\ntergite-frontend\n\nThe server that gives remote access to any tergite-backend instance. It communicates with the world via a RESTful API.\n\nTergite SDK (or just tergite)\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\ntergite-tuner\n\nThe Python library the backend recalibrates the quantum computer with.\n\n\n\n\nLanguage of Communication\nWe use OpenQASM 3 to pass quantum computer instructions from the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in OpenPulse within the OpenQASM 3 programs."
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-1",
-    "href": "release_notes/tergite-autocalibration.html#section-1",
-    "title": "Tergite Autocalibration",
-    "section": "[2026.03.0] - 2026-03-16",
-    "text": "[2026.03.0] - 2026-03-16\nreleased on 16th of March 2026\n\nNo Change",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
+    "objectID": "index.html#development",
+    "href": "index.html#development",
+    "title": "Tergite",
+    "section": "Development",
+    "text": "Development\nThis project is developed by a core group of collaborators. Chalmers Next Labs AB (CNL) takes on the role of managing and maintaining this project.\n\nContributors\nWe are grateful for the wonderful contributions from:\n\nChalmers Next Labs AB - WACQT Quantum Technology Testbed\nChalmers University of Technology - Microtechnology and Nanoscience department\n\n\n\n\n \n\n\n \n\n\n\n\n\nSponsors\n\nKnut and Alice Wallenburg Foundation under the Wallenberg Center for Quantum Technology (WAQCT) project at Chalmers University of Technology\nNordic e-Infrastructure Collaboration (NeIC) and NordForsk under the NordIQuEst project\nEuropean Union’s Horizon Europe under the OpenSuperQ project\nEuropean Union’s Horizon Europe under the OpenSuperQPlus project"
   },
   {
-    "objectID": "release_notes/tergite-autocalibration.html#section-2",
-    "href": "release_notes/tergite-autocalibration.html#section-2",
-    "title": "Tergite Autocalibration",
-    "section": "[2025.12.0] - 2026-03-16",
-    "text": "[2025.12.0] - 2026-03-16\nreleased on 16th of March 2026\n\nAdded\n\nBackup functions for redis storage\nMotzoi parameter for DRAG pulse in tergite SDK\nCLI endpoint for automatic mixer calibration\n\n\n\nChanged\n\nRemoved development folder (can still be accessed in the git history)\nReplaced MSS update script with BCC calibration seed script\nRefactored CZ Parametrization node\nAdded CZ Chevron node\nAdded CZ local phases node\nRemoved quickstart endpoint\nMoved scripts that handle SPI operations to the CLI\nCleanup of the BaseNode\nInterface for measurement types\nWizard for the hardware configuration\n\n\n\nFixed\n\nFixes in the n_rabi_12_oscillations\nImprovements in how coupler data is loaded from redis\nCleanup unused scripts and modules",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "release_notes/tergite-autocalibration.html#section-3",
-    "href": "release_notes/tergite-autocalibration.html#section-3",
-    "title": "Tergite Autocalibration",
-    "section": "[2025.09.0] - 2025-09-16",
-    "text": "[2025.09.0] - 2025-09-16\nreleased on 16th of September 2025\n\nAdded\n\nDatasets from IQT Nordics\n\n\n\nChanged\n\nData browser uses plotly instead of PyQT and integrates better with CLI\nRun single calibration node in re-analysis\nMigrated documentation from Quarto to MkDocs Material.\n\n\n\nFixed\n\nSimplify GitLab pipeline",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "release_notes/tergite-autocalibration.html#section-4",
-    "href": "release_notes/tergite-autocalibration.html#section-4",
-    "title": "Tergite Autocalibration",
-    "section": "[2025.06.0]",
-    "text": "[2025.06.0]\nreleased on 16th of June 2025\n\nAdded\n\nBetter labelling for the analysis output plots\n\n\n\nChanged\n\nUpgrade Python to version 3.12\nMigration from poetry to setuptools\nMake external samplespace multidimensional\n\n\n\nFixed\n\nReduced the packaged library size to below pypi’s limit by using a MANIFEST.in file",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "release_notes/tergite-autocalibration.html#section-5",
-    "href": "release_notes/tergite-autocalibration.html#section-5",
-    "title": "Tergite Autocalibration",
-    "section": "[2025.03.0]",
-    "text": "[2025.03.0]\nreleased on 16th of March 2025\n\nAdded\n\nAdvanced logging\nDebugging endpoint\nQuickstart endpoint to generate templates semi-automatically\n\n\n\nChanged\n\nRename all node class names to camel case\nRe-analysis is more user-friendly\nMake pipeline more modular\nImproved node documentation",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "release_notes/tergite-autocalibration.html#section-6",
-    "href": "release_notes/tergite-autocalibration.html#section-6",
-    "title": "Tergite Autocalibration",
-    "section": "[2024.12.0]",
-    "text": "[2024.12.0]\nreleased on 12th of December 2024\n\nAdded\n\nDataset browser\nScheduleNode and ExternalParameterSweepNode as subclasses of BaseNode\nDeviceManager class\n\n\n\nChanged\n\nMigrated cli from click to typer\nSwitch to quantify-scheduler version 0.21.2\nSwitch to qblox-instruments version 0.14.1 (qblox-firmware should be 9.0.1)\nUpgrade to Python version 3.10",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "release_notes/tergite-autocalibration.html#section-7",
-    "href": "release_notes/tergite-autocalibration.html#section-7",
-    "title": "Tergite Autocalibration",
-    "section": "[2024.09.0]",
-    "text": "[2024.09.0]\nreleased on 16th of September 2024\n\nAdded\n\nRedis storage manager\n\n\n\nChanged\n\nSwitch to quantify-scheduler version 0.20.0",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "release_notes/tergite-autocalibration.html#section-8",
-    "href": "release_notes/tergite-autocalibration.html#section-8",
-    "title": "Tergite Autocalibration",
-    "section": "[2024.04.0]",
-    "text": "[2024.04.0]\nreleased on 29th of May 2024\nInitial Public Release\n\nAdded\n\nAll research-related features regarding the calibration of a CZ gate\nUpdater to push calibration values as a backend to MSS/database\n\n\n\nChanged\n\nImproved command line interface\nRenamed from tergite-acl to tergite-autocalibration\nUpdated the contribution guidelines and government model statements",
-    "crumbs": [
-      "Release Notes",
-      "Tergite Autocalibration"
-    ]
-  },
-  {
-    "objectID": "examples/04_load_and_run_vqe.html",
-    "href": "examples/04_load_and_run_vqe.html",
-    "title": "Mitigating old Variational Quantum Eigensolver results",
+    "objectID": "examples/03_equal_superposition.html",
+    "href": "examples/03_equal_superposition.html",
+    "title": "Equal Superposition",
     "section": "",
-    "text": "In this example, we load a pre-trained VQE, connect to the WACQT device, and demonstrate how computing an updated noise map allows us to obtain a good energy approximation even after a significant time has elapsed since our original VQE training. Below, we introduce the basic concepts before diving into the code.\n\n1. VQE in a nutshell\nBefore starting with our exercise, let us introduce the basic idea of Variational Quantum Eigensolvers, or VQEs.\nA VQE is a well-known algorithm in which we construct a parametric quantum circuit capable of approximating the ground state of a given Hamiltonian.\n\n\n\nVQE diagram\n\n\nThe required ingredients are\n\na parametric quantum circuit U_{\\theta}, which depends indeed on some parameters \\theta;\na target Hamiltonian H of which we want to reconstruct the ground state;\n\nLet’s start by defining these two components using Qiskit’s interface.\n\n# We need to import Qiskit's primitives to define our quantum circuit\nfrom qiskit.circuit import QuantumCircuit, Parameter\n\n# Let's define our quantum circuit as parametric\n# This allows us to update the angles later\ntheta0 = Parameter('theta0')\ntheta1 = Parameter('theta1')\n\nvqe_circuit = QuantumCircuit(2, 2)    # 2 qubits, 2 classical bits\nvqe_circuit.ry(theta0, 0)\nvqe_circuit.ry(theta1, 1)\nvqe_circuit.cz(0, 1)\nvqe_circuit.measure([0, 1], [0, 1])  # Explicit measurement\n\nvqe_circuit.draw()\n\n     ┌────────────┐   ┌─┐   \nq_0: ┤ Ry(theta0) ├─■─┤M├───\n     ├────────────┤ │ └╥┘┌─┐\nq_1: ┤ Ry(theta1) ├─■──╫─┤M├\n     └────────────┘    ║ └╥┘\nc: 2/══════════════════╩══╩═\n                       0  1 \n\n\n\n# We will be measuring the expectation value of Z1 + Z2\n# We can reconstruct this expectation value from the counts of the measurement results\ndef cost_function(circuit_result: dict) -&gt; float:\n    \"\"\"Takes the result of a quantum circuit and return the expectation value of Z1 + Z2\"\"\"\n    energy = 0\n    for bitstring, count in circuit_result.items():\n        # Bitstrings are indexed from right to left (MSB first)\n        # bitstring[-1] is the rightmost bit (qubit 0 / classical bit 0)\n        # bitstring[-2] is the second from right (qubit 1 / classical bit 1)\n        z1 = 1 if bitstring[-1] == '0' else -1\n        z2 = 1 if bitstring[-2] == '0' else -1\n        energy += (z1 + z2) * count\n    return energy / sum(circuit_result.values())\n\n\nThe training of a VQE\nHow do we train the VQE? As shown in the image above, we optimize a cost function that evaluates how well our parametric model performs a given task. In our case, the cost function is:  C = \\langle 0 | U^{\\dagger}_{\\theta} H U{\\theta} | 0 \\rangle  We minimize this function to find optimal parameters that reduce the energy of the given Hamiltonian.\nThis optimization can be performed using any chosen optimizer. An optimizer is an algorithm that, given an initial set of parameters \\theta^0, finds an (ideally) optimal set of parameters \\theta^*.\nA simple and practical choice is to employ gradient-based optimizers from classical machine learning. As shown in the figure, we compute the cost function’s gradient and take steps toward the minima of the cost landscape. This iterative process eventually converges to a good local minimum.\n\n\nThe training from several days ago\nNow consider a VQE training we performed several days ago. While we won’t delve into the training details here, you can see the output in the following GIF.\n\n\n\nVQE training\n\n\nThe training GIF displays two curves: raw results and mitigated ones. Error mitigation is a critical component of practical quantum computing since real quantum devices are inherently noisy—we cannot implement ideal theoretical operations exactly, only approximations with some error.\nTo address this limitation, we employ error mitigation strategies. One widely-used approach in near-term quantum applications is Quantum Error Mitigation.\n\n\nError mitigation in a few lines\nError mitigation encompasses a broad set of algorithms and methods that take noisy results from quantum hardware and post-process them into more reliable outputs. Rather than completely correcting errors, these techniques provide sufficient improvement to extract usable results from noisy devices. A particularly powerful family of error mitigation techniques is data-driven error mitigation.\n\n\n\nMitigation\n\n\nAmong the most effective data-driven approaches is Clifford Data Regression (CDR). CDR works by building a regression model that relates noisy results to classically-simulable Clifford circuits. This is done starting from a simple concept: we take a family of circuits which are similar in size to the original circuit we want to mitigate (same depth, same number of gates). We will call these circuits training circuits.\nFor a target circuit that produces noisy expectation value \\langle O \\rangle_{\\text{noisy}}, we collect results from the training circuits (high branch in the figure above):\n\\langle O \\rangle_{\\text{noisy}} = a \\cdot \\langle O \\rangle_{\\text{Clifford}} + b\nwhere a and b are regression coefficients learned from data. By fitting this linear relationship, we can extrapolate the ideal noiseless result (low branch in the figure above):\n\\langle O \\rangle_{\\text{ideal}} \\approx a^{-1}(\\langle O \\rangle_{\\text{noisy}} - b)\nThis approach effectively mitigates errors by leveraging the fact that Clifford circuits can be efficiently simulated classically, allowing us to learn how noise corrupts quantum results.\n\n\n\n3. Retrieving today’s noise map using Clifford Data Regression\nWe need to keep in mind that a noise map computed in the past may not be reliable today. In fact, the status of the device can change over time, due to many factors. So, we will recompute the noise map which is representing the noise affecting the target qubits today.\n\nfrom tergite import Tergite\nimport logging\nimport warnings\n\n# Suppressing some warnings for cleaner output\nwarnings.filterwarnings('ignore')\nlogging.getLogger('stevedore').setLevel(logging.CRITICAL)\nlogging.getLogger('qiskit').setLevel(logging.CRITICAL)\n\n# We need to connect to the WACQT system \nAPI_URL      = \"https://api.qpu.wacqt.se/\"\nAPI_TOKEN    = \"paste_your_api_token_here\"\nBACKEND_NAME = \"wacqt-25\"\nSERVICE_NAME = \"local\"\nPOLL_TIMEOUT = 600\n\n# Constructing the backend using Tergite\nprovider = Tergite.use_provider_account(\n    service_name=SERVICE_NAME,\n    url=API_URL,\n    token=API_TOKEN\n)\nbackend = provider.get_backend(BACKEND_NAME)\nbackend.set_options(shots=1024)\n\nThen, we need two functions: 1. one which executes our quantum circuit and retrieve the results; 2. one which perform the Clifford Data Regression logic.\n\nimport numpy as np\nimport qiskit.compiler as compiler \n\n\ndef run_vqe_circuit(vqe_circuit, backend, shots=1024):\n    \"\"\"Run a quantum circuit and return the energy expectation value using the cost_function\"\"\"\n\n    # We need to transpile the circuit for the specific backend before running it\n    # This will re-write the circuit in terms of native gates of our device and optimize it for better performance\n    t_qc = compiler.transpile(vqe_circuit, backend=backend, optimization_level=0)\n\n    # Set shots on the backend\n    backend.set_options(shots=shots)\n    \n    # Check if this is a hardware backend (has meas_map) or simulator\n    try:\n        # Try to access meas_map - hardware backends have this, simulators don't\n        _ = backend.meas_map\n        is_hardware = True\n    except (NotImplementedError, AttributeError):\n        is_hardware = False\n    \n    if is_hardware:\n        # For Tergite hardware, we need to convert to pulse schedules\n        schedules = compiler.schedule(t_qc, backend=backend)\n        job = backend.run([schedules], meas_level=2, meas_return=\"single\")\n    else:\n        # For simulators, just run the circuit directly\n        job = backend.run(t_qc)\n    \n    # Wait for job completion if it's an async backend\n    if hasattr(job, 'wait_for_final_state'):\n        job.wait_for_final_state(timeout=600)\n    \n    result = job.result()\n    counts = result.get_counts()\n\n    if isinstance(counts, list):\n        counts = counts[0]\n    \n    # Use the predefined cost_function for consistency\n    energy = cost_function(counts)\n    return energy\n\ndef calibrate_cdr_simple(\n        reference_circuit, \n        backend_noisy,\n        backend_exact=None, \n        n_training_samples=5,\n        shots=1024\n    ):\n    \"\"\"\n    Calibrate Clifford Data Regression coefficients.\n    \n    Args:\n        reference_circuit: Parametric QuantumCircuit with unbound parameters\n        backend_noisy: Noisy backend (simulator or hardware)\n        backend_exact: Exact backend (simulator). If None, uses AerSimulator()\n        n_training_samples: Number of training samples to collect\n        shots: Number of shots per measurement\n    \n    Returns:\n        (a, b): Regression coefficients where ideal ≈ a * noisy + b\n        data: Dictionary containing 'x_noisy' and 'y_exact' for analysis\n    \"\"\"\n    \n    if backend_exact is None:\n        from qiskit_aer import AerSimulator\n        backend_exact = AerSimulator()\n    \n    x_noisy, y_exact = [], []\n    cliff_gates = [0, np.pi/2, np.pi, 3*np.pi/2]\n    \n    # Get circuit parameters\n    params = list(reference_circuit.parameters)\n    \n    print(f\"Calibrating CDR with {n_training_samples} training samples...\")\n    \n    for i in range(n_training_samples):\n        # Generate random Clifford parameters\n        rand_values = [np.random.choice(cliff_gates) for _ in params]\n        param_dict = dict(zip(params, rand_values))\n        \n        # Create fresh copies of the circuit and bind parameters\n        qc_exact = reference_circuit.copy().assign_parameters(param_dict)\n        qc_noisy = reference_circuit.copy().assign_parameters(param_dict)\n        \n        # Measure on both backends\n        e_exact = run_vqe_circuit(qc_exact, backend_exact, shots=shots)\n        e_noisy = run_vqe_circuit(qc_noisy, backend_noisy, shots=shots)\n        \n        x_noisy.append(e_noisy)\n        y_exact.append(e_exact)\n        print(f\"  Sample {i+1}/{n_training_samples} | Noisy: {e_noisy:7.4f} | Exact: {e_exact:7.4f}\")\n    \n    # Fit linear regression\n    a, b = np.polyfit(x_noisy, y_exact, 1)\n    if a &lt; 0:\n        a = abs(a)\n    \n    print(f\"\\nCDR Calibration Complete!\")\n    print(f\"  a={a:.4f}, b={b:.4f}\")\n    \n    return a, b, {'x_noisy': x_noisy, 'y_exact': y_exact}\n\n\n\n3. Testing the result with non-optimal parameters\nFirst, let’s compute the energy value if we use the random, initial parameters\n\nrun_vqe_circuit(vqe_circuit=vqe_circuit.assign_parameters({theta0: 0.2, theta1: 0.5}), backend=backend)\n\nTergite: Job has been successfully submitted\n\n\n1.84375\n\n\nThen, let’s see what happens if we set the parameters found in the end of our optimization performed some days ago.\n\n# These are the optimal parameters after a first training\noptimal_params = [3.134086403298594, 3.4921639408208387]\n\n# Update the original circuit with optimal parameters\nvqe_circuit_optimized = vqe_circuit.assign_parameters({theta0: optimal_params[0], theta1: optimal_params[1]})\n\nprint(f\"Optimized circuit created with params: {optimal_params}\")\nvqe_circuit_optimized.draw()\n\nOptimized circuit created with params: [3.134086403298594, 3.4921639408208387]\n\n\n     ┌────────────┐   ┌─┐   \nq_0: ┤ Ry(3.1341) ├─■─┤M├───\n     ├────────────┤ │ └╥┘┌─┐\nq_1: ┤ Ry(3.4922) ├─■──╫─┤M├\n     └────────────┘    ║ └╥┘\nc: 2/══════════════════╩══╩═\n                       0  1 \n\n\n\nnoisy_expval = run_vqe_circuit(vqe_circuit=vqe_circuit_optimized, backend=backend)\n\nTergite: Job has been successfully submitted\n\n\n\nnoisy_expval\n\n-1.134765625\n\n\nAs we can see, the number is already closer to the correct one (-2), but still not a good approximation. We need to understand what is the current noise map. Let’s compute the CDR procedure.\n\n# We compute the CDR coefficients using the original circuit as reference\n# and the hadware backend as noisy backend\nslope, intercept, training_data = calibrate_cdr_simple(\n    reference_circuit=vqe_circuit, \n    backend_noisy=backend, \n    n_training_samples=4, \n    shots=1024\n)\n\nCalibrating CDR with 4 training samples...\nTergite: Job has been successfully submitted\n  Sample 1/4 | Noisy: -0.5195 | Exact: -0.9297\nTergite: Job has been successfully submitted\n  Sample 2/4 | Noisy: -1.1250 | Exact: -2.0000\nTergite: Job has been successfully submitted\n  Sample 3/4 | Noisy:  0.2910 | Exact:  0.0176\nTergite: Job has been successfully submitted\n  Sample 4/4 | Noisy:  0.2617 | Exact: -0.0469\n\nCDR Calibration Complete!\n  a=1.3793, b=-0.3633\n\n\n\n# Let's visualize the results of the CDR calibration\nimport matplotlib.pyplot as plt\n\nplt.figure(figsize=(6, 6 * 6 / 8), dpi=120)\nplt.vlines(0, -2.5, 2.5, color='black', ls='-')\nplt.hlines(0, -2.5, 2.5, color='black', ls='-')\nplt.scatter(training_data['x_noisy'], training_data['y_exact'], color=\"#536BE3\", label='Training Data', edgecolors=\"black\", s=70)\nx_fit = np.linspace(-2, 2, 100)\ny_fit = slope * x_fit + intercept\nplt.plot(x_fit, y_fit, color='black', ls='--', label='CDR Fit')\nplt.plot(x_fit, x_fit, color='red', ls='-', label='Noiseless case fit (quadrants bisector)')\nplt.xlabel('Noisy Expectation Value')\nplt.ylabel('Exact Expectation Value')\nplt.title('CDR Calibration Results')\nplt.legend()\nplt.xlim(-2.25, 2.25)\nplt.ylim(-2.25, 2.25)\nplt.grid()\nplt.show()\n\n\n\n\n\n\n\n\n\n# Using the found noise map to mitigate the VQE result\nmitigated_expval = slope * noisy_expval + intercept\nprint(mitigated_expval)\n\n-1.9284354521502294\n\n\nWe managed to retrieve a better result 🎉\n\n\n\n\n Back to top",
+    "text": "This is a showcase of connecting to tergite via the tergite SDK, running a basic one-qubit circuit to produce the equal superposition state |\\Psi\\rangle = |0\\rangle + |1\\rangle, and retrieving the measurement results.",
     "crumbs": [
       "Examples",
-      "Mitigating old Variational Quantum Eigensolver results"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html",
-    "href": "examples/02_bell_state.html",
-    "title": "Bell State",
-    "section": "",
-    "text": "This is a showcase of connecting to tergite via the tergite SDK, running a basic two-qubit circuit to generate the bell state |\\Psi\\rangle = |00\\rangle + |11\\rangle, and retrieving the measurement results.",
-    "crumbs": [
-      "Examples",
-      "Bell State"
-    ]
-  },
-  {
-    "objectID": "examples/02_bell_state.html#install-dependencies",
-    "href": "examples/02_bell_state.html#install-dependencies",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#install-dependencies",
+    "href": "examples/03_equal_superposition.html#install-dependencies",
+    "title": "Equal Superposition",
     "section": "Install dependencies",
     "text": "Install dependencies\nThis example depends on:\n\nqiskit\ntergite\n\nInstall these dependencies\n\n%pip install qiskit\n%pip install tergite",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#import-the-basic-dependencies",
-    "href": "examples/02_bell_state.html#import-the-basic-dependencies",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#import-the-basic-dependencies",
+    "href": "examples/03_equal_superposition.html#import-the-basic-dependencies",
+    "title": "Equal Superposition",
     "section": "Import the basic dependencies",
     "text": "Import the basic dependencies\n\nimport qiskit.circuit as circuit\nimport qiskit.compiler as compiler\nfrom qiskit.visualization import plot_histogram\n\nfrom tergite import Job, Tergite",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#configure-session",
-    "href": "examples/02_bell_state.html#configure-session",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#configure-session",
+    "href": "examples/03_equal_superposition.html#configure-session",
+    "title": "Equal Superposition",
     "section": "Configure Session",
     "text": "Configure Session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 300",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#get-the-tergite-backend",
-    "href": "examples/02_bell_state.html#get-the-tergite-backend",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#get-the-tergite-backend",
+    "href": "examples/03_equal_superposition.html#get-the-tergite-backend",
+    "title": "Equal Superposition",
     "section": "Get the Tergite Backend",
     "text": "Get the Tergite Backend\nThe backend object can now be obtained. A detailed list of the backend properties — such as the available gate set, coupling map and number of qubits — is availablde by printing the backend object.\n\n# create a provider\n# provider account creation can be skipped in case you already saved\n# your provider account to the `~/.qiskit/tergiterc` file.\n# See below how that is done.\nprovider = Tergite.use_provider_account(service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN)\n# to save this account to the `~/.qiskit/tergiterc` file, add the `save=True`\n# provider = Tergite.use_provider_account(service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN, save=True)\n\n# Get the Tergite backend in case you skipped provider account creation\n# provider = Tergite.get_provider(service_name=SERVICE_NAME)\nbackend = provider.get_backend(BACKEND_NAME)\nbackend.set_options(shots=1024)\nbackend",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#create-the-qiskit-circuit",
-    "href": "examples/02_bell_state.html#create-the-qiskit-circuit",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#create-the-qiskit-circuit",
+    "href": "examples/03_equal_superposition.html#create-the-qiskit-circuit",
+    "title": "Equal Superposition",
     "section": "Create the Qiskit Circuit",
-    "text": "Create the Qiskit Circuit\nTo test our connection, we will implement a short test circuit. The circuit we will run produces the Bell state |\\Psi\\rangle = |00\\rangle + |11\\rangle.\n\nqc = circuit.QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0,1)\n\nWe can visualize and verify our circuit with Qiskit’s built in draw() method. The output format of qc.draw() can be changed, see https://docs.quantum.ibm.com/build/circuit-visualization. Note the two added measurements and corresponding classical bit registers meas_0 and meas_1.\n\nqc.draw()\n\nTo measure the prepared Bell state we add explicit measurements to all qubits using qc.measure_all(). This will perform a meaurement in the so-called computational basis, \\langle q_n|Z|q_n\\rangle, mapping the eigenvalues \\{-1,1\\} to the classical binary values \\{0,1\\}. Drawing the final circuit shows the additional measurement operations and the classical bit register meas_0 and meas_1.\n\nqc.measure(0, 0)\nqc.measure(1, 1)\nqc.draw()",
+    "text": "Create the Qiskit Circuit\nTo test our connection, we will implement a short test circuit. The circuit we will run produces the equal superposition state |\\Psi\\rangle = |0\\rangle + |1\\rangle.\n\nqc = circuit.QuantumCircuit(1, 1)\nqc.h(0)\n\nWe can visualize and verify our circuit with Qiskit’s built in draw() method. The output format of qc.draw() can be changed, see https://docs.quantum.ibm.com/build/circuit-visualization. Note the added measurement and corresponding classical bit register meas_0.\n\nqc.draw()\n\nTo measure the prepared Bell state we add explicit measurements to all qubits using qc.measure_all(). This will perform a meaurement in the so-called computational basis, \\langle q|Z|q\\rangle, mapping the eigenvalues \\{-1,1\\} to the classical binary values \\{0,1\\}. Drawing the final circuit shows the additional measurement operations and the classical bit register meas.\n\nqc.measure(0, 0)\nqc.draw()",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#compile-circuit",
-    "href": "examples/02_bell_state.html#compile-circuit",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#compile-circuit",
+    "href": "examples/03_equal_superposition.html#compile-circuit",
+    "title": "Equal Superposition",
     "section": "Compile Circuit",
     "text": "Compile Circuit\nIn order to execute the circuit on physical hardware, the circuit needs to be compiled (or transpiled) to the target architecture. At the least, transpilation accounts for the QPU’s native gate set and the qubit connectivity on the QPU. Many transpilers also offer some level of optimization, reducing the circuit size.\n\ntc = compiler.transpile(qc, backend=backend, optimization_level=0)\ntc.draw()",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#run-the-circuit",
-    "href": "examples/02_bell_state.html#run-the-circuit",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#run-the-circuit",
+    "href": "examples/03_equal_superposition.html#run-the-circuit",
+    "title": "Equal Superposition",
     "section": "Run the Circuit",
     "text": "Run the Circuit\nOnce the cicruit has been compiled to the native gate set and connectivity, we use it to submit a job to the backend.\n\njob: Job = backend.run(tc, meas_level=2, meas_return=\"single\")\njob.wait_for_final_state(timeout=POLL_TIMEOUT)",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#see-the-results",
-    "href": "examples/02_bell_state.html#see-the-results",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#see-the-results",
+    "href": "examples/03_equal_superposition.html#see-the-results",
+    "title": "Equal Superposition",
     "section": "See the Results",
     "text": "See the Results\nWhen the job has been submitted, we will need to wait potential queue time and time required to execute the job.\n\nresult = job.result()\ncounts = result.get_counts()\ncounts",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#plot-histogram",
-    "href": "examples/02_bell_state.html#plot-histogram",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#plot-histogram",
+    "href": "examples/03_equal_superposition.html#plot-histogram",
+    "title": "Equal Superposition",
     "section": "Plot histogram",
     "text": "Plot histogram\n\nhist1 = plot_histogram(counts)\nhist1",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
   },
   {
-    "objectID": "examples/02_bell_state.html#acknowledgement",
-    "href": "examples/02_bell_state.html#acknowledgement",
-    "title": "Bell State",
+    "objectID": "examples/03_equal_superposition.html#acknowledgement",
+    "href": "examples/03_equal_superposition.html#acknowledgement",
+    "title": "Equal Superposition",
     "section": "Acknowledgement",
     "text": "Acknowledgement\nThis notebook was prepared by:\n\nMårten Skogh\nMartin Ahindura\nAdilet Tuleuov",
     "crumbs": [
       "Examples",
-      "Bell State"
+      "Equal Superposition"
     ]
-  },
-  {
-    "objectID": "developer/system_design/6_automatic_calibration.html",
-    "href": "developer/system_design/6_automatic_calibration.html",
-    "title": "Automatic calibration",
-    "section": "",
-    "text": "TODO\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "developer/system_design/4_dashboard.html",
-    "href": "developer/system_design/4_dashboard.html",
-    "title": "Dashboard",
-    "section": "",
-    "text": "The dashboard is the web client of the Tergite stack: a React single-page app, in the ui/ folder of tergite-frontend, that shows the state of the quantum computers and lets users manage their projects, API tokens, requests and bookings, and superusers the projects, requests, notices and backends.\nIt has no backend of its own. MSS ships its build and serves it at /ui, to which / redirects, and every piece of data comes from MSS over HTTP, signed in with MSS’s auth cookie. The TypeScript types of its API client are generated from MSS’s OpenAPI schema, so a change to MSS’s API that the dashboard does not follow fails its type check.\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "developer/system_design/2_backend.html",
-    "href": "developer/system_design/2_backend.html",
-    "title": "Backend",
-    "section": "",
-    "text": "The Tergite backend, also called the Backend Control Computer (BCC), runs the jobs of one or more quantum devices: real devices through Qblox clusters with quantify, or simulated ones, a simulated chip behind dummy clusters. One backend process tree runs:\nThey share no memory: they meet in an SQL database, SQLite by default, and a storage folder for the job files and results."
-  },
-  {
-    "objectID": "developer/system_design/2_backend.html#flows",
-    "href": "developer/system_design/2_backend.html#flows",
-    "title": "Backend",
-    "section": "Flows",
-    "text": "Flows\n\n\n\nTergite backend flows\n\n\n\nBefore arrival\nThe Tergite SDK is used by the experimentalist to specify the quantum circuits, or the pulses, to run on the quantum computer. It registers the job with the public API, which gets it a job token from the backend, and then uploads the job file, with that token, to the Tergite backend.\n\n\nOn arrival\nThe Tergite backend receives the job as a JSON job file sent to its RESTful API. The file holds the job’s OpenQASM 3 circuits, which may hold OpenPulse cal blocks and defcals for pulse-level jobs, with their shots, meas_level and meas_return.\nThe API stores the job in the SQL database and wakes the device’s heavy worker.\n\n\nWaiting in the database\nThe backend has no queue. A job waits as a row of the database, and the workers decide what runs next by querying the database when they look, with the rules of the device’s bookings in the query. Each stage of a job has a queued step, which a worker claims, and a working step:\n\n\n\n\n\n\n\n\nStage\nWorker\nWhat happens\n\n\n\n\nPreprocessing (PRE_PROC_Q, PRE_PROC_W)\nheavy\nthe circuits are compiled for the device and their duration estimated\n\n\nExecution (EXEC_Q, EXEC_W)\nheavy\nthe job the bookings let run next is run on the control instruments, or the simulated chip\n\n\nPostprocessing (PST_PROC_Q, PST_PROC_W)\nlight\nthe measurements are discriminated into each shot’s bits, and the results sent to the public API\n\n\n\nA heavy worker prefers executing a job to preprocessing one, and preprocessing to recalibrating its device: a recalibration runs only when the device has no job to execute or preprocess.\nA job that fails at any stage, or exceeds its stage’s time limit, is marked failed and the public API is told.\n\n\nAfter execution\nThe workers tell the public API of a job’s results, or of its failure, as they tell it of the device’s properties and calibrations, over a websocket that they sign with the backend’s private key. If the public API cannot be reached, they keep the events and send them, in order, once it can."
-  },
-  {
-    "objectID": "developer/system_design/2_backend.html#special-techniques",
-    "href": "developer/system_design/2_backend.html#special-techniques",
-    "title": "Backend",
-    "section": "Special Techniques",
-    "text": "Special Techniques\n\nCompiling OpenQASM 3\nThe real control devices in current use are produced by Qblox. Simulated devices are simulated chips behind dummy Qblox clusters, so both are compiled the same way.\nThe backend parses each circuit, OpenPulse included, and translates its gates into the device’s native gates. It then compiles them, with the device’s own calibration, into a quantify Schedule for the Qblox clusters. A device that takes pulse-level jobs plays their OpenPulse on the frames it publishes, named after its ports (q12_drive, q12_readout, q12_q13_coupler), within the pulse_limits of its backend config.\n\n\n\nCompiling a job’s OpenQASM 3\n\n\n\n\nRecalibration\nEach device recalibrates with tergite-tuner every BCC_DEFAULT_RECALIBRATION_INTERVAL seconds. The calibration it finds becomes the device’s: the jobs after it are compiled and discriminated with it, and it is sent to the public API.\nThe tergite-backend DESIGN.md describes the backend in detail."
-  },
-  {
-    "objectID": "developer/limitations/5_sdk.html",
-    "href": "developer/limitations/5_sdk.html",
-    "title": "SDK",
-    "section": "",
-    "text": "TODO\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "developer/limitations/3_public_api.html",
-    "href": "developer/limitations/3_public_api.html",
-    "title": "Public API",
-    "section": "",
-    "text": "TODO\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "developer/limitations/1_overview.html",
-    "href": "developer/limitations/1_overview.html",
-    "title": "Overview",
-    "section": "",
-    "text": "TODO\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "LICENSE.html",
-    "href": "LICENSE.html",
-    "title": "Tergite",
-    "section": "",
-    "text": "Apache License\n                       Version 2.0, January 2004\n                    http://www.apache.org/licenses/\nTERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\nDefinitions.\n“License” shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.\n“Licensor” shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.\n“Legal Entity” shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, “control” means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.\n“You” (or “Your”) shall mean an individual or Legal Entity exercising permissions granted by this License.\n“Source” form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.\n“Object” form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.\n“Work” shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).\n“Derivative Works” shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.\n“Contribution” shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, “submitted” means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as “Not a Contribution.”\n“Contributor” shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.\nGrant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.\nGrant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.\nRedistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:\n\nYou must give any other recipients of the Work or Derivative Works a copy of this License; and\nYou must cause any modified files to carry prominent notices stating that You changed the files; and\nYou must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and\nIf the Work includes a “NOTICE” text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.\n\nYou may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.\nSubmission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.\nTrademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.\nDisclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.\nLimitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.\nAccepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.\n\nEND OF TERMS AND CONDITIONS\nAPPENDIX: How to apply the Apache License to your work.\n  To apply the Apache License to your work, attach the following\n  boilerplate notice, with the fields enclosed by brackets \"[]\"\n  replaced with your own identifying information. (Don't include\n  the brackets!)  The text should be enclosed in the appropriate\n  comment syntax for the file format. We also recommend that a\n  file or class name and description of purpose be included on the\n  same \"printed page\" as the copyright notice for easier\n  identification within third-party archives.\nCopyright [yyyy] [name of copyright owner]\nLicensed under the Apache License, Version 2.0 (the “License”); you may not use this file except in compliance with the License. You may obtain a copy of the License at\n   http://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "contributing/guidelines.html",
-    "href": "contributing/guidelines.html",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "This project is currently not accepting pull requests from the general public yet.\nIt is currently being developed by the core developers only.\nWe love your input! We want to make contributing to this project as easy and transparent as possible, whether it’s:\n\nReporting a bug\nDiscussing the current state of the code\nSubmitting a fix\nProposing new features\nBecoming a maintainer\n\n\n\nChalmers Next Labs AB (CNL) manages and maintains this project on behalf of all contributors.\n\n\n\nTergite is developed on a separate version control system and mirrored on GitHub. If you are reading this on GitHub, then you are looking at a mirror.\n\n\n\nSince the GitHub repositories are only mirrors, no GitHub pull requests or GitHub issue/bug reports are looked at. Please get in touch via email quantum-nextlabs@chalmers.se instead.\nTake note that the maintainers may not answer every email.\n\n\n\nPull requests are the best way to propose changes to the codebase (we use GitHub Flow). We actively welcome your pull requests:\n\nClone the repo and create your branch from main.\nIf you’ve added code that should be tested, add tests.\nIf you’ve changed APIs, update the documentation.\nEnsure the test suite passes.\nMake sure your code lints.\nIssue that pull request!\n\n\n\n\nIn short, when you submit code changes, your submissions are understood to be under the same Apache 2.0 License that covers the project. Feel free to contact the maintainers if that’s a concern.\n\n\n\nThis is an example. Here’s another example from Craig Hockenberry.\nGreat Bug Reports tend to have:\n\nA quick summary and/or background\nSteps to reproduce\n\nBe specific!\nGive sample code if you can.\n\nWhat you expected would happen\nWhat actually happens\nNotes (possibly including why you think this might be happening, or stuff you tried that didn’t work)\n\nPeople love thorough bug reports. I’m not even kidding.\n\n\n\nBy contributing, you agree that your contributions will be licensed under its Apache 2.0 License.\n\n\n\nBefore you can submit any code, all contributors must sign a contributor license agreement (CLA). By signing a CLA, you’re attesting that you are the author of the contribution, and that you’re freely contributing it under the terms of the Apache-2.0 license.\n“The individual CLA document is available for review as a PDF.\nPlease note that if your contribution is part of your employment or your contribution is the property of your employer, you will also most likely need to sign a corporate CLA.\nAll signed CLAs are emails to us at quantum-nextlabs@chalmers.se.”\n\n\n\nThis document was adapted from a gist by Brian A. Danielak",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#government-model",
-    "href": "contributing/guidelines.html#government-model",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "Chalmers Next Labs AB (CNL) manages and maintains this project on behalf of all contributors.",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#version-control",
-    "href": "contributing/guidelines.html#version-control",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "Tergite is developed on a separate version control system and mirrored on GitHub. If you are reading this on GitHub, then you are looking at a mirror.",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#contacting-the-tergite-developers",
-    "href": "contributing/guidelines.html#contacting-the-tergite-developers",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "Since the GitHub repositories are only mirrors, no GitHub pull requests or GitHub issue/bug reports are looked at. Please get in touch via email quantum-nextlabs@chalmers.se instead.\nTake note that the maintainers may not answer every email.",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#but-we-use-github-flow-so-all-code-changes-happen-through-pull-requests",
-    "href": "contributing/guidelines.html#but-we-use-github-flow-so-all-code-changes-happen-through-pull-requests",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "Pull requests are the best way to propose changes to the codebase (we use GitHub Flow). We actively welcome your pull requests:\n\nClone the repo and create your branch from main.\nIf you’ve added code that should be tested, add tests.\nIf you’ve changed APIs, update the documentation.\nEnsure the test suite passes.\nMake sure your code lints.\nIssue that pull request!",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#any-contributions-you-make-will-be-under-the-apache-2.0-software-licenses",
-    "href": "contributing/guidelines.html#any-contributions-you-make-will-be-under-the-apache-2.0-software-licenses",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "In short, when you submit code changes, your submissions are understood to be under the same Apache 2.0 License that covers the project. Feel free to contact the maintainers if that’s a concern.",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#write-bug-reports-with-detail-background-and-sample-code",
-    "href": "contributing/guidelines.html#write-bug-reports-with-detail-background-and-sample-code",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "This is an example. Here’s another example from Craig Hockenberry.\nGreat Bug Reports tend to have:\n\nA quick summary and/or background\nSteps to reproduce\n\nBe specific!\nGive sample code if you can.\n\nWhat you expected would happen\nWhat actually happens\nNotes (possibly including why you think this might be happening, or stuff you tried that didn’t work)\n\nPeople love thorough bug reports. I’m not even kidding.",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#license",
-    "href": "contributing/guidelines.html#license",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "By contributing, you agree that your contributions will be licensed under its Apache 2.0 License.",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#contributor-licensing-agreement",
-    "href": "contributing/guidelines.html#contributor-licensing-agreement",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "Before you can submit any code, all contributors must sign a contributor license agreement (CLA). By signing a CLA, you’re attesting that you are the author of the contribution, and that you’re freely contributing it under the terms of the Apache-2.0 license.\n“The individual CLA document is available for review as a PDF.\nPlease note that if your contribution is part of your employment or your contribution is the property of your employer, you will also most likely need to sign a corporate CLA.\nAll signed CLAs are emails to us at quantum-nextlabs@chalmers.se.”",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "contributing/guidelines.html#references",
-    "href": "contributing/guidelines.html#references",
-    "title": "Contributing to tergite",
-    "section": "",
-    "text": "This document was adapted from a gist by Brian A. Danielak",
-    "crumbs": [
-      "Contributing",
-      "Contributing to tergite"
-    ]
-  },
-  {
-    "objectID": "developer/limitations/2_backend.html",
-    "href": "developer/limitations/2_backend.html",
-    "title": "Backend",
-    "section": "",
-    "text": "TODO\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "developer/limitations/4_dashboard.html",
-    "href": "developer/limitations/4_dashboard.html",
-    "title": "Dashboard",
-    "section": "",
-    "text": "TODO\n\n\n\n Back to top"
-  },
-  {
-    "objectID": "developer/system_design/1_overview.html",
-    "href": "developer/system_design/1_overview.html",
-    "title": "Overview",
-    "section": "",
-    "text": "The Tergite stack is composed of three components\n\nbackend\n\nThe operating system of the quantum computer. It runs the jobs of one or more quantum devices, takes bookings for them, switches them on and off, and recalibrates them with tergite-tuner. It communicates with the world via a RESTful API.\n\nfrontend\n\nThe user facing part of the system, one application, the Main Service Server (MSS), comprising:\n\nPublic API\n\n: The RESTful API through which users and the SDK reach the quantum computers. It authenticates users, keeps their projects and jobs and the devices’ calibrations, and gives each job the token with which the SDK uploads it to its backend.\n\ndashboard\n\n: The web-based user interface, which MSS serves at /ui, to take a peek into the quantum computer’s properties and to manage projects, API tokens and bookings.\n\nSDK\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\n\n\n\n\nThe Tergite stack has a number of accessory softwares that are currently not initmately woven into the stack but mught be in future\n\nautomatic calibration\n\nThe Python commandline application (CLI) that is used to automatically tune the quantum computer."
-  },
-  {
-    "objectID": "developer/system_design/1_overview.html#structure",
-    "href": "developer/system_design/1_overview.html#structure",
-    "title": "Overview",
-    "section": "",
-    "text": "The Tergite stack is composed of three components\n\nbackend\n\nThe operating system of the quantum computer. It runs the jobs of one or more quantum devices, takes bookings for them, switches them on and off, and recalibrates them with tergite-tuner. It communicates with the world via a RESTful API.\n\nfrontend\n\nThe user facing part of the system, one application, the Main Service Server (MSS), comprising:\n\nPublic API\n\n: The RESTful API through which users and the SDK reach the quantum computers. It authenticates users, keeps their projects and jobs and the devices’ calibrations, and gives each job the token with which the SDK uploads it to its backend.\n\ndashboard\n\n: The web-based user interface, which MSS serves at /ui, to take a peek into the quantum computer’s properties and to manage projects, API tokens and bookings.\n\nSDK\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\n\n\n\n\nThe Tergite stack has a number of accessory softwares that are currently not initmately woven into the stack but mught be in future\n\nautomatic calibration\n\nThe Python commandline application (CLI) that is used to automatically tune the quantum computer."
-  },
-  {
-    "objectID": "developer/system_design/3_public_api.html",
-    "href": "developer/system_design/3_public_api.html",
-    "title": "Public API",
-    "section": "",
-    "text": "The public API is the Main Service Server (MSS) in tergite-frontend, a FastAPI application backed by MongoDB or PostgreSQL. It owns the users, projects, jobs, the devices’ calibrations and the notices, talks to the backends on its users’ behalf, and serves the dashboard at /ui."
-  },
-  {
-    "objectID": "developer/system_design/3_public_api.html#flows",
-    "href": "developer/system_design/3_public_api.html#flows",
-    "title": "Public API",
-    "section": "Flows",
-    "text": "Flows\n\n\n\nTergite public API flows\n\n\n\nInitializing experiment\nThe Tergite SDK sends a request to the Tergite public API to initialize the experiment for a given backend.\nThe public API creates an empty job with a unique ID and saves it in its database. It asks the backend for a job token, and responds to the SDK with the job ID, the token and the URL of the backend.\n\n\nUpdating experiment results\nThe Tergite SDK uploads the experiment(s), as OpenQASM 3 circuits, with the job token to the Tergite backend. The Tergite backend runs the experiments and sends the results to the Tergite public API over the device’s websocket, /devices/ws/{name}.\nThe public API updates the job in the database with the status of the run and the results, if any, of the experiment(s), and takes the job’s run time off its project’s QPU seconds.\n\n\nRetrieving experiment results\nThe Tergite SDK then requests the Tergite public API for the results. The public API then reads the results from its database and responds to the SDK with them."
-  },
-  {
-    "objectID": "developer/system_design/3_public_api.html#special-techniques",
-    "href": "developer/system_design/3_public_api.html#special-techniques",
-    "title": "Public API",
-    "section": "Special Techniques",
-    "text": "Special Techniques\n\nAuthentication\nUsers log in through OAuth2 or OpenID Connect providers, the [[auth.clients]] of mss-config.toml; there is no password login. A logged-in user holds a JWT, as a cookie in the dashboard or a bearer token, which works on the /auth, /me and /admin endpoints. The SDK uses an app token instead, which a user creates for one of their projects and which works on the resource endpoints such as /jobs.\nThe public API and each backend authenticate each other with RSA key pairs: MSS signs its requests to a backend with its private key, and a backend signs its websocket connection to MSS with its own, which MSS checks with the public_key_path of that backend’s [[backends]] entry. See Authentication.\n\n\nAccounting\nEach project has QPU seconds. A job can only be created with an app token of a project with positive QPU seconds, and the time a job ran is taken off its project’s QPU seconds when its backend reports it. Users ask for more QPU seconds with requests that superusers decide. See Resource Management."
-  },
-  {
-    "objectID": "developer/system_design/5_sdk.html",
-    "href": "developer/system_design/5_sdk.html",
-    "title": "SDK",
-    "section": "",
-    "text": "The Tergite SDK, tergite, is a Qiskit provider for the Tergite quantum computers: a user writes circuits in Qiskit, transpiles them to a device’s backend, runs them there and gets Qiskit’s own Result back.\nThe SDK does not compile pulses. It sends circuits as OpenQASM 3, and each backend compiles them from its own calibration, so the SDK takes from MSS only what the transpiler needs: a device’s qubits, couplings and gates, with their durations and errors. Pulse-level programs are OpenQASM 3 with OpenPulse, written by hand or with oqpy; the backend, not the SDK, checks their pulses against the device’s limits.\nIt asks MSS for the devices, their calibrations, a new job’s ID, upload URL and job token, and the job’s results, using an app token; and it uploads the job file to, or cancels a job on, the device’s backend with the job token. Its models of what MSS and the backend send and accept are generated from their OpenAPI specs.\n\n\n\n Back to top"
   },
   {
     "objectID": "examples/01_hello_tergite.html",
@@ -940,146 +611,365 @@
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html",
-    "href": "examples/03_equal_superposition.html",
-    "title": "Equal Superposition",
+    "objectID": "developer/system_design/5_sdk.html",
+    "href": "developer/system_design/5_sdk.html",
+    "title": "SDK",
     "section": "",
-    "text": "This is a showcase of connecting to tergite via the tergite SDK, running a basic one-qubit circuit to produce the equal superposition state |\\Psi\\rangle = |0\\rangle + |1\\rangle, and retrieving the measurement results.",
+    "text": "The Tergite SDK, tergite, is a Qiskit provider for the Tergite quantum computers: a user writes circuits in Qiskit, transpiles them to a device’s backend, runs them there and gets Qiskit’s own Result back.\nThe SDK does not compile pulses. It sends circuits as OpenQASM 3, and each backend compiles them from its own calibration, so the SDK takes from MSS only what the transpiler needs: a device’s qubits, couplings and gates, with their durations and errors. Pulse-level programs are OpenQASM 3 with OpenPulse, written by hand or with oqpy; the backend, not the SDK, checks their pulses against the device’s limits.\nIt asks MSS for the devices, their calibrations, a new job’s ID, upload URL and job token, and the job’s results, using an app token; and it uploads the job file to, or cancels a job on, the device’s backend with the job token. Its models of what MSS and the backend send and accept are generated from their OpenAPI specs.\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/system_design/3_public_api.html",
+    "href": "developer/system_design/3_public_api.html",
+    "title": "Public API",
+    "section": "",
+    "text": "The public API is the Main Service Server (MSS) in tergite-frontend, a FastAPI application backed by MongoDB or PostgreSQL. It owns the users, projects, jobs, the devices’ calibrations and the notices, talks to the backends on its users’ behalf, and serves the dashboard at /ui."
+  },
+  {
+    "objectID": "developer/system_design/3_public_api.html#flows",
+    "href": "developer/system_design/3_public_api.html#flows",
+    "title": "Public API",
+    "section": "Flows",
+    "text": "Flows\n\n\n\nTergite public API flows\n\n\n\nInitializing experiment\nThe Tergite SDK sends a request to the Tergite public API to initialize the experiment for a given backend.\nThe public API creates an empty job with a unique ID and saves it in its database. It asks the backend for a job token, and responds to the SDK with the job ID, the token and the URL of the backend.\n\n\nUpdating experiment results\nThe Tergite SDK uploads the experiment(s), as OpenQASM 3 circuits, with the job token to the Tergite backend. The Tergite backend runs the experiments and sends the results to the Tergite public API over the device’s websocket, /devices/ws/{name}.\nThe public API updates the job in the database with the status of the run and the results, if any, of the experiment(s), and takes the job’s run time off its project’s QPU seconds.\n\n\nRetrieving experiment results\nThe Tergite SDK then requests the Tergite public API for the results. The public API then reads the results from its database and responds to the SDK with them."
+  },
+  {
+    "objectID": "developer/system_design/3_public_api.html#special-techniques",
+    "href": "developer/system_design/3_public_api.html#special-techniques",
+    "title": "Public API",
+    "section": "Special Techniques",
+    "text": "Special Techniques\n\nAuthentication\nUsers log in through OAuth2 or OpenID Connect providers, the [[auth.clients]] of mss-config.toml; there is no password login. A logged-in user holds a JWT, as a cookie in the dashboard or a bearer token, which works on the /auth, /me and /admin endpoints. The SDK uses an app token instead, which a user creates for one of their projects and which works on the resource endpoints such as /jobs.\nThe public API and each backend authenticate each other with RSA key pairs: MSS signs its requests to a backend with its private key, and a backend signs its websocket connection to MSS with its own, which MSS checks with the public_key_path of that backend’s [[backends]] entry. See Authentication.\n\n\nAccounting\nEach project has QPU seconds. A job can only be created with an app token of a project with positive QPU seconds, and the time a job ran is taken off its project’s QPU seconds when its backend reports it. Users ask for more QPU seconds with requests that superusers decide. See Resource Management."
+  },
+  {
+    "objectID": "developer/system_design/1_overview.html",
+    "href": "developer/system_design/1_overview.html",
+    "title": "Overview",
+    "section": "",
+    "text": "The Tergite stack is composed of three components\n\nbackend\n\nThe operating system of the quantum computer. It runs the jobs of one or more quantum devices, takes bookings for them, switches them on and off, and recalibrates them with tergite-tuner. It communicates with the world via a RESTful API.\n\nfrontend\n\nThe user facing part of the system, one application, the Main Service Server (MSS), comprising:\n\nPublic API\n\n: The RESTful API through which users and the SDK reach the quantum computers. It authenticates users, keeps their projects and jobs and the devices’ calibrations, and gives each job the token with which the SDK uploads it to its backend.\n\ndashboard\n\n: The web-based user interface, which MSS serves at /ui, to take a peek into the quantum computer’s properties and to manage projects, API tokens and bookings.\n\nSDK\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\n\n\n\n\nThe Tergite stack has a number of accessory softwares that are currently not initmately woven into the stack but mught be in future\n\nautomatic calibration\n\nThe Python commandline application (CLI) that is used to automatically tune the quantum computer."
+  },
+  {
+    "objectID": "developer/system_design/1_overview.html#structure",
+    "href": "developer/system_design/1_overview.html#structure",
+    "title": "Overview",
+    "section": "",
+    "text": "The Tergite stack is composed of three components\n\nbackend\n\nThe operating system of the quantum computer. It runs the jobs of one or more quantum devices, takes bookings for them, switches them on and off, and recalibrates them with tergite-tuner. It communicates with the world via a RESTful API.\n\nfrontend\n\nThe user facing part of the system, one application, the Main Service Server (MSS), comprising:\n\nPublic API\n\n: The RESTful API through which users and the SDK reach the quantum computers. It authenticates users, keeps their projects and jobs and the devices’ calibrations, and gives each job the token with which the SDK uploads it to its backend.\n\ndashboard\n\n: The web-based user interface, which MSS serves at /ui, to take a peek into the quantum computer’s properties and to manage projects, API tokens and bookings.\n\nSDK\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\n\n\n\n\nThe Tergite stack has a number of accessory softwares that are currently not initmately woven into the stack but mught be in future\n\nautomatic calibration\n\nThe Python commandline application (CLI) that is used to automatically tune the quantum computer."
+  },
+  {
+    "objectID": "developer/limitations/4_dashboard.html",
+    "href": "developer/limitations/4_dashboard.html",
+    "title": "Dashboard",
+    "section": "",
+    "text": "TODO\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/limitations/2_backend.html",
+    "href": "developer/limitations/2_backend.html",
+    "title": "Backend",
+    "section": "",
+    "text": "TODO\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "contributing/guidelines.html",
+    "href": "contributing/guidelines.html",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "This project is currently not accepting pull requests from the general public yet.\nIt is currently being developed by the core developers only.\nWe love your input! We want to make contributing to this project as easy and transparent as possible, whether it’s:\n\nReporting a bug\nDiscussing the current state of the code\nSubmitting a fix\nProposing new features\nBecoming a maintainer\n\n\n\nChalmers Next Labs AB (CNL) manages and maintains this project on behalf of all contributors.\n\n\n\nTergite is developed on a separate version control system and mirrored on GitHub. If you are reading this on GitHub, then you are looking at a mirror.\n\n\n\nSince the GitHub repositories are only mirrors, no GitHub pull requests or GitHub issue/bug reports are looked at. Please get in touch via email quantum-nextlabs@chalmers.se instead.\nTake note that the maintainers may not answer every email.\n\n\n\nPull requests are the best way to propose changes to the codebase (we use GitHub Flow). We actively welcome your pull requests:\n\nClone the repo and create your branch from main.\nIf you’ve added code that should be tested, add tests.\nIf you’ve changed APIs, update the documentation.\nEnsure the test suite passes.\nMake sure your code lints.\nIssue that pull request!\n\n\n\n\nIn short, when you submit code changes, your submissions are understood to be under the same Apache 2.0 License that covers the project. Feel free to contact the maintainers if that’s a concern.\n\n\n\nThis is an example. Here’s another example from Craig Hockenberry.\nGreat Bug Reports tend to have:\n\nA quick summary and/or background\nSteps to reproduce\n\nBe specific!\nGive sample code if you can.\n\nWhat you expected would happen\nWhat actually happens\nNotes (possibly including why you think this might be happening, or stuff you tried that didn’t work)\n\nPeople love thorough bug reports. I’m not even kidding.\n\n\n\nBy contributing, you agree that your contributions will be licensed under its Apache 2.0 License.\n\n\n\nBefore you can submit any code, all contributors must sign a contributor license agreement (CLA). By signing a CLA, you’re attesting that you are the author of the contribution, and that you’re freely contributing it under the terms of the Apache-2.0 license.\n“The individual CLA document is available for review as a PDF.\nPlease note that if your contribution is part of your employment or your contribution is the property of your employer, you will also most likely need to sign a corporate CLA.\nAll signed CLAs are emails to us at quantum-nextlabs@chalmers.se.”\n\n\n\nThis document was adapted from a gist by Brian A. Danielak",
     "crumbs": [
-      "Examples",
-      "Equal Superposition"
+      "Contributing",
+      "Contributing to tergite"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#install-dependencies",
-    "href": "examples/03_equal_superposition.html#install-dependencies",
-    "title": "Equal Superposition",
+    "objectID": "contributing/guidelines.html#government-model",
+    "href": "contributing/guidelines.html#government-model",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "Chalmers Next Labs AB (CNL) manages and maintains this project on behalf of all contributors.",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#version-control",
+    "href": "contributing/guidelines.html#version-control",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "Tergite is developed on a separate version control system and mirrored on GitHub. If you are reading this on GitHub, then you are looking at a mirror.",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#contacting-the-tergite-developers",
+    "href": "contributing/guidelines.html#contacting-the-tergite-developers",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "Since the GitHub repositories are only mirrors, no GitHub pull requests or GitHub issue/bug reports are looked at. Please get in touch via email quantum-nextlabs@chalmers.se instead.\nTake note that the maintainers may not answer every email.",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#but-we-use-github-flow-so-all-code-changes-happen-through-pull-requests",
+    "href": "contributing/guidelines.html#but-we-use-github-flow-so-all-code-changes-happen-through-pull-requests",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "Pull requests are the best way to propose changes to the codebase (we use GitHub Flow). We actively welcome your pull requests:\n\nClone the repo and create your branch from main.\nIf you’ve added code that should be tested, add tests.\nIf you’ve changed APIs, update the documentation.\nEnsure the test suite passes.\nMake sure your code lints.\nIssue that pull request!",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#any-contributions-you-make-will-be-under-the-apache-2.0-software-licenses",
+    "href": "contributing/guidelines.html#any-contributions-you-make-will-be-under-the-apache-2.0-software-licenses",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "In short, when you submit code changes, your submissions are understood to be under the same Apache 2.0 License that covers the project. Feel free to contact the maintainers if that’s a concern.",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#write-bug-reports-with-detail-background-and-sample-code",
+    "href": "contributing/guidelines.html#write-bug-reports-with-detail-background-and-sample-code",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "This is an example. Here’s another example from Craig Hockenberry.\nGreat Bug Reports tend to have:\n\nA quick summary and/or background\nSteps to reproduce\n\nBe specific!\nGive sample code if you can.\n\nWhat you expected would happen\nWhat actually happens\nNotes (possibly including why you think this might be happening, or stuff you tried that didn’t work)\n\nPeople love thorough bug reports. I’m not even kidding.",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#license",
+    "href": "contributing/guidelines.html#license",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "By contributing, you agree that your contributions will be licensed under its Apache 2.0 License.",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#contributor-licensing-agreement",
+    "href": "contributing/guidelines.html#contributor-licensing-agreement",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "Before you can submit any code, all contributors must sign a contributor license agreement (CLA). By signing a CLA, you’re attesting that you are the author of the contribution, and that you’re freely contributing it under the terms of the Apache-2.0 license.\n“The individual CLA document is available for review as a PDF.\nPlease note that if your contribution is part of your employment or your contribution is the property of your employer, you will also most likely need to sign a corporate CLA.\nAll signed CLAs are emails to us at quantum-nextlabs@chalmers.se.”",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "contributing/guidelines.html#references",
+    "href": "contributing/guidelines.html#references",
+    "title": "Contributing to tergite",
+    "section": "",
+    "text": "This document was adapted from a gist by Brian A. Danielak",
+    "crumbs": [
+      "Contributing",
+      "Contributing to tergite"
+    ]
+  },
+  {
+    "objectID": "LICENSE.html",
+    "href": "LICENSE.html",
+    "title": "Tergite",
+    "section": "",
+    "text": "Apache License\n                       Version 2.0, January 2004\n                    http://www.apache.org/licenses/\nTERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\nDefinitions.\n“License” shall mean the terms and conditions for use, reproduction, and distribution as defined by Sections 1 through 9 of this document.\n“Licensor” shall mean the copyright owner or entity authorized by the copyright owner that is granting the License.\n“Legal Entity” shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, “control” means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.\n“You” (or “Your”) shall mean an individual or Legal Entity exercising permissions granted by this License.\n“Source” form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.\n“Object” form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.\n“Work” shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work (an example is provided in the Appendix below).\n“Derivative Works” shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.\n“Contribution” shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, “submitted” means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as “Not a Contribution.”\n“Contributor” shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.\nGrant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.\nGrant of Patent License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.\nRedistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:\n\nYou must give any other recipients of the Work or Derivative Works a copy of this License; and\nYou must cause any modified files to carry prominent notices stating that You changed the files; and\nYou must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and\nIf the Work includes a “NOTICE” text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.\n\nYou may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.\nSubmission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.\nTrademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except as required for reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.\nDisclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.\nLimitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.\nAccepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.\n\nEND OF TERMS AND CONDITIONS\nAPPENDIX: How to apply the Apache License to your work.\n  To apply the Apache License to your work, attach the following\n  boilerplate notice, with the fields enclosed by brackets \"[]\"\n  replaced with your own identifying information. (Don't include\n  the brackets!)  The text should be enclosed in the appropriate\n  comment syntax for the file format. We also recommend that a\n  file or class name and description of purpose be included on the\n  same \"printed page\" as the copyright notice for easier\n  identification within third-party archives.\nCopyright [yyyy] [name of copyright owner]\nLicensed under the Apache License, Version 2.0 (the “License”); you may not use this file except in compliance with the License. You may obtain a copy of the License at\n   http://www.apache.org/licenses/LICENSE-2.0\nUnless required by applicable law or agreed to in writing, software distributed under the License is distributed on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language governing permissions and limitations under the License.\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/limitations/1_overview.html",
+    "href": "developer/limitations/1_overview.html",
+    "title": "Overview",
+    "section": "",
+    "text": "TODO\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/limitations/3_public_api.html",
+    "href": "developer/limitations/3_public_api.html",
+    "title": "Public API",
+    "section": "",
+    "text": "TODO\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/limitations/5_sdk.html",
+    "href": "developer/limitations/5_sdk.html",
+    "title": "SDK",
+    "section": "",
+    "text": "TODO\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/system_design/2_backend.html",
+    "href": "developer/system_design/2_backend.html",
+    "title": "Backend",
+    "section": "",
+    "text": "The Tergite backend, also called the Backend Control Computer (BCC), runs the jobs of one or more quantum devices: real devices through Qblox clusters with quantify, or simulated ones, a simulated chip behind dummy clusters. One backend process tree runs:\nThey share no memory: they meet in an SQL database, SQLite by default, and a storage folder for the job files and results."
+  },
+  {
+    "objectID": "developer/system_design/2_backend.html#flows",
+    "href": "developer/system_design/2_backend.html#flows",
+    "title": "Backend",
+    "section": "Flows",
+    "text": "Flows\n\n\n\nTergite backend flows\n\n\n\nBefore arrival\nThe Tergite SDK is used by the experimentalist to specify the quantum circuits, or the pulses, to run on the quantum computer. It registers the job with the public API, which gets it a job token from the backend, and then uploads the job file, with that token, to the Tergite backend.\n\n\nOn arrival\nThe Tergite backend receives the job as a JSON job file sent to its RESTful API. The file holds the job’s OpenQASM 3 circuits, which may hold OpenPulse cal blocks and defcals for pulse-level jobs, with their shots, meas_level and meas_return.\nThe API stores the job in the SQL database and wakes the device’s heavy worker.\n\n\nWaiting in the database\nThe backend has no queue. A job waits as a row of the database, and the workers decide what runs next by querying the database when they look, with the rules of the device’s bookings in the query. Each stage of a job has a queued step, which a worker claims, and a working step:\n\n\n\n\n\n\n\n\nStage\nWorker\nWhat happens\n\n\n\n\nPreprocessing (PRE_PROC_Q, PRE_PROC_W)\nheavy\nthe circuits are compiled for the device and their duration estimated\n\n\nExecution (EXEC_Q, EXEC_W)\nheavy\nthe job the bookings let run next is run on the control instruments, or the simulated chip\n\n\nPostprocessing (PST_PROC_Q, PST_PROC_W)\nlight\nthe measurements are discriminated into each shot’s bits, and the results sent to the public API\n\n\n\nA heavy worker prefers executing a job to preprocessing one, and preprocessing to recalibrating its device: a recalibration runs only when the device has no job to execute or preprocess.\nA job that fails at any stage, or exceeds its stage’s time limit, is marked failed and the public API is told.\n\n\nAfter execution\nThe workers tell the public API of a job’s results, or of its failure, as they tell it of the device’s properties and calibrations, over a websocket that they sign with the backend’s private key. If the public API cannot be reached, they keep the events and send them, in order, once it can."
+  },
+  {
+    "objectID": "developer/system_design/2_backend.html#special-techniques",
+    "href": "developer/system_design/2_backend.html#special-techniques",
+    "title": "Backend",
+    "section": "Special Techniques",
+    "text": "Special Techniques\n\nCompiling OpenQASM 3\nThe real control devices in current use are produced by Qblox. Simulated devices are simulated chips behind dummy Qblox clusters, so both are compiled the same way.\nThe backend parses each circuit, OpenPulse included, and translates its gates into the device’s native gates. It then compiles them, with the device’s own calibration, into a quantify Schedule for the Qblox clusters. A device that takes pulse-level jobs plays their OpenPulse on the frames it publishes, named after its ports (q12_drive, q12_readout, q12_q13_coupler), within the pulse_limits of its backend config.\n\n\n\nCompiling a job’s OpenQASM 3\n\n\n\n\nRecalibration\nEach device recalibrates with tergite-tuner every BCC_DEFAULT_RECALIBRATION_INTERVAL seconds. The calibration it finds becomes the device’s: the jobs after it are compiled and discriminated with it, and it is sent to the public API.\nThe tergite-backend DESIGN.md describes the backend in detail."
+  },
+  {
+    "objectID": "developer/system_design/4_dashboard.html",
+    "href": "developer/system_design/4_dashboard.html",
+    "title": "Dashboard",
+    "section": "",
+    "text": "The dashboard is the web client of the Tergite stack: a React single-page app, in the ui/ folder of tergite-frontend, that shows the state of the quantum computers and lets users manage their projects, API tokens, requests and bookings, and superusers the projects, requests, notices and backends.\nIt has no backend of its own. MSS ships its build and serves it at /ui, to which / redirects, and every piece of data comes from MSS over HTTP, signed in with MSS’s auth cookie. The TypeScript types of its API client are generated from MSS’s OpenAPI schema, so a change to MSS’s API that the dashboard does not follow fails its type check.\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "developer/system_design/6_automatic_calibration.html",
+    "href": "developer/system_design/6_automatic_calibration.html",
+    "title": "Automatic calibration",
+    "section": "",
+    "text": "TODO\n\n\n\n Back to top"
+  },
+  {
+    "objectID": "examples/02_bell_state.html",
+    "href": "examples/02_bell_state.html",
+    "title": "Bell State",
+    "section": "",
+    "text": "This is a showcase of connecting to tergite via the tergite SDK, running a basic two-qubit circuit to generate the bell state |\\Psi\\rangle = |00\\rangle + |11\\rangle, and retrieving the measurement results.",
+    "crumbs": [
+      "Examples",
+      "Bell State"
+    ]
+  },
+  {
+    "objectID": "examples/02_bell_state.html#install-dependencies",
+    "href": "examples/02_bell_state.html#install-dependencies",
+    "title": "Bell State",
     "section": "Install dependencies",
     "text": "Install dependencies\nThis example depends on:\n\nqiskit\ntergite\n\nInstall these dependencies\n\n%pip install qiskit\n%pip install tergite",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#import-the-basic-dependencies",
-    "href": "examples/03_equal_superposition.html#import-the-basic-dependencies",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#import-the-basic-dependencies",
+    "href": "examples/02_bell_state.html#import-the-basic-dependencies",
+    "title": "Bell State",
     "section": "Import the basic dependencies",
     "text": "Import the basic dependencies\n\nimport qiskit.circuit as circuit\nimport qiskit.compiler as compiler\nfrom qiskit.visualization import plot_histogram\n\nfrom tergite import Job, Tergite",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#configure-session",
-    "href": "examples/03_equal_superposition.html#configure-session",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#configure-session",
+    "href": "examples/02_bell_state.html#configure-session",
+    "title": "Bell State",
     "section": "Configure Session",
     "text": "Configure Session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 300",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#get-the-tergite-backend",
-    "href": "examples/03_equal_superposition.html#get-the-tergite-backend",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#get-the-tergite-backend",
+    "href": "examples/02_bell_state.html#get-the-tergite-backend",
+    "title": "Bell State",
     "section": "Get the Tergite Backend",
     "text": "Get the Tergite Backend\nThe backend object can now be obtained. A detailed list of the backend properties — such as the available gate set, coupling map and number of qubits — is availablde by printing the backend object.\n\n# create a provider\n# provider account creation can be skipped in case you already saved\n# your provider account to the `~/.qiskit/tergiterc` file.\n# See below how that is done.\nprovider = Tergite.use_provider_account(service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN)\n# to save this account to the `~/.qiskit/tergiterc` file, add the `save=True`\n# provider = Tergite.use_provider_account(service_name=SERVICE_NAME, url=API_URL, token=API_TOKEN, save=True)\n\n# Get the Tergite backend in case you skipped provider account creation\n# provider = Tergite.get_provider(service_name=SERVICE_NAME)\nbackend = provider.get_backend(BACKEND_NAME)\nbackend.set_options(shots=1024)\nbackend",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#create-the-qiskit-circuit",
-    "href": "examples/03_equal_superposition.html#create-the-qiskit-circuit",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#create-the-qiskit-circuit",
+    "href": "examples/02_bell_state.html#create-the-qiskit-circuit",
+    "title": "Bell State",
     "section": "Create the Qiskit Circuit",
-    "text": "Create the Qiskit Circuit\nTo test our connection, we will implement a short test circuit. The circuit we will run produces the equal superposition state |\\Psi\\rangle = |0\\rangle + |1\\rangle.\n\nqc = circuit.QuantumCircuit(1, 1)\nqc.h(0)\n\nWe can visualize and verify our circuit with Qiskit’s built in draw() method. The output format of qc.draw() can be changed, see https://docs.quantum.ibm.com/build/circuit-visualization. Note the added measurement and corresponding classical bit register meas_0.\n\nqc.draw()\n\nTo measure the prepared Bell state we add explicit measurements to all qubits using qc.measure_all(). This will perform a meaurement in the so-called computational basis, \\langle q|Z|q\\rangle, mapping the eigenvalues \\{-1,1\\} to the classical binary values \\{0,1\\}. Drawing the final circuit shows the additional measurement operations and the classical bit register meas.\n\nqc.measure(0, 0)\nqc.draw()",
+    "text": "Create the Qiskit Circuit\nTo test our connection, we will implement a short test circuit. The circuit we will run produces the Bell state |\\Psi\\rangle = |00\\rangle + |11\\rangle.\n\nqc = circuit.QuantumCircuit(2, 2)\nqc.h(0)\nqc.cx(0,1)\n\nWe can visualize and verify our circuit with Qiskit’s built in draw() method. The output format of qc.draw() can be changed, see https://docs.quantum.ibm.com/build/circuit-visualization. Note the two added measurements and corresponding classical bit registers meas_0 and meas_1.\n\nqc.draw()\n\nTo measure the prepared Bell state we add explicit measurements to all qubits using qc.measure_all(). This will perform a meaurement in the so-called computational basis, \\langle q_n|Z|q_n\\rangle, mapping the eigenvalues \\{-1,1\\} to the classical binary values \\{0,1\\}. Drawing the final circuit shows the additional measurement operations and the classical bit register meas_0 and meas_1.\n\nqc.measure(0, 0)\nqc.measure(1, 1)\nqc.draw()",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#compile-circuit",
-    "href": "examples/03_equal_superposition.html#compile-circuit",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#compile-circuit",
+    "href": "examples/02_bell_state.html#compile-circuit",
+    "title": "Bell State",
     "section": "Compile Circuit",
     "text": "Compile Circuit\nIn order to execute the circuit on physical hardware, the circuit needs to be compiled (or transpiled) to the target architecture. At the least, transpilation accounts for the QPU’s native gate set and the qubit connectivity on the QPU. Many transpilers also offer some level of optimization, reducing the circuit size.\n\ntc = compiler.transpile(qc, backend=backend, optimization_level=0)\ntc.draw()",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#run-the-circuit",
-    "href": "examples/03_equal_superposition.html#run-the-circuit",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#run-the-circuit",
+    "href": "examples/02_bell_state.html#run-the-circuit",
+    "title": "Bell State",
     "section": "Run the Circuit",
     "text": "Run the Circuit\nOnce the cicruit has been compiled to the native gate set and connectivity, we use it to submit a job to the backend.\n\njob: Job = backend.run(tc, meas_level=2, meas_return=\"single\")\njob.wait_for_final_state(timeout=POLL_TIMEOUT)",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#see-the-results",
-    "href": "examples/03_equal_superposition.html#see-the-results",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#see-the-results",
+    "href": "examples/02_bell_state.html#see-the-results",
+    "title": "Bell State",
     "section": "See the Results",
     "text": "See the Results\nWhen the job has been submitted, we will need to wait potential queue time and time required to execute the job.\n\nresult = job.result()\ncounts = result.get_counts()\ncounts",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#plot-histogram",
-    "href": "examples/03_equal_superposition.html#plot-histogram",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#plot-histogram",
+    "href": "examples/02_bell_state.html#plot-histogram",
+    "title": "Bell State",
     "section": "Plot histogram",
     "text": "Plot histogram\n\nhist1 = plot_histogram(counts)\nhist1",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "examples/03_equal_superposition.html#acknowledgement",
-    "href": "examples/03_equal_superposition.html#acknowledgement",
-    "title": "Equal Superposition",
+    "objectID": "examples/02_bell_state.html#acknowledgement",
+    "href": "examples/02_bell_state.html#acknowledgement",
+    "title": "Bell State",
     "section": "Acknowledgement",
     "text": "Acknowledgement\nThis notebook was prepared by:\n\nMårten Skogh\nMartin Ahindura\nAdilet Tuleuov",
     "crumbs": [
       "Examples",
-      "Equal Superposition"
+      "Bell State"
     ]
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Tergite",
+    "objectID": "examples/04_load_and_run_vqe.html",
+    "href": "examples/04_load_and_run_vqe.html",
+    "title": "Mitigating old Variational Quantum Eigensolver results",
     "section": "",
-    "text": "Quick Start\n  \n  \n    \n     GitHub\n  \n  \n    \n     Why Tergite?"
-  },
-  {
-    "objectID": "index.html#structure",
-    "href": "index.html#structure",
-    "title": "Tergite",
-    "section": "Structure",
-    "text": "Structure\n\n\nComponents\nThe Tergite stack is composed of four components\n\ntergite-backend\n\nThe operating system of the quantum computer. It communicates with the world via a RESTful API.\n\ntergite-frontend\n\nThe server that gives remote access to any tergite-backend instance. It communicates with the world via a RESTful API.\n\nTergite SDK (or just tergite)\n\nThe Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.\n\ntergite-tuner\n\nThe Python library the backend recalibrates the quantum computer with.\n\n\n\n\nLanguage of Communication\nWe use OpenQASM 3 to pass quantum computer instructions from the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in OpenPulse within the OpenQASM 3 programs."
-  },
-  {
-    "objectID": "index.html#development",
-    "href": "index.html#development",
-    "title": "Tergite",
-    "section": "Development",
-    "text": "Development\nThis project is developed by a core group of collaborators. Chalmers Next Labs AB (CNL) takes on the role of managing and maintaining this project.\n\nContributors\nWe are grateful for the wonderful contributions from:\n\nChalmers Next Labs AB - WACQT Quantum Technology Testbed\nChalmers University of Technology - Microtechnology and Nanoscience department\n\n\n\n\n \n\n\n \n\n\n\n\n\nSponsors\n\nKnut and Alice Wallenburg Foundation under the Wallenberg Center for Quantum Technology (WAQCT) project at Chalmers University of Technology\nNordic e-Infrastructure Collaboration (NeIC) and NordForsk under the NordIQuEst project\nEuropean Union’s Horizon Europe under the OpenSuperQ project\nEuropean Union’s Horizon Europe under the OpenSuperQPlus project"
+    "text": "In this example, we load a pre-trained VQE, connect to the WACQT device, and demonstrate how computing an updated noise map allows us to obtain a good energy approximation even after a significant time has elapsed since our original VQE training. Below, we introduce the basic concepts before diving into the code.\n\n1. VQE in a nutshell\nBefore starting with our exercise, let us introduce the basic idea of Variational Quantum Eigensolvers, or VQEs.\nA VQE is a well-known algorithm in which we construct a parametric quantum circuit capable of approximating the ground state of a given Hamiltonian.\n\n\n\nVQE diagram\n\n\nThe required ingredients are\n\na parametric quantum circuit U_{\\theta}, which depends indeed on some parameters \\theta;\na target Hamiltonian H of which we want to reconstruct the ground state;\n\nLet’s start by defining these two components using Qiskit’s interface.\n\n# We need to import Qiskit's primitives to define our quantum circuit\nfrom qiskit.circuit import QuantumCircuit, Parameter\n\n# Let's define our quantum circuit as parametric\n# This allows us to update the angles later\ntheta0 = Parameter('theta0')\ntheta1 = Parameter('theta1')\n\nvqe_circuit = QuantumCircuit(2, 2)    # 2 qubits, 2 classical bits\nvqe_circuit.ry(theta0, 0)\nvqe_circuit.ry(theta1, 1)\nvqe_circuit.cz(0, 1)\nvqe_circuit.measure([0, 1], [0, 1])  # Explicit measurement\n\nvqe_circuit.draw()\n\n     ┌────────────┐   ┌─┐   \nq_0: ┤ Ry(theta0) ├─■─┤M├───\n     ├────────────┤ │ └╥┘┌─┐\nq_1: ┤ Ry(theta1) ├─■──╫─┤M├\n     └────────────┘    ║ └╥┘\nc: 2/══════════════════╩══╩═\n                       0  1 \n\n\n\n# We will be measuring the expectation value of Z1 + Z2\n# We can reconstruct this expectation value from the counts of the measurement results\ndef cost_function(circuit_result: dict) -&gt; float:\n    \"\"\"Takes the result of a quantum circuit and return the expectation value of Z1 + Z2\"\"\"\n    energy = 0\n    for bitstring, count in circuit_result.items():\n        # Bitstrings are indexed from right to left (MSB first)\n        # bitstring[-1] is the rightmost bit (qubit 0 / classical bit 0)\n        # bitstring[-2] is the second from right (qubit 1 / classical bit 1)\n        z1 = 1 if bitstring[-1] == '0' else -1\n        z2 = 1 if bitstring[-2] == '0' else -1\n        energy += (z1 + z2) * count\n    return energy / sum(circuit_result.values())\n\n\nThe training of a VQE\nHow do we train the VQE? As shown in the image above, we optimize a cost function that evaluates how well our parametric model performs a given task. In our case, the cost function is:  C = \\langle 0 | U^{\\dagger}_{\\theta} H U{\\theta} | 0 \\rangle  We minimize this function to find optimal parameters that reduce the energy of the given Hamiltonian.\nThis optimization can be performed using any chosen optimizer. An optimizer is an algorithm that, given an initial set of parameters \\theta^0, finds an (ideally) optimal set of parameters \\theta^*.\nA simple and practical choice is to employ gradient-based optimizers from classical machine learning. As shown in the figure, we compute the cost function’s gradient and take steps toward the minima of the cost landscape. This iterative process eventually converges to a good local minimum.\n\n\nThe training from several days ago\nNow consider a VQE training we performed several days ago. While we won’t delve into the training details here, you can see the output in the following GIF.\n\n\n\nVQE training\n\n\nThe training GIF displays two curves: raw results and mitigated ones. Error mitigation is a critical component of practical quantum computing since real quantum devices are inherently noisy—we cannot implement ideal theoretical operations exactly, only approximations with some error.\nTo address this limitation, we employ error mitigation strategies. One widely-used approach in near-term quantum applications is Quantum Error Mitigation.\n\n\nError mitigation in a few lines\nError mitigation encompasses a broad set of algorithms and methods that take noisy results from quantum hardware and post-process them into more reliable outputs. Rather than completely correcting errors, these techniques provide sufficient improvement to extract usable results from noisy devices. A particularly powerful family of error mitigation techniques is data-driven error mitigation.\n\n\n\nMitigation\n\n\nAmong the most effective data-driven approaches is Clifford Data Regression (CDR). CDR works by building a regression model that relates noisy results to classically-simulable Clifford circuits. This is done starting from a simple concept: we take a family of circuits which are similar in size to the original circuit we want to mitigate (same depth, same number of gates). We will call these circuits training circuits.\nFor a target circuit that produces noisy expectation value \\langle O \\rangle_{\\text{noisy}}, we collect results from the training circuits (high branch in the figure above):\n\\langle O \\rangle_{\\text{noisy}} = a \\cdot \\langle O \\rangle_{\\text{Clifford}} + b\nwhere a and b are regression coefficients learned from data. By fitting this linear relationship, we can extrapolate the ideal noiseless result (low branch in the figure above):\n\\langle O \\rangle_{\\text{ideal}} \\approx a^{-1}(\\langle O \\rangle_{\\text{noisy}} - b)\nThis approach effectively mitigates errors by leveraging the fact that Clifford circuits can be efficiently simulated classically, allowing us to learn how noise corrupts quantum results.\n\n\n\n3. Retrieving today’s noise map using Clifford Data Regression\nWe need to keep in mind that a noise map computed in the past may not be reliable today. In fact, the status of the device can change over time, due to many factors. So, we will recompute the noise map which is representing the noise affecting the target qubits today.\n\nfrom tergite import Tergite\nimport logging\nimport warnings\n\n# Suppressing some warnings for cleaner output\nwarnings.filterwarnings('ignore')\nlogging.getLogger('stevedore').setLevel(logging.CRITICAL)\nlogging.getLogger('qiskit').setLevel(logging.CRITICAL)\n\n# We need to connect to the WACQT system \nAPI_URL      = \"https://api.qpu.wacqt.se/\"\nAPI_TOKEN    = \"paste_your_api_token_here\"\nBACKEND_NAME = \"wacqt-25\"\nSERVICE_NAME = \"local\"\nPOLL_TIMEOUT = 600\n\n# Constructing the backend using Tergite\nprovider = Tergite.use_provider_account(\n    service_name=SERVICE_NAME,\n    url=API_URL,\n    token=API_TOKEN\n)\nbackend = provider.get_backend(BACKEND_NAME)\nbackend.set_options(shots=1024)\n\nThen, we need two functions: 1. one which executes our quantum circuit and retrieve the results; 2. one which perform the Clifford Data Regression logic.\n\nimport numpy as np\nimport qiskit.compiler as compiler \n\n\ndef run_vqe_circuit(vqe_circuit, backend, shots=1024):\n    \"\"\"Run a quantum circuit and return the energy expectation value using the cost_function\"\"\"\n\n    # We need to transpile the circuit for the specific backend before running it\n    # This will re-write the circuit in terms of native gates of our device and optimize it for better performance\n    t_qc = compiler.transpile(vqe_circuit, backend=backend, optimization_level=0)\n\n    # Set shots on the backend\n    backend.set_options(shots=shots)\n    \n    # Check if this is a hardware backend (has meas_map) or simulator\n    try:\n        # Try to access meas_map - hardware backends have this, simulators don't\n        _ = backend.meas_map\n        is_hardware = True\n    except (NotImplementedError, AttributeError):\n        is_hardware = False\n    \n    if is_hardware:\n        # For Tergite hardware, we need to convert to pulse schedules\n        schedules = compiler.schedule(t_qc, backend=backend)\n        job = backend.run([schedules], meas_level=2, meas_return=\"single\")\n    else:\n        # For simulators, just run the circuit directly\n        job = backend.run(t_qc)\n    \n    # Wait for job completion if it's an async backend\n    if hasattr(job, 'wait_for_final_state'):\n        job.wait_for_final_state(timeout=600)\n    \n    result = job.result()\n    counts = result.get_counts()\n\n    if isinstance(counts, list):\n        counts = counts[0]\n    \n    # Use the predefined cost_function for consistency\n    energy = cost_function(counts)\n    return energy\n\ndef calibrate_cdr_simple(\n        reference_circuit, \n        backend_noisy,\n        backend_exact=None, \n        n_training_samples=5,\n        shots=1024\n    ):\n    \"\"\"\n    Calibrate Clifford Data Regression coefficients.\n    \n    Args:\n        reference_circuit: Parametric QuantumCircuit with unbound parameters\n        backend_noisy: Noisy backend (simulator or hardware)\n        backend_exact: Exact backend (simulator). If None, uses AerSimulator()\n        n_training_samples: Number of training samples to collect\n        shots: Number of shots per measurement\n    \n    Returns:\n        (a, b): Regression coefficients where ideal ≈ a * noisy + b\n        data: Dictionary containing 'x_noisy' and 'y_exact' for analysis\n    \"\"\"\n    \n    if backend_exact is None:\n        from qiskit_aer import AerSimulator\n        backend_exact = AerSimulator()\n    \n    x_noisy, y_exact = [], []\n    cliff_gates = [0, np.pi/2, np.pi, 3*np.pi/2]\n    \n    # Get circuit parameters\n    params = list(reference_circuit.parameters)\n    \n    print(f\"Calibrating CDR with {n_training_samples} training samples...\")\n    \n    for i in range(n_training_samples):\n        # Generate random Clifford parameters\n        rand_values = [np.random.choice(cliff_gates) for _ in params]\n        param_dict = dict(zip(params, rand_values))\n        \n        # Create fresh copies of the circuit and bind parameters\n        qc_exact = reference_circuit.copy().assign_parameters(param_dict)\n        qc_noisy = reference_circuit.copy().assign_parameters(param_dict)\n        \n        # Measure on both backends\n        e_exact = run_vqe_circuit(qc_exact, backend_exact, shots=shots)\n        e_noisy = run_vqe_circuit(qc_noisy, backend_noisy, shots=shots)\n        \n        x_noisy.append(e_noisy)\n        y_exact.append(e_exact)\n        print(f\"  Sample {i+1}/{n_training_samples} | Noisy: {e_noisy:7.4f} | Exact: {e_exact:7.4f}\")\n    \n    # Fit linear regression\n    a, b = np.polyfit(x_noisy, y_exact, 1)\n    if a &lt; 0:\n        a = abs(a)\n    \n    print(f\"\\nCDR Calibration Complete!\")\n    print(f\"  a={a:.4f}, b={b:.4f}\")\n    \n    return a, b, {'x_noisy': x_noisy, 'y_exact': y_exact}\n\n\n\n3. Testing the result with non-optimal parameters\nFirst, let’s compute the energy value if we use the random, initial parameters\n\nrun_vqe_circuit(vqe_circuit=vqe_circuit.assign_parameters({theta0: 0.2, theta1: 0.5}), backend=backend)\n\nTergite: Job has been successfully submitted\n\n\n1.84375\n\n\nThen, let’s see what happens if we set the parameters found in the end of our optimization performed some days ago.\n\n# These are the optimal parameters after a first training\noptimal_params = [3.134086403298594, 3.4921639408208387]\n\n# Update the original circuit with optimal parameters\nvqe_circuit_optimized = vqe_circuit.assign_parameters({theta0: optimal_params[0], theta1: optimal_params[1]})\n\nprint(f\"Optimized circuit created with params: {optimal_params}\")\nvqe_circuit_optimized.draw()\n\nOptimized circuit created with params: [3.134086403298594, 3.4921639408208387]\n\n\n     ┌────────────┐   ┌─┐   \nq_0: ┤ Ry(3.1341) ├─■─┤M├───\n     ├────────────┤ │ └╥┘┌─┐\nq_1: ┤ Ry(3.4922) ├─■──╫─┤M├\n     └────────────┘    ║ └╥┘\nc: 2/══════════════════╩══╩═\n                       0  1 \n\n\n\nnoisy_expval = run_vqe_circuit(vqe_circuit=vqe_circuit_optimized, backend=backend)\n\nTergite: Job has been successfully submitted\n\n\n\nnoisy_expval\n\n-1.134765625\n\n\nAs we can see, the number is already closer to the correct one (-2), but still not a good approximation. We need to understand what is the current noise map. Let’s compute the CDR procedure.\n\n# We compute the CDR coefficients using the original circuit as reference\n# and the hadware backend as noisy backend\nslope, intercept, training_data = calibrate_cdr_simple(\n    reference_circuit=vqe_circuit, \n    backend_noisy=backend, \n    n_training_samples=4, \n    shots=1024\n)\n\nCalibrating CDR with 4 training samples...\nTergite: Job has been successfully submitted\n  Sample 1/4 | Noisy: -0.5195 | Exact: -0.9297\nTergite: Job has been successfully submitted\n  Sample 2/4 | Noisy: -1.1250 | Exact: -2.0000\nTergite: Job has been successfully submitted\n  Sample 3/4 | Noisy:  0.2910 | Exact:  0.0176\nTergite: Job has been successfully submitted\n  Sample 4/4 | Noisy:  0.2617 | Exact: -0.0469\n\nCDR Calibration Complete!\n  a=1.3793, b=-0.3633\n\n\n\n# Let's visualize the results of the CDR calibration\nimport matplotlib.pyplot as plt\n\nplt.figure(figsize=(6, 6 * 6 / 8), dpi=120)\nplt.vlines(0, -2.5, 2.5, color='black', ls='-')\nplt.hlines(0, -2.5, 2.5, color='black', ls='-')\nplt.scatter(training_data['x_noisy'], training_data['y_exact'], color=\"#536BE3\", label='Training Data', edgecolors=\"black\", s=70)\nx_fit = np.linspace(-2, 2, 100)\ny_fit = slope * x_fit + intercept\nplt.plot(x_fit, y_fit, color='black', ls='--', label='CDR Fit')\nplt.plot(x_fit, x_fit, color='red', ls='-', label='Noiseless case fit (quadrants bisector)')\nplt.xlabel('Noisy Expectation Value')\nplt.ylabel('Exact Expectation Value')\nplt.title('CDR Calibration Results')\nplt.legend()\nplt.xlim(-2.25, 2.25)\nplt.ylim(-2.25, 2.25)\nplt.grid()\nplt.show()\n\n\n\n\n\n\n\n\n\n# Using the found noise map to mitigate the VQE result\nmitigated_expval = slope * noisy_expval + intercept\nprint(mitigated_expval)\n\n-1.9284354521502294\n\n\nWe managed to retrieve a better result 🎉\n\n\n\n\n Back to top",
+    "crumbs": [
+      "Examples",
+      "Mitigating old Variational Quantum Eigensolver results"
+    ]
   },
   {
     "objectID": "release_notes/tergite-backend.html#section",
