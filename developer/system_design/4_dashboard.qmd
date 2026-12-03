@@ -3,4 +3,12 @@ title: "Dashboard"
 subtitle: "System design of the Tergite dashboard"
 ---
 
-TODO
+The dashboard is the web client of the Tergite stack: a React single-page app, in the `ui/` folder of
+[tergite-frontend](https://github.com/tergite/tergite-frontend), that shows the state of the quantum computers and
+lets users manage their projects, API tokens, requests and bookings, and superusers the projects, requests, notices
+and backends.
+
+It has no backend of its own. MSS ships its build and serves it at `/ui`, to which `/` redirects, and every
+piece of data comes from [MSS](./3_public_api.qmd) over HTTP, signed in with MSS's auth cookie. The TypeScript types of
+its API client are generated from MSS's OpenAPI schema, so a change to MSS's API that the dashboard does not follow
+fails its type check.

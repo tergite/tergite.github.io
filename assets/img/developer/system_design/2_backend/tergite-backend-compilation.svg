@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Compiling a job's OpenQASM 3</title>
+  <desc>A job's circuits are parsed, their gates translated into the device's native gates, compiled with the
+  device's calibration into a quantify Schedule, then compiled for the Qblox clusters, real ones or the dummy
+  clusters in front of a simulated chip, which run it.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#ffffff"/>
+
+  <rect x="20" y="30" width="260" height="90" rx="10" fill="#f5f5f5" stroke="#222"/>
+  <text x="150" y="58" text-anchor="middle">Job file</text>
+  <text x="150" y="80" text-anchor="middle" font-size="12" fill="#333">OpenQASM 3 circuits, with OpenPulse</text>
+  <text x="150" y="97" text-anchor="middle" font-size="12" fill="#333">cal blocks and defcals in pulse-level jobs</text>
+
+  <rect x="350" y="30" width="260" height="90" rx="10" fill="#dae8fc" stroke="#222"/>
+  <text x="480" y="58" text-anchor="middle">Parsed</text>
+  <text x="480" y="80" text-anchor="middle" font-size="12" fill="#333">each circuit, OpenPulse included,</text>
+  <text x="480" y="97" text-anchor="middle" font-size="12" fill="#333">its gates in the device's native gates</text>
+
+  <rect x="680" y="30" width="260" height="90" rx="10" fill="#d5e8d4" stroke="#222"/>
+  <text x="810" y="58" text-anchor="middle">quantify Schedule</text>
+  <text x="810" y="80" text-anchor="middle" font-size="12" fill="#333">compiled with the device's calibration;</text>
+  <text x="810" y="97" text-anchor="middle" font-size="12" fill="#333">pulses on its frames, within pulse_limits</text>
+
+  <rect x="680" y="180" width="260" height="90" rx="10" fill="#fff2cc" stroke="#222"/>
+  <text x="810" y="208" text-anchor="middle">Compiled for the clusters</text>
+  <text x="810" y="230" text-anchor="middle" font-size="12" fill="#333">with the device's quantify config,</text>
+  <text x="810" y="247" text-anchor="middle" font-size="12" fill="#333">its hardware compilation config</text>
+
+  <rect x="350" y="180" width="260" height="90" rx="10" fill="#f8cecc" stroke="#222"/>
+  <text x="480" y="208" text-anchor="middle">Run</text>
+  <text x="480" y="230" text-anchor="middle" font-size="12" fill="#333">on Qblox clusters, or on the dummy</text>
+  <text x="480" y="247" text-anchor="middle" font-size="12" fill="#333">clusters in front of a simulated chip</text>
+
+  <line x1="280" y1="75" x2="346" y2="75" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="610" y1="75" x2="676" y2="75" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="810" y1="120" x2="810" y2="176" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="680" y1="225" x2="614" y2="225" stroke="#222" stroke-width="1.6" marker-end="url(#arrow)"/>
+</svg>

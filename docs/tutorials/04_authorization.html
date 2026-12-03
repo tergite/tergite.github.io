@@ -290,15 +290,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
- <span class="dropdown-text">Quick Start with a dummy cluster</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
     </ul>
   </li>
@@ -334,10 +326,6 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-release-notes">    
         <li class="dropdown-header">Release Notes</li>
-        <li>
-    <a class="dropdown-item" href="../release_notes/tergite-autocalibration.html">
- <span class="dropdown-text">Tergite Autocalibration</span></a>
-  </li>  
         <li>
     <a class="dropdown-item" href="../release_notes/tergite-backend.html">
  <span class="dropdown-text">Tergite Backend</span></a>
@@ -438,19 +426,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/06_resource_management.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Resource Management with Puhuri</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/07_puhuri_tergite_flows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Puhuri-Tergite playground</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/08_quick_start_dummy_cluster.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick Start with a dummy cluster</span></a>
+ <span class="menu-text">Resource Management</span></a>
   </div>
 </li>
       </ul>
@@ -465,7 +441,13 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#how-authorization-works" id="toc-how-authorization-works" class="nav-link active" data-scroll-target="#how-authorization-works">How Authorization Works</a></li>
+  <li><a href="#roles" id="toc-roles" class="nav-link active" data-scroll-target="#roles">Roles</a></li>
+  <li><a href="#projects" id="toc-projects" class="nav-link" data-scroll-target="#projects">Projects</a>
+  <ul class="collapse">
+  <li><a href="#pulse-level-jobs" id="toc-pulse-level-jobs" class="nav-link" data-scroll-target="#pulse-level-jobs">Pulse-level jobs</a></li>
+  </ul></li>
+  <li><a href="#requests" id="toc-requests" class="nav-link" data-scroll-target="#requests">Requests</a></li>
+  <li><a href="#how-authorization-works" id="toc-how-authorization-works" class="nav-link" data-scroll-target="#how-authorization-works">How Authorization Works</a></li>
   </ul>
 </nav>
     </div>
@@ -496,15 +478,86 @@ ul.task-list li input[type="checkbox"] {
 <ul>
 <li>We control access to MSS, and its tergite-backend instances using two ways
 <ul>
-<li><code>roles</code> control basic access to auth-related endpoints e.g.&nbsp;project creation, token management etc.</li>
-<li><code>projects</code> control access to all other endpoints. To create a job, or get its results etc, one must be attached to a project that has more than zero QPU seconds.</li>
+<li><code>roles</code> control access to the administrative endpoints, under <code>/admin</code>.</li>
+<li><code>projects</code> control access to all other resources. To create a job, or get its results etc, one must use an app token of a project that is active and, to create a job, has more than zero QPU seconds.</li>
 </ul></li>
 <li>QPU seconds are the number of seconds a project’s experiments are allocated on the quantum computer.</li>
 <li>QPU seconds can be increased, decreased etc., but no job can be created without positive QPU seconds.</li>
-<li>A job could run for longer than the allocated project QPU seconds but it may fail to update MSS of its results. A user must thus make sure their project has enough QPU seconds.</li>
+<li>A job’s usage is taken off its project’s QPU seconds when the backend reports it, so a job could run for longer than the QPU seconds its project has left, leaving the project below zero. A user must thus make sure their project has enough QPU seconds.</li>
 </ul>
-<section id="how-authorization-works" class="level3">
-<h3 class="anchored" data-anchor-id="how-authorization-works">How Authorization Works</h3>
+<section id="roles" class="level2">
+<h2 class="anchored" data-anchor-id="roles">Roles</h2>
+<ul>
+<li>Every user has one or more roles: <code>user</code>, <code>researcher</code>, <code>admin</code>, <code>partner</code> or <code>system</code>. A user gets the <code>roles</code> of the <code>[[auth.clients]]</code> entry they sign in through, <code>user</code> by default.</li>
+<li>A user with the <code>admin</code> role is a <strong>superuser</strong>. Superusers may use the <code>/admin</code> endpoints and the dashboard’s admin pages: they create and edit projects, look up users, send notices, and switch backends on and off or recalibrate them. They also decide the requests that are addressed to the system (see below), and see every user’s jobs.</li>
+<li>MSS also tells the backend, in every request it signs, whether the user is an admin there, so that a superuser may manage the backend’s users and other users’ bookings and jobs.</li>
+</ul>
+</section>
+<section id="projects" class="level2">
+<h2 class="anchored" data-anchor-id="projects">Projects</h2>
+<ul>
+<li>A project has a <code>name</code>, <code>qpu_seconds</code>, one admin (the project admin) and its members.</li>
+<li>Every user gets a personal project on login, named after their email, e.g.&nbsp;<code>paul.doe (personal)</code>, with the <code>personal_qpu_seconds</code> of the <code>[projects]</code> table in <code>mss-config.toml</code> (default 0).</li>
+<li>An app token belongs to one user and one of their projects. Users create them on the dashboard’s “Tokens” page or at <code>POST /me/tokens/</code>, and the jobs created with a token are charged to its project.</li>
+<li>A user sees only the jobs they submitted, unless they are a superuser.</li>
+<li>A project admin can remove a member from their project, which also revokes that member’s app tokens for the project.</li>
+</ul>
+<section id="pulse-level-jobs" class="level3">
+<h3 class="anchored" data-anchor-id="pulse-level-jobs">Pulse-level jobs</h3>
+<ul>
+<li>A project’s <code>is_pulse_allowed</code>, false by default, says whether its jobs may be pulse-level, i.e.&nbsp;OpenQASM 3 with OpenPulse <code>cal</code> blocks and <code>defcal</code>s. Only a superuser sets it.</li>
+<li>MSS sends it to the backend when it asks for each job’s token, and the backend lets the project’s pulse-level jobs in only within the <code>[pulse_limits]</code> of its device’s <code>backend_config.toml</code>. See <a href="../tutorials/05_hardware_configuration.html#pulse-level-limits">Hardware Configuration</a>.</li>
+</ul>
+</section>
+</section>
+<section id="requests" class="level2">
+<h2 class="anchored" data-anchor-id="requests">Requests</h2>
+<p>Users ask for changes to projects with requests, on the dashboard’s “Projects” page or at <code>POST /me/requests/</code>, and follow them on its “Requests” page. Whoever may decide a request approves or rejects it, on the dashboard or at <code>PUT /me/requests/{_id}</code>, and approving it makes the change.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Request</th>
+<th>Who may ask</th>
+<th>Who decides</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>create-project</code></td>
+<td>any user</td>
+<td>superusers</td>
+</tr>
+<tr class="even">
+<td><code>close-project</code></td>
+<td>the project admin</td>
+<td>superusers</td>
+</tr>
+<tr class="odd">
+<td><code>transfer-project</code></td>
+<td>the project admin</td>
+<td>superusers</td>
+</tr>
+<tr class="even">
+<td><code>project-qpu-seconds</code></td>
+<td>a member of the project</td>
+<td>superusers</td>
+</tr>
+<tr class="odd">
+<td><code>project-pulse-access</code></td>
+<td>a member of the project</td>
+<td>superusers</td>
+</tr>
+<tr class="even">
+<td><code>project-access</code></td>
+<td>any user</td>
+<td>the project admin</td>
+</tr>
+</tbody>
+</table>
+<p>Both sides are told with notices: whoever may decide a request when it is made, and the requester when it is decided. See <a href="../tutorials/06_resource_management.html#notices">Resource Management</a>.</p>
+</section>
+<section id="how-authorization-works" class="level2">
+<h2 class="anchored" data-anchor-id="how-authorization-works">How Authorization Works</h2>
 <p>Here is an interaction diagram of auth showcasing authentication via <a href="https://ds.myaccessid.org/">MyAccessID</a>.</p>
 <div class="quarto-layout-panel" data-layout-ncol="1">
 <div class="quarto-layout-row">

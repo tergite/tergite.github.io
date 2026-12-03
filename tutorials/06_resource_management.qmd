@@ -1,60 +1,81 @@
 ---
-title: "Resource Management with Puhuri"
+title: "Resource Management"
 ---
 
-[Puhuri](https://puhuri.neic.no/) is an HPC resource management platform that could also be used to manage Quantum Computer systems.
+The Main Service Server (MSS) in [tergite-frontend](https://github.com/tergite/tergite-frontend) manages who may use
+the quantum computers and for how long, with projects and their QPU seconds, and the backends in
+[tergite-backend](https://github.com/tergite/tergite-backend) let users book time on a device.
+How projects control access is described in [Authorization](./04_authorization.qmd).
 
-We need to synchronize MSS's resource management with that in Puhuri
+## QPU Time
 
-The Puhuri Entity Layout
-
-::: {layout-ncol=1}
-![Puhuri Layout](../assets/img/tutorials/resource_management/puhuri-entity-layout.png){.lightbox}
-:::
-
-## Flows
-
-More information about flows can be found in the [puhuri Tergite flows tutorial](./07_puhuri_tergite_flows.qmd)
-
-::: {layout-ncol=1}
-![Selecting resource to report on](../assets/img/tutorials/resource_management/puhuri-resource-usage-reporting-flow.png){.lightbox}
-:::
-
-## Assumptions
-
-- When creating components in the puhuri UI, the 'measurement unit's
-  set on the component are of the following possible values:
-  'second', 'hour', 'minute', 'day', 'week', 'half_month', and 'month'.
-
-## How to Start the Puhuri Sync
-
-- Ensure that the `is_enabled = true` in the `[puhuri]` table in your `mss-config.toml` file
-- Ensure all other variables in the `[puhuri]` table in your `mss-config.toml` file are appropriately set e.g.
+- Each project has `qpu_seconds`, the time its jobs may still use on the quantum computers.
+  A job can only be created with an app token of a project with positive QPU seconds.
+- When a job's backend reports how long the job ran, MSS takes that time off the job's project.
+- Every user gets a personal project, with the `personal_qpu_seconds` of the `[projects]` table in `mss-config.toml`.
+- A member of a project asks for more QPU seconds with a `project-qpu-seconds` request, which a superuser approves or rejects.
+  Superusers can also set a project's QPU seconds directly when they create or edit it.
+- When a job takes a project below `qpu_seconds_low_threshold`, the project admin is told it is running low,
+  and when it takes it to zero, the admin and the members are told it has run out.
 
 ```toml
-[puhuri]
-# the URI to the Puhuri WALDUR server instance
-# Please contact the Puhuri team to get this.
-waldur_api_uri = "<the URI to the Puhuri Waldur server>"
-# The access token to be used in the Waldur client [https://docs.waldur.com/user-guide/] to connect to Puhuri
-# Please contact the Puhuri team on how to get this from the UI
-waldur_client_token = "<API token for a puhuri user who has 'service provider manager' role for our offering on puhuri>"
-# The unique ID for the service provider associated with this app in the Waldur Puhuri server
-# Please contact the Puhuri team on how to get this from the UI
-provider_uuid = "<the unique ID for the service provider associated with this app in Puhuri>"
-# the interval in seconds at which puhuri is polled. default is 900 (15 minutes)
-poll_interval = "<some value>"
+[projects]
+# QPU seconds a personal project is created with; default = 0
+personal_qpu_seconds = 0
+# notify the project admin when remaining QPU seconds fall below this; default = 600
+qpu_seconds_low_threshold = 600
 ```
 
-- If you wish to start only the puhuri synchronization script without the REST API, run in your virtual environment:
+## Notices
 
-```zsh
-python -m api.scripts.puhuri_sync --ignore-if-disabled
+MSS tells users what concerns them with notices, which the dashboard shows in its notifications bell, and
+announcements in a banner at its top.
+
+- MSS creates notices of its own when a request is made or decided, when a user is added to a project or made its admin,
+  and when a project's QPU seconds run low or out.
+- Superusers send announcements from the dashboard's admin control page, or at `POST /admin/notices`.
+- Users read and dismiss their notices at `/me/notices/`, and choose which ones they also get by email on the
+  dashboard's settings page.
+
+To also send notices by email, configure an SMTP server under `[email]` in `mss-config.toml`, with the dashboard's URL
+in `[notices]` for the links in the emails. Without `[email]`, notices stay in the dashboard.
+
+```toml
+[notices]
+# days a notice is kept; default = 90
+retention_days = 90
+# base URL of the dashboard, which MSS serves at /ui; required whenever [email] is set
+dashboard_url = "https://mss.example.com/ui"
+
+[email]
+hostname = "smtp.example.com"
+port = 587
+username = "mss@example.com"
+password = "some hidden secret"
+from_address = "no-reply@example.com"
 ```
 
-- In order to run both the REST API and this puhuri synchronization script, run in your virtual environment:
+See [`mss-config.example.toml`](https://github.com/tergite/tergite-frontend/blob/main/mss-config.example.toml) for all their settings.
 
-```zsh
-python -m api.scripts.puhuri_sync --ignore-if-disabled & \
-  uvicorn --host 0.0.0.0 --port 8000 api.rest:app  --proxy-headers
-```
+## Bookings
+
+By default, a device runs jobs first come, first served. A user can also book a time slot on a device, on the
+device's page in the dashboard or at `/bookings/{backend}` on MSS, which passes the booking on to the device's backend.
+
+- During a booking, the device runs the booker's jobs ahead of other users' jobs.
+- Other users' jobs run only once the booker has been idle for `BCC_MAX_IDLE_TIME` seconds, 15 minutes by default.
+- Outside bookings, a job only starts if it is expected to end before the next booking starts.
+- A booker's job that is expected to take longer than what is left of their booking fails at once, unless it was
+  submitted with `force_normal_queue=true`, which puts it in the queue with everyone else's.
+
+Each backend limits the bookings on its device with its env variables:
+
+| Env variable | Default | What it limits |
+| --- | --- | --- |
+| `BCC_MAX_TIME_SLOT_LENGTH` | 21600 (6 hours) | the longest booking, in seconds |
+| `BCC_MIN_TIME_SLOT_LENGTH` | 120 (2 minutes) | the shortest booking, in seconds |
+| `BCC_MAX_SLOTS_PER_DAY` | 1 | the bookings a user may have per day |
+| `BCC_MAX_IDLE_TIME` | 900 (15 minutes) | how long a booker may leave their booking idle before others' jobs run |
+
+The [tergite-backend booking docs](https://github.com/tergite/tergite-backend/blob/main/docs/booking_and_queuing.md)
+describe the rules in full.

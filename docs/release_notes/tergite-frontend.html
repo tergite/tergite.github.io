@@ -287,15 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
- <span class="dropdown-text">Quick Start with a dummy cluster</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
     </ul>
   </li>
@@ -331,10 +323,6 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-release-notes">    
         <li class="dropdown-header">Release Notes</li>
-        <li>
-    <a class="dropdown-item" href="../release_notes/tergite-autocalibration.html">
- <span class="dropdown-text">Tergite Autocalibration</span></a>
-  </li>  
         <li>
     <a class="dropdown-item" href="../release_notes/tergite-backend.html">
  <span class="dropdown-text">Tergite Backend</span></a>
@@ -387,7 +375,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../release_notes/tergite-autocalibration.html">Release Notes</a></li><li class="breadcrumb-item"><a href="../release_notes/tergite-frontend.html">Tergite Frontend</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../release_notes/tergite-backend.html">Release Notes</a></li><li class="breadcrumb-item"><a href="../release_notes/tergite-frontend.html">Tergite Frontend</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -408,12 +396,6 @@ ul.task-list li input[type="checkbox"] {
           </a> 
       </div>
       <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../release_notes/tergite-autocalibration.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Tergite Autocalibration</span></a>
-  </div>
-</li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../release_notes/tergite-backend.html" class="sidebar-item-text sidebar-link">
@@ -450,90 +432,97 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">[2026.06.0]</a>
+  <li><a href="#section" id="toc-section" class="nav-link active" data-scroll-target="#section">[2026.11.0]</a>
   <ul class="collapse">
   <li><a href="#added" id="toc-added" class="nav-link" data-scroll-target="#added">Added</a></li>
   <li><a href="#changed" id="toc-changed" class="nav-link" data-scroll-target="#changed">Changed</a></li>
+  <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
+  <li><a href="#removed" id="toc-removed" class="nav-link" data-scroll-target="#removed">Removed</a></li>
   </ul></li>
-  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[2026.03.3]</a>
+  <li><a href="#section-1" id="toc-section-1" class="nav-link" data-scroll-target="#section-1">[2026.06.0]</a>
   <ul class="collapse">
   <li><a href="#added-1" id="toc-added-1" class="nav-link" data-scroll-target="#added-1">Added</a></li>
-  <li><a href="#fixed" id="toc-fixed" class="nav-link" data-scroll-target="#fixed">Fixed</a></li>
+  <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
   </ul></li>
-  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">[2026.03.2]</a>
+  <li><a href="#section-2" id="toc-section-2" class="nav-link" data-scroll-target="#section-2">[2026.03.3]</a>
   <ul class="collapse">
+  <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
   <li><a href="#fixed-1" id="toc-fixed-1" class="nav-link" data-scroll-target="#fixed-1">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">[2026.03.1]</a>
+  <li><a href="#section-3" id="toc-section-3" class="nav-link" data-scroll-target="#section-3">[2026.03.2]</a>
   <ul class="collapse">
   <li><a href="#fixed-2" id="toc-fixed-2" class="nav-link" data-scroll-target="#fixed-2">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">[2026.03.0]</a></li>
-  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">[2025.12.0]</a>
+  <li><a href="#section-4" id="toc-section-4" class="nav-link" data-scroll-target="#section-4">[2026.03.1]</a>
   <ul class="collapse">
-  <li><a href="#added-2" id="toc-added-2" class="nav-link" data-scroll-target="#added-2">Added</a></li>
-  <li><a href="#changed-1" id="toc-changed-1" class="nav-link" data-scroll-target="#changed-1">Changed</a></li>
   <li><a href="#fixed-3" id="toc-fixed-3" class="nav-link" data-scroll-target="#fixed-3">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">[2025.09.0]</a>
+  <li><a href="#section-5" id="toc-section-5" class="nav-link" data-scroll-target="#section-5">[2026.03.0]</a></li>
+  <li><a href="#section-6" id="toc-section-6" class="nav-link" data-scroll-target="#section-6">[2025.12.0]</a>
   <ul class="collapse">
   <li><a href="#added-3" id="toc-added-3" class="nav-link" data-scroll-target="#added-3">Added</a></li>
   <li><a href="#changed-2" id="toc-changed-2" class="nav-link" data-scroll-target="#changed-2">Changed</a></li>
-  </ul></li>
-  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">[2025.06.2]</a>
-  <ul class="collapse">
   <li><a href="#fixed-4" id="toc-fixed-4" class="nav-link" data-scroll-target="#fixed-4">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">[2025.06.1]</a>
+  <li><a href="#section-7" id="toc-section-7" class="nav-link" data-scroll-target="#section-7">[2025.09.0]</a>
+  <ul class="collapse">
+  <li><a href="#added-4" id="toc-added-4" class="nav-link" data-scroll-target="#added-4">Added</a></li>
+  <li><a href="#changed-3" id="toc-changed-3" class="nav-link" data-scroll-target="#changed-3">Changed</a></li>
+  </ul></li>
+  <li><a href="#section-8" id="toc-section-8" class="nav-link" data-scroll-target="#section-8">[2025.06.2]</a>
   <ul class="collapse">
   <li><a href="#fixed-5" id="toc-fixed-5" class="nav-link" data-scroll-target="#fixed-5">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-9" id="toc-section-9" class="nav-link" data-scroll-target="#section-9">[2025.06.0]</a>
+  <li><a href="#section-9" id="toc-section-9" class="nav-link" data-scroll-target="#section-9">[2025.06.1]</a>
   <ul class="collapse">
-  <li><a href="#changed-3" id="toc-changed-3" class="nav-link" data-scroll-target="#changed-3">Changed</a></li>
-  <li><a href="#added-4" id="toc-added-4" class="nav-link" data-scroll-target="#added-4">Added</a></li>
-  </ul></li>
-  <li><a href="#section-10" id="toc-section-10" class="nav-link" data-scroll-target="#section-10">[2025.03.1]</a>
-  <ul class="collapse">
-  <li><a href="#changed-4" id="toc-changed-4" class="nav-link" data-scroll-target="#changed-4">Changed</a></li>
-  </ul></li>
-  <li><a href="#section-11" id="toc-section-11" class="nav-link" data-scroll-target="#section-11">[2025.03.0]</a>
-  <ul class="collapse">
-  <li><a href="#added-5" id="toc-added-5" class="nav-link" data-scroll-target="#added-5">Added</a></li>
-  <li><a href="#changed-5" id="toc-changed-5" class="nav-link" data-scroll-target="#changed-5">Changed</a></li>
   <li><a href="#fixed-6" id="toc-fixed-6" class="nav-link" data-scroll-target="#fixed-6">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-12" id="toc-section-12" class="nav-link" data-scroll-target="#section-12">[2024.12.2]</a>
+  <li><a href="#section-10" id="toc-section-10" class="nav-link" data-scroll-target="#section-10">[2025.06.0]</a>
   <ul class="collapse">
+  <li><a href="#changed-4" id="toc-changed-4" class="nav-link" data-scroll-target="#changed-4">Changed</a></li>
+  <li><a href="#added-5" id="toc-added-5" class="nav-link" data-scroll-target="#added-5">Added</a></li>
+  </ul></li>
+  <li><a href="#section-11" id="toc-section-11" class="nav-link" data-scroll-target="#section-11">[2025.03.1]</a>
+  <ul class="collapse">
+  <li><a href="#changed-5" id="toc-changed-5" class="nav-link" data-scroll-target="#changed-5">Changed</a></li>
+  </ul></li>
+  <li><a href="#section-12" id="toc-section-12" class="nav-link" data-scroll-target="#section-12">[2025.03.0]</a>
+  <ul class="collapse">
+  <li><a href="#added-6" id="toc-added-6" class="nav-link" data-scroll-target="#added-6">Added</a></li>
   <li><a href="#changed-6" id="toc-changed-6" class="nav-link" data-scroll-target="#changed-6">Changed</a></li>
   <li><a href="#fixed-7" id="toc-fixed-7" class="nav-link" data-scroll-target="#fixed-7">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-13" id="toc-section-13" class="nav-link" data-scroll-target="#section-13">[2024.12.1]</a>
+  <li><a href="#section-13" id="toc-section-13" class="nav-link" data-scroll-target="#section-13">[2024.12.2]</a>
   <ul class="collapse">
-  <li><a href="#added-6" id="toc-added-6" class="nav-link" data-scroll-target="#added-6">Added</a></li>
   <li><a href="#changed-7" id="toc-changed-7" class="nav-link" data-scroll-target="#changed-7">Changed</a></li>
   <li><a href="#fixed-8" id="toc-fixed-8" class="nav-link" data-scroll-target="#fixed-8">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-14" id="toc-section-14" class="nav-link" data-scroll-target="#section-14">[2024.12.0]</a>
+  <li><a href="#section-14" id="toc-section-14" class="nav-link" data-scroll-target="#section-14">[2024.12.1]</a>
   <ul class="collapse">
   <li><a href="#added-7" id="toc-added-7" class="nav-link" data-scroll-target="#added-7">Added</a></li>
-  <li><a href="#fixed-9" id="toc-fixed-9" class="nav-link" data-scroll-target="#fixed-9">Fixed</a></li>
   <li><a href="#changed-8" id="toc-changed-8" class="nav-link" data-scroll-target="#changed-8">Changed</a></li>
+  <li><a href="#fixed-9" id="toc-fixed-9" class="nav-link" data-scroll-target="#fixed-9">Fixed</a></li>
   </ul></li>
-  <li><a href="#section-15" id="toc-section-15" class="nav-link" data-scroll-target="#section-15">[2024.09.1]</a>
+  <li><a href="#section-15" id="toc-section-15" class="nav-link" data-scroll-target="#section-15">[2024.12.0]</a>
   <ul class="collapse">
   <li><a href="#added-8" id="toc-added-8" class="nav-link" data-scroll-target="#added-8">Added</a></li>
   <li><a href="#fixed-10" id="toc-fixed-10" class="nav-link" data-scroll-target="#fixed-10">Fixed</a></li>
   <li><a href="#changed-9" id="toc-changed-9" class="nav-link" data-scroll-target="#changed-9">Changed</a></li>
   </ul></li>
-  <li><a href="#section-16" id="toc-section-16" class="nav-link" data-scroll-target="#section-16">[2024.09.0]</a>
+  <li><a href="#section-16" id="toc-section-16" class="nav-link" data-scroll-target="#section-16">[2024.09.1]</a>
   <ul class="collapse">
   <li><a href="#added-9" id="toc-added-9" class="nav-link" data-scroll-target="#added-9">Added</a></li>
+  <li><a href="#fixed-11" id="toc-fixed-11" class="nav-link" data-scroll-target="#fixed-11">Fixed</a></li>
   <li><a href="#changed-10" id="toc-changed-10" class="nav-link" data-scroll-target="#changed-10">Changed</a></li>
   </ul></li>
-  <li><a href="#section-17" id="toc-section-17" class="nav-link" data-scroll-target="#section-17">[2024.04.1]</a>
+  <li><a href="#section-17" id="toc-section-17" class="nav-link" data-scroll-target="#section-17">[2024.09.0]</a>
   <ul class="collapse">
+  <li><a href="#added-10" id="toc-added-10" class="nav-link" data-scroll-target="#added-10">Added</a></li>
   <li><a href="#changed-11" id="toc-changed-11" class="nav-link" data-scroll-target="#changed-11">Changed</a></li>
+  </ul></li>
+  <li><a href="#section-18" id="toc-section-18" class="nav-link" data-scroll-target="#section-18">[2024.04.1]</a>
+  <ul class="collapse">
+  <li><a href="#changed-12" id="toc-changed-12" class="nav-link" data-scroll-target="#changed-12">Changed</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -542,7 +531,7 @@ ul.task-list li input[type="checkbox"] {
 <main class="content" id="quarto-document-content">
 
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../release_notes/tergite-autocalibration.html">Release Notes</a></li><li class="breadcrumb-item"><a href="../release_notes/tergite-frontend.html">Tergite Frontend</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../release_notes/tergite-backend.html">Release Notes</a></li><li class="breadcrumb-item"><a href="../release_notes/tergite-frontend.html">Tergite Frontend</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Tergite Frontend</h1>
 </div>
@@ -563,10 +552,208 @@ ul.task-list li input[type="checkbox"] {
 
 <hr>
 <section id="section" class="level2">
-<h2 class="anchored" data-anchor-id="section">[2026.06.0]</h2>
-<p><em>released on 26th of June 2026</em></p>
+<h2 class="anchored" data-anchor-id="section">[2026.11.0]</h2>
+<p><em>released on 2nd of December 2026</em></p>
 <section id="added" class="level3">
 <h3 class="anchored" data-anchor-id="added">Added</h3>
+<ul>
+<li>MSS:
+<ul>
+<li>Added a device’s <code>pulse_limits</code> to <code>GET /devices/</code> and <code>GET /devices/{name}</code>, as its backend sends them, where before users could learn a limit only from a pulse-level job refused for going beyond it</li>
+<li>Added <code>POST /me/jobs/</code>, which runs OpenQASM 3 circuits, OpenPulse included, as a job billed to one of the user’s projects: MSS uploads the job itself, answers with the backend’s refusal of a circuit at its line and column, and keeps the source, which <code>GET /me/jobs/{job_id}</code> returns; <code>GET /me/jobs/{job_id}/logfile</code> downloads its logfile</li>
+<li>Added <code>MSS_DASHBOARD_DIR</code>, the folder of the dashboard’s build MSS serves at <code>/ui</code>, where before MSS could only serve the build in <code>ui/dist</code> beside its code</li>
+<li>Added the <code>mss</code> command to the package, so <code>uv tool install</code> installs MSS from its repository with its migrations, where before only the deb and macOS installers ran it outside a checkout</li>
+<li>Added a project’s <code>is_pulse_allowed</code>, which only a superuser sets, and which MSS sends the backend on asking for each job’s token, so that the backend lets the project’s pulse-level jobs in, within its own limits</li>
+<li>Added the <code>project-pulse-access</code> request, by which a project’s member asks the superusers to allow its pulse-level jobs, with its <code>pulse-access-requested</code>, <code>-granted</code> and <code>-denied</code> notices</li>
+<li>Added a “Pulse-level jobs” column to the dashboard’s projects page, from which a member asks for a project’s pulse-level jobs, or sees that they are allowed</li>
+<li>Added a calibration’s optional <code>frames</code> and <code>defcals</code>: the frames a device’s pulse-level jobs may play on, at their calibrated frequencies, and its gates’ pulses as OpenPulse <code>defcal</code>s, which a job may override</li>
+<li>Added a job result’s optional <code>shots</code>, <code>meas_level</code>, <code>meas_return</code> and <code>circuits</code> (each one’s name and number of classical bits), which the backend sends with the memory, so the SDK reads a job’s result back without its payload</li>
+<li>Added GitLab jobs that, on a <code>v*</code> tag, build the deb and macOS installer, upload them to the package registry and link them from the GitLab release; the macOS one runs where <code>PUBLISH_MACOS_ARM64</code> is <code>true</code>, on a runner tagged <code>macos</code>.</li>
+<li>Added the dashboard at <code>/ui</code>, with <code>/</code> redirecting to it, when its build is in the <code>ui</code> folder beside <code>main.py</code>, as the packages ship it.</li>
+<li>Added a deb for amd64, for Debian 13 and Ubuntu 24.04 onwards, and a macOS arm64 installer of Nuitka’s standalone build, built and attached to the GitHub release of each tag; the deb asks where the database is and provisions it.</li>
+<li>Added <code>mss start</code>, the default command, which runs the Alembic or MongoDB migrations and then serves, and <code>mss migrate</code> and <code>mss serve</code>, which do one alone, so a compiled MSS needs no Python checkout.</li>
+<li>Added <code>--workers</code> to <code>mss start</code> and <code>mss serve</code>, defaulting as uvicorn does to <code>$WEB_CONCURRENCY</code> or 1. Several processes, or MSS instances sharing a database, now start together and send each notice email once.</li>
+<li>Added MongoDB migrations to the start script, as Alembic’s for SQL: the pending ones in <code>migrations/mongodb/</code> apply before MSS starts, so its MongoDB user needs the <code>bypassDocumentValidation</code> privilege, e.g.&nbsp;the <code>dbAdmin</code> role. Each has mongosh scripts too.</li>
+<li>Added the <code>id</code>, <code>user_ids</code>, <code>name</code>, <code>is_active</code>, <code>min_qpu_seconds</code> and <code>max_qpu_seconds</code> filters of GET <code>/admin/projects/</code> to GET <code>/me/projects/</code>, which ignored them, so the dashboard’s list of active projects also showed inactive ones.</li>
+<li>Added <code>GET /admin/users/emails/</code>, a superuser-only lookup of user email addresses behind the admin project forms.</li>
+<li>Added an unlogged <code>GET /health</code> for the container healthcheck.</li>
+<li>Added <code>project-membership-granted</code> and <code>project-admin-assigned</code> notifications, emitted when an admin creates or edits a project, or approves a request to create one. Being added to a project, or handed one to administer, was silent; only removal was announced.</li>
+<li>Added <code>qpu-seconds-low</code> and <code>qpu-seconds-depleted</code> notifications, raised as a job’s usage takes a project below <code>projects.qpu_seconds_low_threshold</code> (default 600) or to zero. The admin hears about running low, admin and members both hear about running out; previously the first sign was a rejected job.</li>
+<li>Added an optional email copy of every notification, configured under <code>[email]</code> with <code>notices.dashboard_url</code>. Omit <code>[email]</code> and nothing changes. Sending is done by a background sweeper reading the notification rows themselves, so an approval is never as slow as the mail server and a restart resumes the queue rather than losing it.</li>
+<li>Personal projects are now named after the owner’s email local part, e.g. <code>paul.doe (personal)</code>, so an admin listing projects no longer sees a column of identically named rows.</li>
+<li>Added an auto-created personal project for every user, granted on login with <code>projects.personal_qpu_seconds</code> (default 0). Previously a new user had no project and so could not create an app token or submit a job without an admin adding them to one.</li>
+<li>Added DELETE <code>/me/projects/{_id}/members/{member_id}</code> so a project admin can remove a member, which also revokes that member’s app tokens for the project. Previously only a superuser could change membership, so a mistaken approval needed an email to an operator.</li>
+<li>Added in-app notifications as notices: GET <code>/me/notices/</code>, POST <code>/me/notices/{id}/dismiss</code> and <code>/me/notices/{id}/unread</code> or, for all at once, <code>/me/notices/dismiss</code> and <code>/me/notices/unread</code>, GET/PUT <code>/me/notices/preferences/</code> for email opt-outs, and <code>type</code> filters on GET <code>/admin/notices</code> and, with <code>is_read</code>, on GET <code>/counts/notices</code>. Requesters are now told when a request of theirs is decided, and approvers when one needs them; previously neither side learned anything without checking the dashboard.</li>
+<li>Added POST <code>/me/requests/</code>, GET <code>/me/requests/</code> and PUT <code>/me/requests/{_id}</code> so users can ask to join, create, close or transfer a project, or for QPU time, and whoever may decide can approve or reject. Previously only a superuser could change a project.</li>
+<li>Integrated <code>loguru</code> for clean, structured, and environment-dependent logging.</li>
+<li>Added flat JSON log formatter in production for seamless Docker and <code>journalctl</code> ingestion.</li>
+<li>Added standard logging <code>InterceptHandler</code> to capture and route logs from Uvicorn, FastAPI, and Beanie/Motor to Loguru.</li>
+<li>Added smart traceback capture in exception handlers (logs full tracebacks for <code>500+</code> server errors, logs <code>4xx</code> client errors as warnings without tracebacks).</li>
+<li>Added lifecycle process start/shutdown messages and OAuth2 client provider registration logs.</li>
+</ul></li>
+<li>Dashboard:
+<ul>
+<li>Added a Run page, where a user writes OpenQASM 3 with highlighting and completion, runs it on a device and reads its counts as a histogram or table, and opens, resubmits or cancels past runs, where before a job could only be sent from the SDK</li>
+<li>Added a development-only login as any seeded user, linked from the login page under <code>npm run dev</code>, where before logging in locally needed an OAuth app registered with a provider</li>
+<li>Added address completion to the “Admin email” and “Member emails” inputs of the admin project forms, so a superuser no longer has to recall an address exactly. It is a combobox rather than a <code>&lt;datalist&gt;</code>, which Firefox and iOS Safari render only partially, and it searches the server on a pause in typing rather than filtering one fetched page.</li>
+<li>Added the “Added to project” and “Made project admin” notifications to the bell and to the per-type email switches on the settings page.</li>
+<li>Added Approve and Reject buttons to each pending row of the admin requests table, so a queue can be cleared without opening every request in turn.</li>
+<li>Added a <code>/requests</code> page, under Access in the sidebar, listing the requests the reader has made with their status, decision and what was asked for. A requester previously had no way to see an outcome except by noticing the notification.</li>
+<li>Added an “Access” group to the sidebar and mobile menu holding Projects and Tokens. Both were reachable only from the user menu in the top bar, where a new user never looked.</li>
+<li>Added the low and exhausted QPU-time notifications to the bell and the settings page, so a project running out of time is visible before a job is rejected for it.</li>
+<li>Added a <code>/settings</code> page, reached from the user menu, with a switch per notification type for the email copy. In-app delivery of anything awaiting the reader stays on regardless.</li>
+<li>Added a notifications bell reporting the outcome of project-access and QPU-time requests, with approve and reject inline on the ones awaiting the reader. Previously neither requester nor approver learned anything without hunting for it.</li>
+<li>Added a “Request project access” dialog on the projects page. It takes a project ID and reports an unknown one on the field, so a mistyped ID is self-correcting.</li>
+<li>Added an <code>/approvals</code> page where a project admin decides requests for projects they administer, reached from a notification or the projects page rather than the nav.</li>
+<li>Added the remaining QPU time of the user’s personal project at the foot of the sidebar, pointing at the request flow when it is empty.</li>
+</ul></li>
+<li>Repository:
+<ul>
+<li>Added CI jobs running the API tests with MSS on SQLite and on PostgreSQL, beside the MongoDB run, which alone let a backend’s device fail to register on SQL go unnoticed</li>
+<li><code>dev/e2e_native_test.sh</code> runs the full-stack e2e, with MongoDB, MSS and the backends running natively, in about 6 minutes; it needs mongod, mongosh, sqlite3 and uv.</li>
+</ul></li>
+</ul>
+</section>
+<section id="changed" class="level3">
+<h3 class="anchored" data-anchor-id="changed">Changed</h3>
+<ul>
+<li>MSS:
+<ul>
+<li>Changed MSS to mark a device offline as it starts unless its backend holds a live connection, where before the flag a stopped MSS left stood until its first refresh 30 s later</li>
+<li>Changed <code>mss-config.example.toml</code> into a working development config on SQLite, marking what production changes, where before a copy of it needed editing before <code>npm run dev</code> would seed or MSS would start</li>
+<li>Changed the debs and macOS packages to install uv’s own build of Python with the dependencies <code>uv.lock</code> pins, MSS and the dashboard’s build, where before they installed Nuitka’s standalone build; a release builds them in a minute or two rather than in up to half an hour</li>
+<li>Changed the default <code>mss-config.toml</code> and <code>private-mss-key.pem</code>, and a backend’s relative <code>public_key_path</code>, to be read from the folder MSS starts in, where before they were read from beside MSS’s code</li>
+<li>Changed the devices, calibrations and jobs MSS keeps to hold only the fields their schemas declare, where before they also kept whatever else they were sent; a calibration’s qubits and resonators now declare their <code>name</code>, and its couplers their <code>short_name</code>, <code>full_name</code>, <code>control_qubit</code> and <code>target_qubit</code>, which the backend sends</li>
+<li>Changed a tag’s GitHub release notes, which only said “See CHANGELOG.md.”, to its CHANGELOG.md section; a tag without one now fails the release workflow before it builds anything.</li>
+<li>Gave every public function and class a Google-style docstring, saying what it does for the caller, its arguments, what it returns and what it raises; the OpenAPI schema’s descriptions follow them.</li>
+<li>Changed MSS’s SQLite databases to write ahead to a log, synced at checkpoints, so a commit no longer waits on the disk.</li>
+<li>Changed the request log to <code>bcc_nonces</code> in MSS’s own database, holding only the backends’ websocket nonces, one per connection, for <code>bcc_nonce_ttl</code>, instead of every request in Redis, which MSS no longer needs; <code>database.redis_url</code> and <code>request_log_ttl</code> are ignored.</li>
+<li>MSS needs Python 3.13 or later, and its deb and macOS installer are built with 3.13: built by Nuitka on 3.12, it failed about half of many concurrent requests, as CPython 3.12 refuses the compiled functions anyio sorts exception groups with.</li>
+<li>Moved the <code>api.rest</code> package into <code>api</code>, so the ASGI app is <code>api:app</code>.</li>
+<li><code>start_mss.sh</code> runs <code>main.py start</code>, after decrypting a SOPS config, instead of migrating and starting uvicorn itself, and no longer installs sops or yq; <code>main.py</code> serves on the config’s <code>general.mss_port</code> by default.</li>
+<li>Users sign in through <code>libs/authlib</code> instead of fastapi-users and are kept by the storage layer instead of Beanie. Emails are now unique in any case, so startup fails while two users’ emails differ only in case: merge them first.</li>
+<li>Notice severities are numbers in requests, responses and storage (1 critical, 2 warning, 3 info) and <code>severity_number</code> is gone, so posting <code>"warning"</code> gets a 422. The start script converts stored ones; <code>python -m migrations.mongodb rollback b109440758fe</code> undoes it on MongoDB.</li>
+<li>Notices that no longer fit MSS’s schema, such as those <code>v2026.06.0</code> stored, are left out of listings with a warning in the log, where they failed the whole listing; jobs already were.</li>
+<li><code>request_log_clean_interval</code> is ignored, as the request log sweeps its expired entries itself.</li>
+<li>The low and depleted QPU warnings come only from the job that crosses the threshold or zero, so the jobs after it do not repeat them.</li>
+<li>A superuser can delete a personal project, for offboarding or an erasure request; only the owner is refused, since deleting their own would hand them a fresh allowance on next login. An earlier iteration refused everyone, leaving no route but editing the database by hand.</li>
+<li>Project responses now include <code>is_personal</code>. Clients asserting on exact response bodies will see the new field.</li>
+<li>Removed puhuri support as this is not in the long term plans for maintenance</li>
+<li>[BREAKING]: Changed <code>/admin/qpu-user-requests</code> to <code>/me/requests</code> endpoints; expanding it to handle all types of user requests</li>
+<li>[BREAKING]: Changed <code>/admin/bcc-users</code> to <code>/admin/bcc/users</code> endpoints</li>
+<li>[BREAKING]: Changed <code>/admin/recalibration</code> to <code>/admin/bcc/recalibration</code> endpoints</li>
+<li>[BREAKING]: Changed <code>/admin/switch</code> to <code>/admin/bcc/switch</code> endpoints</li>
+<li>[BREAKING]: MSS signs a BCC request’s <code>x-mss-is-admin</code>, method and path as well as its user, nonce and timestamp, so they cannot be changed in transit; it needs a BCC that checks the same message, and an older BCC refuses its requests with 401.</li>
+<li>[BREAKING]: Changed GET <code>/me</code> profile endpoint to GET <code>/me/profile</code></li>
+<li>[BREAKING]: Remove <code>ext_id</code>, <code>source</code> and <code>resource_ids</code> from project schema</li>
+<li>[BREAKING]: Changed the schema of beanie mongodb’s strict even at the database level.</li>
+</ul></li>
+<li>Dashboard:
+<ul>
+<li>Changed the look to a dark sidebar, a gridded background, the DM Sans and Space Grotesk fonts, a split login page, and page headings and counts on the home and devices pages; notices, the yellow banner before, now wait behind the bell in the top bar, and the sidebar names the release</li>
+<li>Changed the look to an indigo palette, the Inter font, rounder cards and softer shadows, with single-word labels on the home page, where before dark mode’s background and cards were written in a form opacity broke</li>
+<li>Changed the Run page to let only online devices be picked, where before a run on an offline one failed at upload</li>
+<li>Changed <code>npm run dev</code> to replace <code>ui/dist</code> with a page that redirects MSS’s <code>/ui</code> to vite, and to start vite on port 5173 or fail, where before MSS could serve a stale build and <code>npm run dev</code> never started vite</li>
+<li>Changed the base path to <code>/ui/</code>, where MSS serves the dashboard, in every mode, and the production build to call the API on the origin that served it.</li>
+<li>The end-to-end tests run on Playwright instead of Cypress, against MSS and the backends seeded from <code>fixtures/</code>, as <code>npm run dev</code> runs against MSS too; the mock API, Cypress and its plugins are gone.</li>
+<li>The user menu no longer repeats Projects and Tokens, which the sidebar now carries. It keeps only what lives nowhere else: Settings and Logout.</li>
+<li>The “Request Pending” button on the projects page now carries how much QPU time was asked for. A requester had no way to see the figure they had submitted.</li>
+<li>Notices and the notifications bell now show on the admin screens too; they were suppressed under <code>/admin-*</code>, so an admin saw a notice only after navigating away. The API token control stays off those screens, where no project is selected.</li>
+<li>Submitting an access request now confirms with a toast. The dialog simply closed, which was indistinguishable from it having been dismissed.</li>
+<li>[BREAKING]: Projects are known by their ID alone, as MSS dropped <code>ext_id</code>: the projects tables show and filter by it, the access-request form asks for it, and tokens refer to it.</li>
+<li>The projects page’s access-request button is now a primary button reading “Request access”. As a long outline button it neither stood out nor fitted a phone screen.</li>
+<li>The projects page no longer offers Delete on the reader’s own personal project, matching the API, which refuses it. The admin projects page still offers it, for offboarding.</li>
+<li>Made sidebar and mobile menu scrollable</li>
+<li>[BREAKING]: Notifications and notices are one thing, as in MSS: the bell lists and counts the unread ones from <code>/me/notices/</code>, the top banner shows the announcements among them, and the settings page has one email switch per notice type at <code>/me/notices/preferences/</code>.</li>
+<li>[BREAKING]: Notice severities are numbers, as in MSS, so the admin notices card and the top banner sort by <code>severity</code>.</li>
+<li>[BREAKING]: Requests of every kind, including the admin requests page and QPU time, go through <code>/me/requests/</code>; the profile, backend control and email lookup moved to <code>/me/profile</code>, <code>/admin/bcc/*</code> and <code>/admin/users/emails/</code> along with MSS.</li>
+</ul></li>
+<li>Repository:
+<ul>
+<li>Changed the README to the quick start and an index of the docs, with deployment, storage and backends each in a page under <code>docs/</code>, and the testing and code conventions moved from DESIGN.md to CONTRIBUTING.md</li>
+<li>Changed the packages’ smoke test to serve MSS and fail unless it answers <code>/health</code> and serves the dashboard at <code>/ui/</code>, where before it only migrated a database, which a package that cannot serve passes</li>
+<li>Changed MSS’s linting from black, isort and pyflakes to ruff, which formats, sorts the imports and finds what pyflakes did; contributors run <code>ruff format</code> and <code>ruff check</code> where they ran the three</li>
+<li>Changed the dashboard’s Node to 26, its LTS, from 20, which is past its end of life and was never fixed for October 2026’s compromised eMudhra intermediates; CI, the release and the Playwright image (1.64.1) use it</li>
+<li>Changed the e2e to run against the backend’s newest release of the same minor where it has no branch or tag of this one’s name, where before it ran against the backend’s <code>main</code></li>
+<li>MSS is the repository: it moved from <code>apps/tergite-mss</code> to the root, and the dashboard from <code>apps/tergite-dashboard</code> into its <code>ui/</code>, which builds into the <code>ui/dist</code> MSS serves; <code>apps/</code> is gone.</li>
+</ul></li>
+</ul>
+</section>
+<section id="fixed" class="level3">
+<h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
+<ul>
+<li>MSS:
+<ul>
+<li>Fixed a <code>job_updated</code> event changing how a job had ended, as when a cancel and the job’s results crossed from two of the backend’s processes; an event sent again could then take the job’s QPU seconds from its project twice. An ended job’s status is now final</li>
+<li>Fixed a request decided twice at once, as by two admins or from two tabs, doing its actions twice: a QPU-seconds request added its seconds twice, and one approved and rejected at once added them and was stored rejected; the slower decision now gets a 404</li>
+<li>Fixed <code>DELETE /jobs/{id}</code> refusing, with the backend’s 404, a job its backend does not have: one the SDK registered but could not upload, or any job past the backend’s <code>BCC_JOBS_STORE_TTL</code>, two weeks by default; MSS now deletes its copy</li>
+<li>Fixed a backend’s <code>job_updated</code> event updating, and charging, a job of another device; it now gets an error reply, as an <code>initialized</code> event naming another device does</li>
+<li>Fixed MSS failing to start on a SQLite url with a relative path, e.g.&nbsp;<code>sqlite+aiosqlite:///db.sqlite3</code>, which it turned into an unparseable <code>sqlite+aiosqlite:/db.sqlite3</code></li>
+<li>Fixed MSS on PostgreSQL or SQLite never registering a backend’s device, whose event carried fields MSS does not declare; MSS now reads each event as tergite-backend’s OpenAPI spec declares it, dropping anything else</li>
+<li>Fixed the GitHub release of a tag getting no installers: it is now published with them, as an immutable release took none once published.</li>
+<li>Fixed a release candidate’s GitHub release being published as the latest release; it is now a pre-release.</li>
+<li>Fixed MSS signing its calls to BCC with the client’s own <code>x-request-id</code>, which let a client choose, or reuse, the nonce BCC refuses replays by; each call now has a nonce of MSS’s own, and any <code>x-request-id</code> is only echoed back.</li>
+<li>Fixed a read of a SQLite database waiting for another connection’s write to finish, as every transaction took the write lock.</li>
+<li>A device stays online while any of its backend’s websockets is open, whichever MSS process holds it; one of them closing, as a backend opens one per process, marked the device offline though the others were open.</li>
+<li>A device whose backend, or the MSS process holding its websocket, died without closing it is shown offline within 90 s, and a switched-off device stays offline when its backend reconnects, until switched on.</li>
+<li>Expired notifications are no longer shown for up to a minute past their <code>expires_at</code>, while MongoDB’s TTL monitor had yet to delete them.</li>
+<li>GET <code>/jobs/</code>, <code>/jobs/{id}</code> and <code>/jobs/{id}/status</code> now show a job only to the user who submitted it or an admin; any active project’s app token could read any job, decrypted BCC token included. Jobs stored without a submitter stay visible to all.</li>
+<li>GET <code>/counts/job-submitters</code> now counts the users who submitted jobs between <code>start_utc</code> and <code>end_utc</code>, or every submission with <code>count_distinct=false</code>, for admins only; it answered every caller with a 500.</li>
+<li>An <code>x-request-id</code> header that is not a UUID4 now gets a 400 naming the bad id on the routes that read it (job creation, bookings, the admin BCC routes); it was an unexplained 500.</li>
+<li>Fixed GET <code>/me/profile</code> reporting <code>is_superuser</code> as false for every user, admins included.</li>
+<li>An app token whose user was deleted now gets a 401 on the job routes; it caused a 500.</li>
+<li>An app token of a deactivated user now gets a 401 on the job routes; it kept working.</li>
+<li>The 400 for too many items in a list query param (<code>id</code>, <code>user_ids</code>, <code>name</code>) no longer starts its <code>detail</code> with <code>400:</code>.</li>
+<li>An unhandled server error now answers with a 500 carrying the CORS headers. Errors with no handler of their own were turned into a response outside the CORS middleware, so a browser reported “Failed to fetch” and a CORS violation instead of the error that actually happened.</li>
+<li>Deciding a request now marks the “please decide this” notification read for every eligible approver. Deciding anywhere but the notifications dropdown left the prompt to be cleared by hand, once per approver.</li>
+<li>Fixed approving a project access request failing with “Cannot apply $addToSet to non-array field” on any project whose member lists were stored as null rather than empty.</li>
+<li>Fixed error OAUTH_USER_ALREADY_EXISTS when a user signs in with a different Oauth provider but same email.</li>
+</ul></li>
+<li>Dashboard:
+<ul>
+<li>Fixed three of the dashboard’s tests failing on Node 25 and later, whose own <code>localStorage</code> shadowed happy-dom’s; they now run with Node’s switched off where Node has one</li>
+<li>Logging out now forgets the selected project and API token; they survived the logout, so the next user in the same tab started out on the previous user’s project.</li>
+<li>Switching project or theme no longer rebuilds the router and remounts every page, which threw away open dialogs, form input and scroll position.</li>
+<li>Fixed the device summary’s calibration medians, which sorted values as text and counted qubits with no value, and the qubit map, which ordered coordinates of 10 and above before 2.</li>
+<li>A selected token, project or request now stays selected when its table refetches in a different order; selection followed the row position, so the sidebar could switch to another item and act on it.</li>
+<li>A row picked while its table refreshes after a delete, create or approval now stays picked; the selection was cleared only once the refresh finished, closing its sidebar.</li>
+<li>An error while loading the dashboard or the login page now shows the dashboard’s error card with working “Try again” and “Back” buttons; the card itself crashed, leaving React Router’s bare “Unexpected Application Error” page.</li>
+<li>Fixed the days box of the QPU-time request form counting a day as 24 seconds, so 2 days asked for 48 seconds on top of the default hour.</li>
+<li>Fixed the QPU-time request form sending a duration other than the one displayed: days, hours and seconds showed blank while counting as zero, and emptying a box blocked Submit.</li>
+</ul></li>
+<li>Repository:
+<ul>
+<li>Fixed the e2e’s data reset failing against a tergite-backend that keeps each booking’s device, as <code>booking.device_name</code> is required there; each backend’s database now gets the fixture’s bookings as its device’s own</li>
+</ul></li>
+</ul>
+</section>
+<section id="removed" class="level3">
+<h3 class="anchored" data-anchor-id="removed">Removed</h3>
+<ul>
+<li>MSS:
+<ul>
+<li>Removed the Docker image and its release jobs; MSS installs from its deb or macOS installer. Job upload URLs no longer have <code>host.docker.internal</code> replaced with <code>127.0.0.1</code>, which only the image needed.</li>
+</ul></li>
+<li>Dashboard:
+<ul>
+<li>Removed the Docker image, with its nginx config and <code>run-nginx.sh</code>; MSS’s packages ship the dashboard, which MSS serves at <code>/ui</code>.</li>
+</ul></li>
+<li>Repository:
+<ul>
+<li>The dashboard’s Docker image; MSS’s deb and macOS installer carry the dashboard’s build, which MSS serves at <code>/ui</code>.</li>
+<li><code>dev/e2e_test.sh</code>, which ran the full-stack e2e in docker, and its compose and Dockerfile fixtures; <code>dev/e2e_native_test.sh</code> runs it, in CI too, in about 6 minutes instead of 10 to 13.</li>
+<li><code>fresh-docker-compose.yml</code>, <code>prebuilt-docker-compose.yml</code> and their <code>.env.example</code>; MSS installs from its deb or macOS installer and serves the dashboard, as the README’s deployment section describes, and <code>config.alloy</code> ships MSS’s journal instead of docker’s logs.</li>
+<li>The root’s own <code>mss-config.example.toml</code>; MSS’s, which its packages install, is the one example, now with the Puhuri note and the <code>example</code> OpenID client only the root one had.</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="section-1" class="level2">
+<h2 class="anchored" data-anchor-id="section-1">[2026.06.0]</h2>
+<p><em>released on 26th of June 2026</em></p>
+<section id="added-1" class="level3">
+<h3 class="anchored" data-anchor-id="added-1">Added</h3>
 <ul>
 <li>MSS:
 <ul>
@@ -583,19 +770,19 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed" class="level3">
-<h3 class="anchored" data-anchor-id="changed">Changed</h3>
+<section id="changed-1" class="level3">
+<h3 class="anchored" data-anchor-id="changed-1">Changed</h3>
 <ul>
 <li>Added notices fixtures to the e2e-test file</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-1" class="level2">
-<h2 class="anchored" data-anchor-id="section-1">[2026.03.3]</h2>
+<section id="section-2" class="level2">
+<h2 class="anchored" data-anchor-id="section-2">[2026.03.3]</h2>
 <p><em>released on: 25th of March 2026</em></p>
-<section id="added-1" class="level3">
-<h3 class="anchored" data-anchor-id="added-1">Added</h3>
+<section id="added-2" class="level3">
+<h3 class="anchored" data-anchor-id="added-2">Added</h3>
 <ul>
 <li><p>Added healthcheck to dashboard service in compose files</p></li>
 <li><p>MSS:</p>
@@ -604,8 +791,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="fixed" class="level3">
-<h3 class="anchored" data-anchor-id="fixed">Fixed</h3>
+<section id="fixed-1" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-1">Fixed</h3>
 <ul>
 <li>MSS:
 <ul>
@@ -615,11 +802,11 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-2" class="level2">
-<h2 class="anchored" data-anchor-id="section-2">[2026.03.2]</h2>
+<section id="section-3" class="level2">
+<h2 class="anchored" data-anchor-id="section-3">[2026.03.2]</h2>
 <p><em>released on: 23rd of March 2026</em></p>
-<section id="fixed-1" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-1">Fixed</h3>
+<section id="fixed-2" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-2">Fixed</h3>
 <ul>
 <li>Fixed CI error ‘pull access denied for tergite/tergite-backend-with-db-e2e, repository does not exist or may require ’docker login’</li>
 <li>Fixed CI error ‘test_insert_default_ttl[payload0] - Failed: DID NOT RAISE &lt;class ’utils.exc.NotFoundError’&gt;’</li>
@@ -627,30 +814,30 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-3" class="level2">
-<h2 class="anchored" data-anchor-id="section-3">[2026.03.1]</h2>
+<section id="section-4" class="level2">
+<h2 class="anchored" data-anchor-id="section-4">[2026.03.1]</h2>
 <p><em>released on 20th of March 2026</em></p>
-<section id="fixed-2" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-2">Fixed</h3>
+<section id="fixed-3" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-3">Fixed</h3>
 <ul>
 <li>Fixed the “unhealthy” status of the grafana alloy service</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-4" class="level2">
-<h2 class="anchored" data-anchor-id="section-4">[2026.03.0]</h2>
+<section id="section-5" class="level2">
+<h2 class="anchored" data-anchor-id="section-5">[2026.03.0]</h2>
 <p><em>released on 16th of March 2026</em></p>
 <ul>
 <li>No Change</li>
 </ul>
 <hr>
 </section>
-<section id="section-5" class="level2">
-<h2 class="anchored" data-anchor-id="section-5">[2025.12.0]</h2>
+<section id="section-6" class="level2">
+<h2 class="anchored" data-anchor-id="section-6">[2025.12.0]</h2>
 <p><em>released on: 16th of March 2026</em></p>
-<section id="added-2" class="level3">
-<h3 class="anchored" data-anchor-id="added-2">Added</h3>
+<section id="added-3" class="level3">
+<h3 class="anchored" data-anchor-id="added-3">Added</h3>
 <ul>
 <li><p>Added healthchecks for all services in e2e docker compose</p></li>
 <li><p>Added cleanup backend databases via the <code>/refreshed-db</code> endpoint in e2e.</p></li>
@@ -680,8 +867,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed-1" class="level3">
-<h3 class="anchored" data-anchor-id="changed-1">Changed</h3>
+<section id="changed-2" class="level3">
+<h3 class="anchored" data-anchor-id="changed-2">Changed</h3>
 <ul>
 <li><p>Updated e2e tests to include backends that are expected in the dashboard</p></li>
 <li><p>Enforced timezone in cypress tests to Europe/Stockholm</p></li>
@@ -699,8 +886,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="fixed-3" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-3">Fixed</h3>
+<section id="fixed-4" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-4">Fixed</h3>
 <ul>
 <li><p>Fixed e2e error ‘(0 , crypto<strong>WEBPACK_IMPORTED_MODULE_11</strong>.randomUUID) is not a function’</p></li>
 <li><p>Fixed connection error in production compose settings when connecting to mongodb</p></li>
@@ -719,11 +906,11 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-6" class="level2">
-<h2 class="anchored" data-anchor-id="section-6">[2025.09.0]</h2>
+<section id="section-7" class="level2">
+<h2 class="anchored" data-anchor-id="section-7">[2025.09.0]</h2>
 <p><em>released on: 2nd of October 2025</em></p>
-<section id="added-3" class="level3">
-<h3 class="anchored" data-anchor-id="added-3">Added</h3>
+<section id="added-4" class="level3">
+<h3 class="anchored" data-anchor-id="added-4">Added</h3>
 <ul>
 <li><p>Add external loki logger support for promtail for linux</p></li>
 <li><p>MSS</p>
@@ -732,8 +919,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed-2" class="level3">
-<h3 class="anchored" data-anchor-id="changed-2">Changed</h3>
+<section id="changed-3" class="level3">
+<h3 class="anchored" data-anchor-id="changed-3">Changed</h3>
 <ul>
 <li>MSS
 <ul>
@@ -745,33 +932,33 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-7" class="level2">
-<h2 class="anchored" data-anchor-id="section-7">[2025.06.2]</h2>
+<section id="section-8" class="level2">
+<h2 class="anchored" data-anchor-id="section-8">[2025.06.2]</h2>
 <p><em>released on: 17th of June 2025</em></p>
-<section id="fixed-4" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-4">Fixed</h3>
+<section id="fixed-5" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-5">Fixed</h3>
 <ul>
 <li>Fix silent errors in e2e tests on Github during cleanup</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-8" class="level2">
-<h2 class="anchored" data-anchor-id="section-8">[2025.06.1]</h2>
+<section id="section-9" class="level2">
+<h2 class="anchored" data-anchor-id="section-9">[2025.06.1]</h2>
 <p><em>released on: 16th of June 2025</em></p>
-<section id="fixed-5" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-5">Fixed</h3>
+<section id="fixed-6" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-6">Fixed</h3>
 <ul>
 <li>Fix failing e2e tests on Github during cleanup</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-9" class="level2">
-<h2 class="anchored" data-anchor-id="section-9">[2025.06.0]</h2>
+<section id="section-10" class="level2">
+<h2 class="anchored" data-anchor-id="section-10">[2025.06.0]</h2>
 <p><em>released on: 16th of June 2025</em></p>
-<section id="changed-3" class="level3">
-<h3 class="anchored" data-anchor-id="changed-3">Changed</h3>
+<section id="changed-4" class="level3">
+<h3 class="anchored" data-anchor-id="changed-4">Changed</h3>
 <ul>
 <li><p>BREAKING: Removed v2 from MSS URL in env and docker configs</p></li>
 <li><p>MSS</p>
@@ -803,8 +990,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="added-4" class="level3">
-<h3 class="anchored" data-anchor-id="added-4">Added</h3>
+<section id="added-5" class="level3">
+<h3 class="anchored" data-anchor-id="added-5">Added</h3>
 <ul>
 <li>MSS
 <ul>
@@ -817,22 +1004,22 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-10" class="level2">
-<h2 class="anchored" data-anchor-id="section-10">[2025.03.1]</h2>
+<section id="section-11" class="level2">
+<h2 class="anchored" data-anchor-id="section-11">[2025.03.1]</h2>
 <p><em>release on: 18th of March 2025</em></p>
-<section id="changed-4" class="level3">
-<h3 class="anchored" data-anchor-id="changed-4">Changed</h3>
+<section id="changed-5" class="level3">
+<h3 class="anchored" data-anchor-id="changed-5">Changed</h3>
 <ul>
 <li>Changed the backend configurations for the full e2e to run with the new backend configuration files</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-11" class="level2">
-<h2 class="anchored" data-anchor-id="section-11">[2025.03.0]</h2>
+<section id="section-12" class="level2">
+<h2 class="anchored" data-anchor-id="section-12">[2025.03.0]</h2>
 <p><em>release on: 14th of March 2025</em></p>
-<section id="added-5" class="level3">
-<h3 class="anchored" data-anchor-id="added-5">Added</h3>
+<section id="added-6" class="level3">
+<h3 class="anchored" data-anchor-id="added-6">Added</h3>
 <ul>
 <li><p>Added Full end-to-end testing combining the backend, API and dashboard</p></li>
 <li><p>Dashboard:</p>
@@ -845,8 +1032,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed-5" class="level3">
-<h3 class="anchored" data-anchor-id="changed-5">Changed</h3>
+<section id="changed-6" class="level3">
+<h3 class="anchored" data-anchor-id="changed-6">Changed</h3>
 <ul>
 <li>MSS:
 <ul>
@@ -859,37 +1046,37 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="fixed-6" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-6">Fixed</h3>
+<section id="fixed-7" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-7">Fixed</h3>
 <ul>
 <li>Fix project list in nav bar to be only active projects</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-12" class="level2">
-<h2 class="anchored" data-anchor-id="section-12">[2024.12.2]</h2>
+<section id="section-13" class="level2">
+<h2 class="anchored" data-anchor-id="section-13">[2024.12.2]</h2>
 <p><em>released on: 22nd of January 2025</em></p>
-<section id="changed-6" class="level3">
-<h3 class="anchored" data-anchor-id="changed-6">Changed</h3>
+<section id="changed-7" class="level3">
+<h3 class="anchored" data-anchor-id="changed-7">Changed</h3>
 <ul>
 <li>Raised logging level to WARN in tergite-frontend when app settings are not production</li>
 <li>Removed NETWORK_MODE environment variable in tergite-mss</li>
 </ul>
 </section>
-<section id="fixed-7" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-7">Fixed</h3>
+<section id="fixed-8" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-8">Fixed</h3>
 <ul>
 <li>Fixed auth openid errors in tergite-mss when auth is disabled</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-13" class="level2">
-<h2 class="anchored" data-anchor-id="section-13">[2024.12.1]</h2>
+<section id="section-14" class="level2">
+<h2 class="anchored" data-anchor-id="section-14">[2024.12.1]</h2>
 <p><em>released on: 20th of December 2024</em></p>
-<section id="added-6" class="level3">
-<h3 class="anchored" data-anchor-id="added-6">Added</h3>
+<section id="added-7" class="level3">
+<h3 class="anchored" data-anchor-id="added-7">Added</h3>
 <ul>
 <li><p>Dashboard:</p>
 <ul>
@@ -897,26 +1084,26 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed-7" class="level3">
-<h3 class="anchored" data-anchor-id="changed-7">Changed</h3>
+<section id="changed-8" class="level3">
+<h3 class="anchored" data-anchor-id="changed-8">Changed</h3>
 <ul>
 <li>Updated the Github actions to push the ‘:latest’ tag along side the version tag to docker registry</li>
 <li>Updated <code>prebuilt-docker-compose.yml</code> to pick relevant values from the environment as well as from <code>mss-config.toml</code> for the dashboard docker compose service</li>
 </ul>
 </section>
-<section id="fixed-8" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-8">Fixed</h3>
+<section id="fixed-9" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-9">Fixed</h3>
 <ul>
 <li>Fixed the ‘parent-folder’ image not found error in the Github actions for the dashboard</li>
 </ul>
 <hr>
 </section>
 </section>
-<section id="section-14" class="level2">
-<h2 class="anchored" data-anchor-id="section-14">[2024.12.0]</h2>
+<section id="section-15" class="level2">
+<h2 class="anchored" data-anchor-id="section-15">[2024.12.0]</h2>
 <p><em>released on: 11th of December 2024</em></p>
-<section id="added-7" class="level3">
-<h3 class="anchored" data-anchor-id="added-7">Added</h3>
+<section id="added-8" class="level3">
+<h3 class="anchored" data-anchor-id="added-8">Added</h3>
 <ul>
 <li><p>Added the admin pages for managing user access in the tergite-dashboard app.</p>
 <ul>
@@ -953,8 +1140,8 @@ ul.task-list li input[type="checkbox"] {
 <li><p>Added the <code>NETWORK_MODE</code> environment variable to the <code>.env.example</code> to configure the <code>network_mode</code> to use in docker compose file</p></li>
 </ul>
 </section>
-<section id="fixed-9" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-9">Fixed</h3>
+<section id="fixed-10" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-10">Fixed</h3>
 <ul>
 <li><p>tergite-mss</p>
 <ul>
@@ -963,8 +1150,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed-8" class="level3">
-<h3 class="anchored" data-anchor-id="changed-8">Changed</h3>
+<section id="changed-9" class="level3">
+<h3 class="anchored" data-anchor-id="changed-9">Changed</h3>
 <ul>
 <li><p>tergite-dashboard</p>
 <ul>
@@ -975,25 +1162,25 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-15" class="level2">
-<h2 class="anchored" data-anchor-id="section-15">[2024.09.1]</h2>
+<section id="section-16" class="level2">
+<h2 class="anchored" data-anchor-id="section-16">[2024.09.1]</h2>
 <p><em>released on: 24th of September 2024</em></p>
-<section id="added-8" class="level3">
-<h3 class="anchored" data-anchor-id="added-8">Added</h3>
+<section id="added-9" class="level3">
+<h3 class="anchored" data-anchor-id="added-9">Added</h3>
 <ul>
 <li>Added example scopes in the mss_config.example.toml in tergite-mss</li>
 <li>Added units ‘Hz’ and ‘s’ to calibration data schema</li>
 </ul>
 </section>
-<section id="fixed-10" class="level3">
-<h3 class="anchored" data-anchor-id="fixed-10">Fixed</h3>
+<section id="fixed-11" class="level3">
+<h3 class="anchored" data-anchor-id="fixed-11">Fixed</h3>
 <ul>
 <li>Fixed CORS error when dashboard and MSS are on different domains or subdomains</li>
 <li>Fixed ‘AttributeError: ’NoneType’ object has no attribute ‘resource_usage’’ on GET /v2/me/jobs</li>
 </ul>
 </section>
-<section id="changed-9" class="level3">
-<h3 class="anchored" data-anchor-id="changed-9">Changed</h3>
+<section id="changed-10" class="level3">
+<h3 class="anchored" data-anchor-id="changed-10">Changed</h3>
 <ul>
 <li>Removed <code>archives</code> folder in tergite-mss</li>
 <li>Removed <code>dev</code> folder in tergite-mss</li>
@@ -1003,11 +1190,11 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-16" class="level2">
-<h2 class="anchored" data-anchor-id="section-16">[2024.09.0]</h2>
+<section id="section-17" class="level2">
+<h2 class="anchored" data-anchor-id="section-17">[2024.09.0]</h2>
 <p><em>released on: 2nd of September 2024</em></p>
-<section id="added-9" class="level3">
-<h3 class="anchored" data-anchor-id="added-9">Added</h3>
+<section id="added-10" class="level3">
+<h3 class="anchored" data-anchor-id="added-10">Added</h3>
 <ul>
 <li>Added the tergite-dashboard app. It included:
 <ul>
@@ -1036,8 +1223,8 @@ ul.task-list li input[type="checkbox"] {
 </ul></li>
 </ul>
 </section>
-<section id="changed-10" class="level3">
-<h3 class="anchored" data-anchor-id="changed-10">Changed</h3>
+<section id="changed-11" class="level3">
+<h3 class="anchored" data-anchor-id="changed-11">Changed</h3>
 <ul>
 <li>Removed the tergite-landing-page app</li>
 <li>Removed the tergite-webgui app</li>
@@ -1045,12 +1232,12 @@ ul.task-list li input[type="checkbox"] {
 <hr>
 </section>
 </section>
-<section id="section-17" class="level2">
-<h2 class="anchored" data-anchor-id="section-17">[2024.04.1]</h2>
+<section id="section-18" class="level2">
+<h2 class="anchored" data-anchor-id="section-18">[2024.04.1]</h2>
 <p><em>released on: 28th of May 2024</em></p>
 <p>Initial Public Release</p>
-<section id="changed-11" class="level3">
-<h3 class="anchored" data-anchor-id="changed-11">Changed</h3>
+<section id="changed-12" class="level3">
+<h3 class="anchored" data-anchor-id="changed-12">Changed</h3>
 <ul>
 <li>Updated the contribution guidelines and government model statements</li>
 </ul>

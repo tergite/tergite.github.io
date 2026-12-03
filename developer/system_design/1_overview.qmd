@@ -13,16 +13,21 @@ subtitle: "System design of the Tergite"
 The Tergite stack is composed of three components
 
 [backend](./2_backend.qmd)
-: The operating system of the quantum computer. It communicates with the world via a RESTful API.  
+: The operating system of the quantum computer. It runs the jobs of one or more quantum devices, takes bookings for them,
+  switches them on and off, and recalibrates them with [tergite-tuner](https://github.com/tergite/tergite-tuner).
+  It communicates with the world via a RESTful API.
 
-[frontend](./4_dashboard.qmd)
-: The user facing part of the system comprising:
+[frontend](./3_public_api.qmd)
+: The user facing part of the system, one application, the Main Service Server (MSS), comprising:
 
-    - [dashboard](./4_dashboard.qmd)  
-    : The web-based user interface to take a peek into the quantum computer's properties  
+    - [Public API](./3_public_api.qmd)
+    : The RESTful API through which users and the SDK reach the quantum computers. It authenticates users,
+      keeps their projects and jobs and the devices' calibrations, and gives each job the token with which the SDK
+      uploads it to its backend.
 
-    - [Public API](./3_public_api.qmd)  
-    : The RESTful API to take a peek into the quantum computer's properties  
+    - [dashboard](./4_dashboard.qmd)
+    : The web-based user interface, which MSS serves at `/ui`, to take a peek into the quantum computer's properties
+      and to manage projects, API tokens and bookings.
 
 [SDK](./5_sdk.qmd)
 : The Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.
@@ -34,4 +39,4 @@ The Tergite stack has a number of accessory softwares that are currently not ini
 stack but mught be in future
 
 [automatic calibration](./6_automatic_calibration.qmd)
-: The Python commandline application (CLI) that is used to automatically tune the quantum computer.  
+: The Python commandline application (CLI) that is used to automatically tune the quantum computer.

@@ -3,41 +3,54 @@ title: "Public API"
 subtitle: "System design of the Tergite public API"
 ---
 
+The public API is the Main Service Server (MSS) in [tergite-frontend](https://github.com/tergite/tergite-frontend),
+a FastAPI application backed by MongoDB or PostgreSQL. It owns the users, projects, jobs, the devices' calibrations
+and the notices, talks to the [backends](./2_backend.qmd) on its users' behalf, and serves the [dashboard](./4_dashboard.qmd) at `/ui`.
+
 ## Flows
 
 ![Tergite public API flows](../../assets/img/developer/system_design/2_backend/tergite-mss-flows.svg){height=500 width=800}
 
 ### Initializing experiment
 
-The [Tergite SDK](https://github.com/tergite/tergite) sends a request to the 
-[Tergite public API](https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-mss) to initialize
+The [Tergite SDK](https://github.com/tergite/tergite) sends a request to the
+[Tergite public API](https://github.com/tergite/tergite-frontend) to initialize
 the experiment for a given backend.
 
-The public API creates an empty job with a unique ID and saves it in ites database.
-It responds to the SDK with the job ID and the URL of the backend.
+The public API creates an empty job with a unique ID and saves it in its database.
+It asks the backend for a job token, and responds to the SDK with the job ID, the token and the URL of the backend.
 
 ### Updating experiment results
 
-The [Tergite SDK](https://github.com/tergite/tergite) sends the OpenPulse representation of the
-experiment(s) to the [Tergite backend](https://github.com/tergite/tergite-backend).
+The [Tergite SDK](https://github.com/tergite/tergite) uploads the experiment(s), as OpenQASM 3 circuits, with the
+job token to the [Tergite backend](https://github.com/tergite/tergite-backend).
 The Tergite backend runs the experiments and sends the results to the
-[Tergite public API](https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-mss) app.
+[Tergite public API](https://github.com/tergite/tergite-frontend) over the device's websocket, `/devices/ws/{name}`.
 
-The public API app updates the job in the database with the status of the run and the results, if any,
-of the experiment(s).
+The public API updates the job in the database with the status of the run and the results, if any,
+of the experiment(s), and takes the job's run time off its project's QPU seconds.
 
 ### Retrieving experiment results
 
-The [Tergite SDK](https://github.com/tergite/tergite) then requests the 
-[Tergite public API](https://github.com/tergite/tergite-frontend/tree/main/apps/tergite-mss)
+The [Tergite SDK](https://github.com/tergite/tergite) then requests the
+[Tergite public API](https://github.com/tergite/tergite-frontend)
 for the results. The public API then reads the results from its database and responds to the SDK with them.
 
 ## Special Techniques
 
 ### Authentication
 
-TODO
+Users log in through OAuth2 or OpenID Connect providers, the `[[auth.clients]]` of `mss-config.toml`; there is no
+password login. A logged-in user holds a JWT, as a cookie in the dashboard or a bearer token, which works on
+the `/auth`, `/me` and `/admin` endpoints. The SDK uses an app token instead, which a user creates for one of
+their projects and which works on the resource endpoints such as `/jobs`.
+
+The public API and each backend authenticate each other with RSA key pairs: MSS signs its requests to a backend
+with its private key, and a backend signs its websocket connection to MSS with its own, which MSS checks with the
+`public_key_path` of that backend's `[[backends]]` entry. See [Authentication](../../tutorials/03_authentication.qmd).
 
 ### Accounting
 
-TODO
+Each project has QPU seconds. A job can only be created with an app token of a project with positive QPU seconds,
+and the time a job ran is taken off its project's QPU seconds when its backend reports it. Users ask for more
+QPU seconds with requests that superusers decide. See [Resource Management](../../tutorials/06_resource_management.qmd).

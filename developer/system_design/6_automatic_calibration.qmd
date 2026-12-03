@@ -1,6 +1,6 @@
 ---
 title: "Automatic calibration"
-subtitle: "System design of the Tergite autocalibration"
+subtitle: "System design of the recalibration with tergite-tuner"
 ---
 
 TODO

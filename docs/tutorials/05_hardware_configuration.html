@@ -322,15 +322,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../tutorials/08_quick_start_dummy_cluster.html">
- <span class="dropdown-text">Quick Start with a dummy cluster</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
     </ul>
   </li>
@@ -366,10 +358,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-release-notes">    
         <li class="dropdown-header">Release Notes</li>
-        <li>
-    <a class="dropdown-item" href="../release_notes/tergite-autocalibration.html">
- <span class="dropdown-text">Tergite Autocalibration</span></a>
-  </li>  
         <li>
     <a class="dropdown-item" href="../release_notes/tergite-backend.html">
  <span class="dropdown-text">Tergite Backend</span></a>
@@ -470,19 +458,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../tutorials/06_resource_management.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Resource Management with Puhuri</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/07_puhuri_tergite_flows.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Puhuri-Tergite playground</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../tutorials/08_quick_start_dummy_cluster.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Quick Start with a dummy cluster</span></a>
+ <span class="menu-text">Resource Management</span></a>
   </div>
 </li>
       </ul>
@@ -497,14 +473,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#general-configuration" id="toc-general-configuration" class="nav-link active" data-scroll-target="#general-configuration">General Configuration</a></li>
+  <li><a href="#general-configuration" id="toc-general-configuration" class="nav-link active" data-scroll-target="#general-configuration">General Configuration</a>
+  <ul class="collapse">
+  <li><a href="#several-devices" id="toc-several-devices" class="nav-link" data-scroll-target="#several-devices">Several Devices</a></li>
+  <li><a href="#installed-backends" id="toc-installed-backends" class="nav-link" data-scroll-target="#installed-backends">Installed Backends</a></li>
+  </ul></li>
   <li><a href="#qblox-instruments-configuration" id="toc-qblox-instruments-configuration" class="nav-link" data-scroll-target="#qblox-instruments-configuration">QBLOX Instruments Configuration</a>
   <ul class="collapse">
   <li><a href="#qblox-metadata-configuration" id="toc-qblox-metadata-configuration" class="nav-link" data-scroll-target="#qblox-metadata-configuration">QBLOX Metadata configuration</a></li>
   <li><a href="#dummy-qblox-instrumments" id="toc-dummy-qblox-instrumments" class="nav-link" data-scroll-target="#dummy-qblox-instrumments">Dummy QBLOX Instrumments</a></li>
-  <li><a href="#general-backend-configuration" id="toc-general-backend-configuration" class="nav-link" data-scroll-target="#general-backend-configuration">General Backend Configuration</a></li>
+  </ul></li>
+  <li><a href="#general-backend-configuration" id="toc-general-backend-configuration" class="nav-link" data-scroll-target="#general-backend-configuration">General Backend Configuration</a>
+  <ul class="collapse">
+  <li><a href="#pulse-level-limits" id="toc-pulse-level-limits" class="nav-link" data-scroll-target="#pulse-level-limits">Pulse-level Limits</a></li>
   <li><a href="#backend-configuration-calibrations" id="toc-backend-configuration-calibrations" class="nav-link" data-scroll-target="#backend-configuration-calibrations">Backend Configuration Calibrations</a></li>
   </ul></li>
+  <li><a href="#recalibration" id="toc-recalibration" class="nav-link" data-scroll-target="#recalibration">Recalibration</a></li>
+  <li><a href="#simulated-devices" id="toc-simulated-devices" class="nav-link" data-scroll-target="#simulated-devices">Simulated Devices</a></li>
   </ul>
 </nav>
     </div>
@@ -534,9 +519,89 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Documentation about configuring <a href="https://github.com/tergite/tergite-backend">tergite-backend</a></p>
 <section id="general-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="general-configuration">General Configuration</h2>
-<p>To configure the entire tergite-backend application, we use <code>.env</code> files.</p>
-<p>Just copy the <a href="https://github.com/tergite/tergite-backend/blob/main/dot-env-template.txt"><code>dot-env-template.txt</code></a> to <code>env</code> and update the variables there in.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> dot-env-template.txt .env</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Each device the backend runs is configured with an env file of <code>BCC_</code> variables, <code>.env</code> by default.</p>
+<p>Just copy the <a href="https://github.com/tergite/tergite-backend/blob/main/.env.example"><code>.env.example</code></a> to <code>.env</code> and update the variables there in. It documents every variable.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> .env.example .env</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>MSS knows the device by its <code>BCC_DEFAULT_PREFIX</code>, which must be the <code>name</code> of the device’s <code>[[backends]]</code> entry in MSS’s <code>mss-config.toml</code>.</p>
+<p>The env file names the other files the device is configured with, each beside it by default:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Env variable</th>
+<th>Default</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>BCC_BACKEND_SETTINGS</code></td>
+<td><code>backend_config.toml</code></td>
+<td>the device’s qubits, resonators, couplers and gates</td>
+</tr>
+<tr class="even">
+<td><code>BCC_CALIBRATION_SEED</code></td>
+<td><code>calibration.seed.toml</code></td>
+<td>the calibration the device starts with</td>
+</tr>
+<tr class="odd">
+<td><code>BCC_QUANTIFY_CONFIG_FILE</code></td>
+<td><code>quantify-config.json</code></td>
+<td>the hardware compilation config of the QBLOX instruments</td>
+</tr>
+<tr class="even">
+<td><code>BCC_QUANTIFY_METADATA_FILE</code></td>
+<td><code>quantify-metadata.yml</code></td>
+<td>the QBLOX instruments’ addresses and modules</td>
+</tr>
+<tr class="odd">
+<td><code>BCC_CALIBRATION_DEVICE_CONFIG_FILE</code></td>
+<td><code>device_config.calib.toml</code></td>
+<td>tergite-tuner’s device config</td>
+</tr>
+<tr class="even">
+<td><code>BCC_CALIBRATION_NODE_CONFIG_FILE</code></td>
+<td><code>node_config.calib.toml</code></td>
+<td>tergite-tuner’s node config</td>
+</tr>
+<tr class="odd">
+<td><code>BCC_CALIBRATION_SPI_CONFIG_FILE</code></td>
+<td><code>spi_config.calib.toml</code></td>
+<td>tergite-tuner’s SPI rack config</td>
+</tr>
+<tr class="even">
+<td><code>BCC_PRIVATE_KEY_FILE</code></td>
+<td><code>private-bcc-key.pem</code></td>
+<td>the backend’s private key, with which it signs its connections to MSS</td>
+</tr>
+<tr class="odd">
+<td><code>BCC_MSS_PUBLIC_KEY_PATH</code></td>
+<td><code>public-mss-key.pem</code></td>
+<td>MSS’s public key, with which it checks MSS’s requests</td>
+</tr>
+</tbody>
+</table>
+<p><em>NOTE: You don’t need to pass the env file or any of these files to the start script as these are automatically loaded for you.</em></p>
+<section id="several-devices" class="level3">
+<h3 class="anchored" data-anchor-id="several-devices">Several Devices</h3>
+<p>One backend process can run several devices, given one env file for each:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># on the root of the project</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./dev/start_bcc.sh</span> <span class="at">--env-file</span> loke.env <span class="at">--env-file</span> thor.env</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>BCC_ENV_FILE</code> may also name them, separated as in <code>PATH</code>. Each device’s API is then served under <code>/&lt;its BCC_DEFAULT_PREFIX&gt;/</code>, each device gets its own worker for its jobs and recalibrations, and the workers that postprocess the results are shared by all.</p>
+<p>In the environment, <code>BCC_&lt;NAME&gt;</code>, e.g.&nbsp;<code>BCC_MAX_IDLE_TIME</code>, sets <code>&lt;NAME&gt;</code> for every device, and <code>BCC_&lt;PREFIX&gt;_&lt;NAME&gt;</code>, e.g.&nbsp;<code>BCC_LOKE_MAX_IDLE_TIME</code>, sets it for one device.</p>
+</section>
+<section id="installed-backends" class="level3">
+<h3 class="anchored" data-anchor-id="installed-backends">Installed Backends</h3>
+<p>A backend installed from its deb or macOS package runs each device as an instance that <code>bcc-provision</code> creates:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sudo</span> bcc-provision lab1</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># or for a simulated device</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># sudo bcc-provision sim1 --device sim_2q --port 8001</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>On Linux, it writes the instance’s configs to <code>/etc/bcc/&lt;name&gt;/</code> and its calibration seed to <code>/var/lib/bcc/&lt;name&gt;/</code>, and the <code>bcc@&lt;name&gt;</code> systemd service runs it. See <a href="https://github.com/tergite/tergite-backend/blob/main/CONTRIBUTING.md#how-to-install-as-a-service">the tergite-backend CONTRIBUTING.md</a>.</p>
+</section>
 </section>
 <section id="qblox-instruments-configuration" class="level2">
 <h2 class="anchored" data-anchor-id="qblox-instruments-configuration">QBLOX Instruments Configuration</h2>
@@ -544,56 +609,74 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This configuration file uses QBLOX Harware Compilation Configuration format, which can be found <a href="https://quantify-os.org/docs/quantify-scheduler/v0.22.3/autoapi/quantify_scheduler/backends/types/common/index.html#quantify_scheduler.backends.types.common.HardwareCompilationConfig">here</a>.</p>
 <p>Please check the documentation on how to properly create configuration for QBLOX instruments: <a href="https://quantify-os.org/docs/quantify-scheduler/v0.22.3/reference/qblox/index.html#sec-backend-qblox">Quantify documentation</a></p>
 <p>Copy this template for a minimal example configuration with one control module and one readout module connected to microwave and resonator ports appropriately.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> quantify-config.example.json quantify-config.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> quantify-config.example.json quantify-config.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="qblox-metadata-configuration" class="level3">
 <h3 class="anchored" data-anchor-id="qblox-metadata-configuration">QBLOX Metadata configuration</h3>
-<p>In addition to QBLOX Hardware Compilation Configuration, you need to provide a metadata for your instrument setup. This is a small template file with a simple structure that is used to describe clusters names, ip_addresses, whether this is a dummy cluster. In addition it is also used to provide a QBLOX module dictionary for a dummy clusters.</p>
-<p>However this configuration file has a redundancy with the QBLOX Hardware Compilation Confiugration and might be changed in the future releases.</p>
-<p>We use <a href="https://github.com/tergite/tergite-backend/blob/main/quantify-metadata.example.yml"><code>quantify-metadata.yml</code></a> as a template for providing metadata.</p>
+<p>In addition to QBLOX Hardware Compilation Configuration, you need to provide a metadata for your instrument setup. This is a small template file with a simple structure that is used to describe the clusters’ names, ip_addresses, whether each is a dummy, and the SPI rack that drives the couplers. In addition it is also used to provide a QBLOX module dictionary for dummy clusters.</p>
+<p>We use <a href="https://github.com/tergite/tergite-backend/blob/main/quantify-metadata.example.yml"><code>quantify-metadata.example.yml</code></a> as a template for providing metadata.</p>
 <p>Copy this documented template and you can fill in your cluster’s ip_address and desired configuration.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> quantify-metadata.example.yml quantify-config.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> quantify-metadata.example.yml quantify-metadata.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="dummy-qblox-instrumments" class="level3">
 <h3 class="anchored" data-anchor-id="dummy-qblox-instrumments">Dummy QBLOX Instrumments</h3>
 <p>You may wish to run some dummy QBLOX instruments if you don’t have access to the physical QBLOX instruments</p>
-<p>You may leave QBLOX Hardware Compilation Configuration the same as a real configuration, and change <code>is_dummy</code> field to <code>True</code> for your dummy cluster in the <code>quantify-metadata.yml</code><br>
-Then you may also need to provide a module dictionary for your dummy cluster in order to successfully compile your dummy schedule.</p>
-<p>We already have a preconfigured <a href="https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/dummy-quantify-metadata.yml"><code>dummy-quantify-metadata.yml</code></a> for this in the <code>app/tests/fixtures</code> folder.<br>
-As well as corresponding <a href="https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/dummy-quantify-config.json"><code>dummy-quantify-config.json</code></a> for this in the <code>app/tests/fixtures</code> folder.</p>
-<p>Copy it to the tergite-backend folder.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> app/tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>As well as <code>quantify-config.yml</code></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> app/tests/fixtures/dummy-quantify-config.json quantify-config.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p><em>NOTE: You can find out more about the configuration properties in the executor-config file by visiting the <a href="https://quantify-os.org/docs/quantify-scheduler/dev/reference/qblox/Cluster.html">quantify_scheduler docs</a> and the <a href="https://microsoft.github.io/Qcodes/">QCoDeS drivers docs</a>.</em></p>
-<p><em>NOTE: You could choose to use a different name for your quantum executor config file e.g.&nbsp;<code>foobar.json</code>. You however need to explicitly set this name in the <code>.env</code> file <code>QUANTIFY_CONFIG_FILE=foobar.json</code></em></p>
-<p><em>NOTE: The same works for quantify metadata file e.g.&nbsp;<code>foobar.yml</code>. You also need to explicitly set this name in the <code>.env</code> file <code>QUANTIFY_METADATA_FILE=foobar.yml</code></em></p>
+<p>You may leave QBLOX Hardware Compilation Configuration the same as a real configuration, and change <code>is_dummy</code> field to <code>true</code> for your dummy cluster in the <code>quantify-metadata.yml</code> Then you may also need to provide a module dictionary for your dummy cluster in order to successfully compile your dummy schedule.</p>
+<p>We already have a preconfigured <a href="https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/dummy-quantify-metadata.yml"><code>dummy-quantify-metadata.yml</code></a> and a corresponding <a href="https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/dummy-quantify-config.json"><code>dummy-quantify-config.json</code></a> for this in the <code>tests/fixtures</code> folder.</p>
+<p>Copy them to the tergite-backend folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy-quantify-config.json quantify-config.json</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><em>NOTE: You can find out more about the configuration properties in the quantify-config file by visiting the <a href="https://quantify-os.org/docs/quantify-scheduler/dev/reference/qblox/Cluster.html">quantify_scheduler docs</a> and the <a href="https://microsoft.github.io/Qcodes/">QCoDeS drivers docs</a>.</em></p>
+<p><em>NOTE: You could choose to use a different name for your quantify config file e.g.&nbsp;<code>foobar.json</code>. You however need to explicitly set this name in the <code>.env</code> file <code>BCC_QUANTIFY_CONFIG_FILE=foobar.json</code></em></p>
+<p><em>NOTE: The same works for quantify metadata file e.g.&nbsp;<code>foobar.yml</code>. You also need to explicitly set this name in the <code>.env</code> file <code>BCC_QUANTIFY_METADATA_FILE=foobar.yml</code></em></p>
 </section>
-<section id="general-backend-configuration" class="level3">
-<h3 class="anchored" data-anchor-id="general-backend-configuration">General Backend Configuration</h3>
-<p>We configure all backends using the <code>backend_config.toml</code>.<br>
-We use the <a href="https://github.com/tergite/tergite-backend/blob/main/backend_config.example.toml"><code>backend_config.example.toml</code></a> as a template.</p>
+</section>
+<section id="general-backend-configuration" class="level2">
+<h2 class="anchored" data-anchor-id="general-backend-configuration">General Backend Configuration</h2>
+<p>We configure each device using its <code>backend_config.toml</code>. We use the <a href="https://github.com/tergite/tergite-backend/blob/main/backend_config.example.toml"><code>backend_config.example.toml</code></a> as a template.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> backend_config.example.toml backend_config.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="pulse-level-limits" class="level3">
+<h3 class="anchored" data-anchor-id="pulse-level-limits">Pulse-level Limits</h3>
+<p>A device runs pulse-level jobs, OpenQASM 3 with OpenPulse <code>cal</code> blocks and <code>defcal</code>s, only from the projects MSS lets send them (see <a href="../tutorials/04_authorization.html#pulse-level-jobs">Authorization</a>), and only within the limits set in the <code>[pulse_limits]</code> section of its <code>backend_config.toml</code>. A device without the section refuses every pulse-level job; gate-level jobs run either way.</p>
+<p>The limits are <code>max_amplitude</code>, <code>max_frequency_offset</code>, <code>max_energy_per_shot</code>, <code>max_energy_per_job</code>, <code>max_pulse_duration</code>, <code>max_samples_per_waveform</code> and <code>max_capture_duration</code>. The commented section in <code>backend_config.example.toml</code> shows their shape, and the <a href="https://github.com/tergite/tergite-backend/blob/main/docs/configuration.md#pulse-level-limits">tergite-backend configuration docs</a> describe each of them.</p>
 </section>
 <section id="backend-configuration-calibrations" class="level3">
 <h3 class="anchored" data-anchor-id="backend-configuration-calibrations">Backend Configuration Calibrations</h3>
-<p>Whenever you need to pass calibration values to your backend for example for a pulse-level simulator or a dummy QBLOX backend. You need to also create a <code>calibration.seed.toml</code> file with the pre-configured values. You don’t have to provide this file for a real backend.</p>
+<p>The <code>calibration.seed.toml</code> file holds the calibration values the device starts with. It is optional for a real device, but a simulated device needs one. Each recalibration rewrites it, so that a restarted device starts from the last calibration.</p>
 <p>We use the <a href="https://github.com/tergite/tergite-backend/blob/main/calibration.seed.example.toml"><code>calibration.seed.example.toml</code></a> as a template.</p>
-<p><em>NOTE: You don’t need to pass the <code>.env</code> file, the <code>backend_config.toml</code> file or the <code>quantify-config.json</code> file as well as <code>calibration.seed.toml</code> and <code>quantify-metadata.yml</code> to the start script as these are automatically loaded for you.</em></p>
-<section id="single-qubit-qiskit-pulse-simulator" class="level4">
-<h4 class="anchored" data-anchor-id="single-qubit-qiskit-pulse-simulator">Single-Qubit Qiskit Pulse Simulator</h4>
-<p>You may wish to run a single-qubit simulator.</p>
-<p>First update the <code>.env</code> file to contain <code>EXECUTOR_TYPE=qiskit_pulse_1q</code>.</p>
-<p>We already have a preconfigured <a href="https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/backend_config.simq1.toml"><code>backend_config.simq1.toml</code></a> for this in the <code>app/tests/fixtures</code> folder.<br>
-As well as a preconfigured calibrations <a href="https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/qiskit_pulse_1q.seed.toml"><code>qiskit_pulse_1q.seed.toml</code></a> for this in the <code>app/tests/fixtures</code> folder.</p>
-<p>Copy it to your root folder.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># on the root of the project</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> app/tests/fixtures/backend_config.simq1.toml backend_config.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># on the root of the project</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> app/tests/fixtures/qiskit_pulse_1q.seed.toml calibration.seed.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<p>And run the application.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./start_bcc.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-
-
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> calibration.seed.example.toml calibration.seed.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
+</section>
+<section id="recalibration" class="level2">
+<h2 class="anchored" data-anchor-id="recalibration">Recalibration</h2>
+<p>The backend recalibrates each device with <a href="https://github.com/tergite/tergite-tuner">tergite-tuner</a>, from the tuner’s configs that <code>BCC_CALIBRATION_DEVICE_CONFIG_FILE</code>, <code>BCC_CALIBRATION_NODE_CONFIG_FILE</code> and <code>BCC_CALIBRATION_SPI_CONFIG_FILE</code> name. Templates for them are <a href="https://github.com/tergite/tergite-backend/blob/main/calib_device_config.example.toml"><code>calib_device_config.example.toml</code></a>, <a href="https://github.com/tergite/tergite-backend/blob/main/node_config.example.toml"><code>node_config.example.toml</code></a> and <a href="https://github.com/tergite/tergite-backend/blob/main/spi_config.example.toml"><code>spi_config.example.toml</code></a>.</p>
+<ul>
+<li>A device recalibrates every <code>BCC_DEFAULT_RECALIBRATION_INTERVAL</code> seconds, a day by default, when it has no job to run.</li>
+<li>It starts with its calibration seed and first recalibrates an interval later, unless <code>BCC_SHOULD_RECALIBRATE_AT_START=true</code>.</li>
+<li>A superuser can also start, inspect and cancel recalibrations, and switch a device off and on, from the dashboard’s admin control page or the <code>/admin/bcc/recalibration/{backend}/...</code> and <code>/admin/bcc/switch/{backend}/...</code> endpoints of MSS. A device that is switched off executes no jobs and runs no recalibrations until it is switched on.</li>
+</ul>
+</section>
+<section id="simulated-devices" class="level2">
+<h2 class="anchored" data-anchor-id="simulated-devices">Simulated Devices</h2>
+<p>A <code>[simulator.chip]</code> section in a device’s <code>backend_config.toml</code> puts a simulated chip behind its dummy clusters: its jobs compile for the clusters, as on hardware, and play on the chip’s own parameters, and it recalibrates with tergite-tuner as a real chip does.</p>
+<section id="single-qubit-simulator" class="level4">
+<h4 class="anchored" data-anchor-id="single-qubit-simulator">Single-Qubit Simulator</h4>
+<p>You may wish to run a single-qubit simulator.</p>
+<p>We already have a preconfigured <a href="https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/backend_config.simq1.toml"><code>backend_config.simq1.toml</code></a> for this in the <code>tests/fixtures</code> folder, as well as a preconfigured calibration seed <a href="https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/sim_1q.seed.toml"><code>sim_1q.seed.toml</code></a>, the dummy clusters it plays behind and tergite-tuner’s configs.</p>
+<p>Copy them to your root folder.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># on the root of the project</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/backend_config.simq1.toml backend_config.toml</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/sim_1q.seed.toml calibration.seed.toml</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy-quantify-config.json quantify-config.json</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/chip_calib_device_config.toml device_config.calib.toml</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/chip_node_config.toml node_config.calib.toml</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> tests/fixtures/dummy_spi_config.calib.toml spi_config.calib.toml</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>For the two-qubit simulator, with its coupler, copy <code>backend_config.simq2.toml</code> and <code>sim_2q.seed.toml</code> instead.</p>
+<p>And run the application.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode zsh code-with-copy"><code class="sourceCode zsh"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./dev/start_bcc.sh</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The <a href="https://github.com/tergite/tergite-backend/blob/main/docs/configuration.md#simulated-devices">tergite-backend configuration docs</a> describe the <code>[simulator.chip]</code> section.</p>
+
+
 </section>
 </section>
 

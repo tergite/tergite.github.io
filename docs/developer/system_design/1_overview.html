@@ -287,15 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="../../tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="../../tutorials/08_quick_start_dummy_cluster.html">
- <span class="dropdown-text">Quick Start with a dummy cluster</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
     </ul>
   </li>
@@ -331,10 +323,6 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-release-notes">    
         <li class="dropdown-header">Release Notes</li>
-        <li>
-    <a class="dropdown-item" href="../../release_notes/tergite-autocalibration.html">
- <span class="dropdown-text">Tergite Autocalibration</span></a>
-  </li>  
         <li>
     <a class="dropdown-item" href="../../release_notes/tergite-backend.html">
  <span class="dropdown-text">Tergite Backend</span></a>
@@ -433,21 +421,19 @@ ul.task-list li input[type="checkbox"] {
 <dl>
 <dt><a href="../../developer/system_design/2_backend.html">backend</a></dt>
 <dd>
-The operating system of the quantum computer. It communicates with the world via a RESTful API.
+The operating system of the quantum computer. It runs the jobs of one or more quantum devices, takes bookings for them, switches them on and off, and recalibrates them with <a href="https://github.com/tergite/tergite-tuner">tergite-tuner</a>. It communicates with the world via a RESTful API.
 </dd>
-<dt><a href="../../developer/system_design/4_dashboard.html">frontend</a></dt>
+<dt><a href="../../developer/system_design/3_public_api.html">frontend</a></dt>
 <dd>
-The user facing part of the system comprising:
+The user facing part of the system, one application, the Main Service Server (MSS), comprising:
 <ul>
-<li><a href="../../developer/system_design/4_dashboard.html">dashboard</a><br>
-</li>
+<li><a href="../../developer/system_design/3_public_api.html">Public API</a></li>
 </ul>
-: The web-based user interface to take a peek into the quantum computer’s properties
+: The RESTful API through which users and the SDK reach the quantum computers. It authenticates users, keeps their projects and jobs and the devices’ calibrations, and gives each job the token with which the SDK uploads it to its backend.
 <ul>
-<li><a href="../../developer/system_design/3_public_api.html">Public API</a><br>
-</li>
+<li><a href="../../developer/system_design/4_dashboard.html">dashboard</a></li>
 </ul>
-: The RESTful API to take a peek into the quantum computer’s properties
+: The web-based user interface, which MSS serves at <code>/ui</code>, to take a peek into the quantum computer’s properties and to manage projects, API tokens and bookings.
 </dd>
 <dt><a href="../../developer/system_design/5_sdk.html">SDK</a></dt>
 <dd>

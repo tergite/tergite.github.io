@@ -287,15 +287,7 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./tutorials/06_resource_management.html">
- <span class="dropdown-text">Resource Management with Puhuri</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/07_puhuri_tergite_flows.html">
- <span class="dropdown-text">Puhuri-Tergite playground</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./tutorials/08_quick_start_dummy_cluster.html">
- <span class="dropdown-text">Quick Start with a dummy cluster</span></a>
+ <span class="dropdown-text">Resource Management</span></a>
   </li>  
     </ul>
   </li>
@@ -331,10 +323,6 @@ ul.task-list li input[type="checkbox"] {
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-release-notes">    
         <li class="dropdown-header">Release Notes</li>
-        <li>
-    <a class="dropdown-item" href="./release_notes/tergite-autocalibration.html">
- <span class="dropdown-text">Tergite Autocalibration</span></a>
-  </li>  
         <li>
     <a class="dropdown-item" href="./release_notes/tergite-backend.html">
  <span class="dropdown-text">Tergite Backend</span></a>
@@ -434,7 +422,7 @@ ul.task-list li input[type="checkbox"] {
 <p><img src="./assets/img/index/tergite-overview.svg" class="img-fluid" style="width:100.0%"></p>
 <section id="components" class="level3">
 <h3 data-anchor-id="components">Components</h3>
-<p>The Tergite stack is composed of three components</p>
+<p>The Tergite stack is composed of four components</p>
 <dl>
 <dt><a href="https://github.com/tergite/tergite-backend">tergite-backend</a></dt>
 <dd>
@@ -448,21 +436,15 @@ The server that gives remote access to any <a href="https://github.com/tergite/t
 <dd>
 The Python software development kit (SDK) quantum computer researchers can use in their scripts to interact with the Tergite stack.
 </dd>
-</dl>
-</section>
-<section id="accessories" class="level3">
-<h3 data-anchor-id="accessories">Accessories</h3>
-<p>The Tergite stack has a number of accessory softwares that are currently not initmately woven into the stack but mught be in future</p>
-<dl>
-<dt><a href="https://github.com/tergite/tergite-autocalibration">tergite-autocalibration</a></dt>
+<dt><a href="https://github.com/tergite/tergite-tuner">tergite-tuner</a></dt>
 <dd>
-The Python commandline application (CLI) that is used to automatically tune the quantum computer.
+The Python library the backend recalibrates the quantum computer with.
 </dd>
 </dl>
 </section>
 <section id="language-of-communication" class="level3">
 <h3 data-anchor-id="language-of-communication">Language of Communication</h3>
-<p>We use <a href="https://arxiv.org/abs/1809.03452">OpenPulse</a> to communicate pass quantum computer instructions from the SDK to the backend part of the Tergite stack.</p>
+<p>We use <a href="https://openqasm.com/">OpenQASM 3</a> to pass quantum computer instructions from the SDK to the backend part of the Tergite stack. Pulse-level instructions are written in <a href="https://openqasm.com/language/openpulse.html">OpenPulse</a> within the OpenQASM 3 programs.</p>
 </section>
 </section>
 <section id="development" class="level2">

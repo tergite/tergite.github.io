@@ -6,24 +6,73 @@ Documentation about configuring [tergite-backend](https://github.com/tergite/ter
 
 ## General Configuration
 
-To configure the entire tergite-backend application, we use `.env` files.   
+Each device the backend runs is configured with an env file of `BCC_` variables, `.env` by default.
 
-Just copy the [`dot-env-template.txt`](https://github.com/tergite/tergite-backend/blob/main/dot-env-template.txt) to `env` and update the variables there in.
+Just copy the [`.env.example`](https://github.com/tergite/tergite-backend/blob/main/.env.example) to `.env` and update the variables there in.
+It documents every variable.
 
 ```zsh
-cp dot-env-template.txt .env
+cp .env.example .env
 ```
+
+MSS knows the device by its `BCC_DEFAULT_PREFIX`, which must be the `name` of the device's `[[backends]]` entry
+in MSS's `mss-config.toml`.
+
+The env file names the other files the device is configured with, each beside it by default:
+
+| Env variable | Default | What it is |
+| --- | --- | --- |
+| `BCC_BACKEND_SETTINGS` | `backend_config.toml` | the device's qubits, resonators, couplers and gates |
+| `BCC_CALIBRATION_SEED` | `calibration.seed.toml` | the calibration the device starts with |
+| `BCC_QUANTIFY_CONFIG_FILE` | `quantify-config.json` | the hardware compilation config of the QBLOX instruments |
+| `BCC_QUANTIFY_METADATA_FILE` | `quantify-metadata.yml` | the QBLOX instruments' addresses and modules |
+| `BCC_CALIBRATION_DEVICE_CONFIG_FILE` | `device_config.calib.toml` | tergite-tuner's device config |
+| `BCC_CALIBRATION_NODE_CONFIG_FILE` | `node_config.calib.toml` | tergite-tuner's node config |
+| `BCC_CALIBRATION_SPI_CONFIG_FILE` | `spi_config.calib.toml` | tergite-tuner's SPI rack config |
+| `BCC_PRIVATE_KEY_FILE` | `private-bcc-key.pem` | the backend's private key, with which it signs its connections to MSS |
+| `BCC_MSS_PUBLIC_KEY_PATH` | `public-mss-key.pem` | MSS's public key, with which it checks MSS's requests |
+
+_NOTE: You don't need to pass the env file or any of these files to the start script as these are automatically loaded for you._
+
+### Several Devices
+
+One backend process can run several devices, given one env file for each:
+
+```zsh
+# on the root of the project
+./dev/start_bcc.sh --env-file loke.env --env-file thor.env
+```
+
+`BCC_ENV_FILE` may also name them, separated as in `PATH`. Each device's API is then served under `/<its BCC_DEFAULT_PREFIX>/`,
+each device gets its own worker for its jobs and recalibrations, and the workers that postprocess the results are shared by all.
+
+In the environment, `BCC_<NAME>`, e.g. `BCC_MAX_IDLE_TIME`, sets `<NAME>` for every device, and `BCC_<PREFIX>_<NAME>`,
+e.g. `BCC_LOKE_MAX_IDLE_TIME`, sets it for one device.
+
+### Installed Backends
+
+A backend installed from its deb or macOS package runs each device as an instance that `bcc-provision` creates:
+
+```zsh
+sudo bcc-provision lab1
+# or for a simulated device
+# sudo bcc-provision sim1 --device sim_2q --port 8001
+```
+
+On Linux, it writes the instance's configs to `/etc/bcc/<name>/` and its calibration seed to `/var/lib/bcc/<name>/`, and
+the `bcc@<name>` systemd service runs it.
+See [the tergite-backend CONTRIBUTING.md](https://github.com/tergite/tergite-backend/blob/main/CONTRIBUTING.md#how-to-install-as-a-service).
 
 ## QBLOX Instruments Configuration
 
 We use the [`quantify-config.example.json`](https://github.com/tergite/tergite-backend/blob/main/quantify-config.example.json) as a template for how to configure this application
-to control the [QBLOX instruments](https://qblox-qblox-instruments.readthedocs-hosted.com/en/main/index.html) that control the quantum computer. 
+to control the [QBLOX instruments](https://qblox-qblox-instruments.readthedocs-hosted.com/en/main/index.html) that control the quantum computer.
 
 This configuration file uses QBLOX Harware Compilation Configuration format, which can be found [here](https://quantify-os.org/docs/quantify-scheduler/v0.22.3/autoapi/quantify_scheduler/backends/types/common/index.html#quantify_scheduler.backends.types.common.HardwareCompilationConfig).
 
 Please check the documentation on how to properly create configuration for QBLOX instruments: [Quantify documentation](https://quantify-os.org/docs/quantify-scheduler/v0.22.3/reference/qblox/index.html#sec-backend-qblox)
 
-Copy this template for a minimal example configuration with one control module and one readout module connected to microwave and resonator ports appropriately. 
+Copy this template for a minimal example configuration with one control module and one readout module connected to microwave and resonator ports appropriately.
 
 ```zsh
 cp quantify-config.example.json quantify-config.json
@@ -32,99 +81,128 @@ cp quantify-config.example.json quantify-config.json
 ### QBLOX Metadata configuration
 
 In addition to QBLOX Hardware Compilation Configuration, you need to provide a metadata for your instrument setup. This is a small template file with a simple structure that is used
-to describe clusters names, ip_addresses, whether this is a dummy cluster. In addition it is also used to provide a QBLOX module dictionary for a dummy clusters.
+to describe the clusters' names, ip_addresses, whether each is a dummy, and the SPI rack that drives the couplers. In addition it is also used to provide a QBLOX module dictionary for dummy clusters.
 
-However this configuration file has a redundancy with the QBLOX Hardware Compilation Confiugration and might be changed in the future releases.  
-
-We use [`quantify-metadata.yml`](https://github.com/tergite/tergite-backend/blob/main/quantify-metadata.example.yml) as a template for providing metadata.
+We use [`quantify-metadata.example.yml`](https://github.com/tergite/tergite-backend/blob/main/quantify-metadata.example.yml) as a template for providing metadata.
 
 Copy this documented template and you can fill in your cluster's ip_address and desired configuration.
 
 ```zsh
-cp quantify-metadata.example.yml quantify-config.yml
+cp quantify-metadata.example.yml quantify-metadata.yml
 ```
 
 ### Dummy QBLOX Instrumments
 
 You may wish to run some dummy QBLOX instruments if you don't have access to the physical QBLOX instruments
 
-You may leave QBLOX Hardware Compilation Configuration the same as a real configuration, and change `is_dummy` field to `True` for your dummy cluster in the `quantify-metadata.yml`  
-Then you may also need to provide a module dictionary for your dummy cluster in order to successfully compile your dummy schedule. 
+You may leave QBLOX Hardware Compilation Configuration the same as a real configuration, and change `is_dummy` field to `true` for your dummy cluster in the `quantify-metadata.yml`
+Then you may also need to provide a module dictionary for your dummy cluster in order to successfully compile your dummy schedule.
 
-We already have a preconfigured [`dummy-quantify-metadata.yml`](https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/dummy-quantify-metadata.yml) for this in the 
-`app/tests/fixtures` folder.   
-As well as corresponding [`dummy-quantify-config.json`](https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/dummy-quantify-config.json) for this in the 
-`app/tests/fixtures` folder.   
+We already have a preconfigured [`dummy-quantify-metadata.yml`](https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/dummy-quantify-metadata.yml)
+and a corresponding [`dummy-quantify-config.json`](https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/dummy-quantify-config.json)
+for this in the `tests/fixtures` folder.
 
-Copy it to the tergite-backend folder.
-
-```zsh
-cp app/tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml
-```
-
-As well as `quantify-config.yml`
-
+Copy them to the tergite-backend folder.
 
 ```zsh
-cp app/tests/fixtures/dummy-quantify-config.json quantify-config.json
+cp tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml
+cp tests/fixtures/dummy-quantify-config.json quantify-config.json
 ```
 
-
-_NOTE: You can find out more about the configuration properties in the executor-config file by 
+_NOTE: You can find out more about the configuration properties in the quantify-config file by
 visiting the [quantify_scheduler docs](https://quantify-os.org/docs/quantify-scheduler/dev/reference/qblox/Cluster.html)
-and the [QCoDeS drivers docs](https://microsoft.github.io/Qcodes/)._  
+and the [QCoDeS drivers docs](https://microsoft.github.io/Qcodes/)._
 
-_NOTE: You could choose to use a different name for your quantum executor config file e.g. `foobar.json`.
-You however need to explicitly set this name in the `.env` file `QUANTIFY_CONFIG_FILE=foobar.json`_  
+_NOTE: You could choose to use a different name for your quantify config file e.g. `foobar.json`.
+You however need to explicitly set this name in the `.env` file `BCC_QUANTIFY_CONFIG_FILE=foobar.json`_
 
 _NOTE: The same works for quantify metadata file e.g. `foobar.yml`.
-You also need to explicitly set this name in the `.env` file `QUANTIFY_METADATA_FILE=foobar.yml`_  
+You also need to explicitly set this name in the `.env` file `BCC_QUANTIFY_METADATA_FILE=foobar.yml`_
 
 
-### General Backend Configuration
+## General Backend Configuration
 
-We configure all backends using the `backend_config.toml`.   
-We use the [`backend_config.example.toml`](https://github.com/tergite/tergite-backend/blob/main/backend_config.example.toml) as a template.  
+We configure each device using its `backend_config.toml`.
+We use the [`backend_config.example.toml`](https://github.com/tergite/tergite-backend/blob/main/backend_config.example.toml) as a template.
 
+```zsh
+cp backend_config.example.toml backend_config.toml
+```
+
+### Pulse-level Limits
+
+A device runs pulse-level jobs, OpenQASM 3 with OpenPulse `cal` blocks and `defcal`s, only from the projects MSS lets
+send them (see [Authorization](./04_authorization.qmd#pulse-level-jobs)), and only within the limits set in the
+`[pulse_limits]` section of its `backend_config.toml`. A device without the section refuses every pulse-level job;
+gate-level jobs run either way.
+
+The limits are `max_amplitude`, `max_frequency_offset`, `max_energy_per_shot`, `max_energy_per_job`,
+`max_pulse_duration`, `max_samples_per_waveform` and `max_capture_duration`. The commented section in
+`backend_config.example.toml` shows their shape, and the
+[tergite-backend configuration docs](https://github.com/tergite/tergite-backend/blob/main/docs/configuration.md#pulse-level-limits)
+describe each of them.
 
 ### Backend Configuration Calibrations
 
-Whenever you need to pass calibration values to your backend for example for a pulse-level simulator or a dummy QBLOX backend.
-You need to also create a `calibration.seed.toml` file with the pre-configured values. 
-You don't have to provide this file for a real backend. 
+The `calibration.seed.toml` file holds the calibration values the device starts with.
+It is optional for a real device, but a simulated device needs one.
+Each recalibration rewrites it, so that a restarted device starts from the last calibration.
 
-We use the [`calibration.seed.example.toml`](https://github.com/tergite/tergite-backend/blob/main/calibration.seed.example.toml) as a template.  
+We use the [`calibration.seed.example.toml`](https://github.com/tergite/tergite-backend/blob/main/calibration.seed.example.toml) as a template.
 
-_NOTE: You don't need to pass the `.env` file, the `backend_config.toml` file or the `quantify-config.json` file as well as `calibration.seed.toml` and `quantify-metadata.yml` to the 
-start script as these are automatically loaded for you._  
+```zsh
+cp calibration.seed.example.toml calibration.seed.toml
+```
 
+## Recalibration
 
-#### Single-Qubit Qiskit Pulse Simulator
+The backend recalibrates each device with [tergite-tuner](https://github.com/tergite/tergite-tuner), from the tuner's
+configs that `BCC_CALIBRATION_DEVICE_CONFIG_FILE`, `BCC_CALIBRATION_NODE_CONFIG_FILE` and `BCC_CALIBRATION_SPI_CONFIG_FILE`
+name. Templates for them are [`calib_device_config.example.toml`](https://github.com/tergite/tergite-backend/blob/main/calib_device_config.example.toml),
+[`node_config.example.toml`](https://github.com/tergite/tergite-backend/blob/main/node_config.example.toml) and
+[`spi_config.example.toml`](https://github.com/tergite/tergite-backend/blob/main/spi_config.example.toml).
 
-You may wish to run a single-qubit simulator.  
+- A device recalibrates every `BCC_DEFAULT_RECALIBRATION_INTERVAL` seconds, a day by default, when it has no job to run.
+- It starts with its calibration seed and first recalibrates an interval later, unless `BCC_SHOULD_RECALIBRATE_AT_START=true`.
+- A superuser can also start, inspect and cancel recalibrations, and switch a device off and on, from the dashboard's
+  admin control page or the `/admin/bcc/recalibration/{backend}/...` and `/admin/bcc/switch/{backend}/...` endpoints of MSS.
+  A device that is switched off executes no jobs and runs no recalibrations until it is switched on.
 
-First update the `.env` file to contain `EXECUTOR_TYPE=qiskit_pulse_1q`.  
+## Simulated Devices
 
-We already have a preconfigured [`backend_config.simq1.toml`](https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/backend_config.simq1.toml) for this in the 
-`app/tests/fixtures` folder.   
-As well as a preconfigured calibrations [`qiskit_pulse_1q.seed.toml`](https://github.com/tergite/tergite-backend/blob/main/app/tests/fixtures/qiskit_pulse_1q.seed.toml) for this in the 
-`app/tests/fixtures` folder.   
+A `[simulator.chip]` section in a device's `backend_config.toml` puts a simulated chip behind its dummy clusters:
+its jobs compile for the clusters, as on hardware, and play on the chip's own parameters, and it recalibrates with
+tergite-tuner as a real chip does.
 
-Copy it to your root folder.
+#### Single-Qubit Simulator
+
+You may wish to run a single-qubit simulator.
+
+We already have a preconfigured [`backend_config.simq1.toml`](https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/backend_config.simq1.toml) for this in the
+`tests/fixtures` folder,
+as well as a preconfigured calibration seed [`sim_1q.seed.toml`](https://github.com/tergite/tergite-backend/blob/main/tests/fixtures/sim_1q.seed.toml),
+the dummy clusters it plays behind and tergite-tuner's configs.
+
+Copy them to your root folder.
 
 ```zsh
 # on the root of the project
-cp app/tests/fixtures/backend_config.simq1.toml backend_config.toml
+cp tests/fixtures/backend_config.simq1.toml backend_config.toml
+cp tests/fixtures/sim_1q.seed.toml calibration.seed.toml
+cp tests/fixtures/dummy-quantify-config.json quantify-config.json
+cp tests/fixtures/dummy-quantify-metadata.yml quantify-metadata.yml
+cp tests/fixtures/chip_calib_device_config.toml device_config.calib.toml
+cp tests/fixtures/chip_node_config.toml node_config.calib.toml
+cp tests/fixtures/dummy_spi_config.calib.toml spi_config.calib.toml
 ```
 
-```zsh
-# on the root of the project
-cp app/tests/fixtures/qiskit_pulse_1q.seed.toml calibration.seed.toml
-```
-
+For the two-qubit simulator, with its coupler, copy `backend_config.simq2.toml` and `sim_2q.seed.toml` instead.
 
 And run the application.
 
 ```zsh
-./start_bcc.sh
+./dev/start_bcc.sh
 ```
+
+The [tergite-backend configuration docs](https://github.com/tergite/tergite-backend/blob/main/docs/configuration.md#simulated-devices)
+describe the `[simulator.chip]` section.
