@@ -469,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#install-dependencies" id="toc-install-dependencies" class="nav-link active" data-scroll-target="#install-dependencies">Install dependencies</a></li>
   <li><a href="#import-the-basic-dependencies" id="toc-import-the-basic-dependencies" class="nav-link" data-scroll-target="#import-the-basic-dependencies">Import the basic dependencies</a></li>
-  <li><a href="#update-some-variables" id="toc-update-some-variables" class="nav-link" data-scroll-target="#update-some-variables">Update Some Variables</a></li>
+  <li><a href="#configure-session" id="toc-configure-session" class="nav-link" data-scroll-target="#configure-session">Configure session</a></li>
   <li><a href="#create-the-qiskit-circuit" id="toc-create-the-qiskit-circuit" class="nav-link" data-scroll-target="#create-the-qiskit-circuit">Create the Qiskit Circuit</a></li>
   <li><a href="#get-the-tergite-backend" id="toc-get-the-tergite-backend" class="nav-link" data-scroll-target="#get-the-tergite-backend">Get the Tergite Backend</a></li>
   <li><a href="#compile-circuit" id="toc-compile-circuit" class="nav-link" data-scroll-target="#compile-circuit">Compile Circuit</a></li>
@@ -512,6 +512,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><a href="https://github.com/Qiskit/qiskit">qiskit</a></li>
 <li><a href="https://pypi.org/project/tergite/">tergite</a></li>
 </ul>
+<p>Install the dependencies.</p>
 <div id="44c5ae30" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install qiskit</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>pip install tergite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -527,8 +528,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> tergite <span class="im">import</span> Job, Tergite</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="update-some-variables" class="level2">
-<h2 class="anchored" data-anchor-id="update-some-variables">Update Some Variables</h2>
+<section id="configure-session" class="level2">
+<h2 class="anchored" data-anchor-id="configure-session">Configure session</h2>
+<p>Before we get any further, we will take the time to define some of the parameters we will use for our tergite job. If you are using the WACQT demonstrator please log in on <a href="https://qpu.wacqt.se">https://qpu.wacqt.se</a> to generate a token. Make sure your token is valid at the point you are running the notebook.</p>
 <div id="83870a1c" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># the Tergite API URL e.g. "https://qpu.wacqt.se/"</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>API_URL <span class="op">=</span> <span class="st">"https://api.qpu.wacqt.se/"</span></span>
