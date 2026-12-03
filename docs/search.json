@@ -395,7 +395,7 @@
     "href": "examples/03_equal_superposition.html#configure-session",
     "title": "Equal Superposition",
     "section": "Configure Session",
-    "text": "Configure Session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 300",
+    "text": "Configure Session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job. If you are using the WACQT demonstrator please log in on https://qpu.wacqt.se to generate a token. Make sure your token is valid at the point you are running the notebook.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 300",
     "crumbs": [
       "Examples",
       "Equal Superposition"
@@ -494,7 +494,7 @@
     "href": "examples/01_hello_tergite.html#install-dependencies",
     "title": "Hello Tergite",
     "section": "Install dependencies",
-    "text": "Install dependencies\nThis example depends on:\n\nqiskit\ntergite\n\n\n%pip install qiskit\n%pip install tergite",
+    "text": "Install dependencies\nThis example depends on:\n\nqiskit\ntergite\n\nInstall the dependencies.\n\n%pip install qiskit\n%pip install tergite",
     "crumbs": [
       "Examples",
       "Hello Tergite"
@@ -512,11 +512,11 @@
     ]
   },
   {
-    "objectID": "examples/01_hello_tergite.html#update-some-variables",
-    "href": "examples/01_hello_tergite.html#update-some-variables",
+    "objectID": "examples/01_hello_tergite.html#configure-session",
+    "href": "examples/01_hello_tergite.html#configure-session",
     "title": "Hello Tergite",
-    "section": "Update Some Variables",
-    "text": "Update Some Variables\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 600",
+    "section": "Configure session",
+    "text": "Configure session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job. If you are using the WACQT demonstrator please log in on https://qpu.wacqt.se to generate a token. Make sure your token is valid at the point you are running the notebook.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 600",
     "crumbs": [
       "Examples",
       "Hello Tergite"
@@ -877,7 +877,7 @@
     "href": "examples/02_bell_state.html#configure-session",
     "title": "Bell State",
     "section": "Configure Session",
-    "text": "Configure Session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 300",
+    "text": "Configure Session\nBefore we get any further, we will take the time to define some of the parameters we will use for our tergite job. If you are using the WACQT demonstrator please log in on https://qpu.wacqt.se to generate a token. Make sure your token is valid at the point you are running the notebook.\n\n# the Tergite API URL e.g. \"https://qpu.wacqt.se/\"\nAPI_URL = \"https://api.qpu.wacqt.se/\"\n# API token for connecting to tergite\nAPI_TOKEN = \"&lt;your Tergite API key &gt;\"\n# The name of the Quantum Computer to use from the available quantum computers\nBACKEND_NAME = \"wacqt-25\"\n# the name of this service. For your own bookkeeping.\nSERVICE_NAME = \"local\"\n# the timeout in seconds for how long to keep checking for results\nPOLL_TIMEOUT = 300",
     "crumbs": [
       "Examples",
       "Bell State"
